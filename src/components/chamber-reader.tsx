@@ -868,17 +868,12 @@ export function TbrReader({
     return work.breaths.slice(range.from, range.to);
   }, [browsing, browseRange, index, work]);
   const displayTexts = useMemo(() => {
-    // The scrolling column paints browseSlice, which is wider than the
-    // sentence the index names. Measuring only that index window leaves the
-    // other lines on the phone estimate. When the index catches up they
-    // switch to the real face, and the sentence on screen shifts.
-    if (browsing && browseSlice.length > 0) return browseSlice.map((item) => item.text);
     const list: string[] = [];
     if (breath) list.push(breath.text);
     for (const item of lookback) list.push(item.text);
     for (const item of upcoming) list.push(item.text);
     return list;
-  }, [browsing, browseSlice, breath, lookback, upcoming]);
+  }, [breath, lookback, upcoming]);
   const kept = progress?.kept ?? [];
   const isKept = breath ? keptIncludes(kept, breath.id) : false;
   const displayKind = displayKindForForm(shelfWork(work.id)?.form);
