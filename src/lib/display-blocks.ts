@@ -521,7 +521,9 @@ export function resolveDisplayBlocks(
     kind,
   );
   cache.set(key, blocks);
-  if (cache.size > 80) {
+  // A fling paints more than a screen of breaths. Dropping the early ones
+  // makes the next sentence measure them again, and the line shifts.
+  if (cache.size > 480) {
     const oldest = cache.keys().next().value;
     if (oldest !== undefined) cache.delete(oldest);
   }

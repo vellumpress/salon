@@ -121,7 +121,12 @@ export function useDisplayBlocks(
       const id = window.setTimeout(() => setTick((n) => n + 1), 100);
       return () => window.clearTimeout(id);
     };
-    if (!node) return retry();
+    if (!node) {
+      // The scrolling column unmounts the measured line. Polling until it
+      // comes back re-renders the reader on a timer and does not find a width.
+      if (viewportSeen.current > 0) return;
+      return retry();
+    }
     const viewport = viewportHeight();
     if (viewportSeen.current !== viewport) {
       viewportSeen.current = viewport;
