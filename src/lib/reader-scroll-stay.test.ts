@@ -474,3 +474,63 @@ test("the fade mask stays fixed across thirty sentences and a chapter", { timeou
     await browser.close();
   }
 });
+
+test(
+  "scrolling from the end of an opening still enters the next story",
+  { timeout: 180_000 },
+  async (t) => {
+    await ensureReaderServer();
+    async function check(engine: "chromium" | "webkit", width: number, height: number) {
+      const browser = await launch(engine);
+      try {
+        const mobile = width < 500;
+        const context = await browser.newContext({
+          viewport: { width, height },
+          hasTouch: mobile,
+          isMobile: mobile,
+          deviceScaleFactor: mobile ? PHONE.deviceScaleFactor : 1,
+          userAgent: mobile ? PHONE.userAgent : undefined,
+        });
+        const page = await context.newPage();
+        await page.addInitScript(() => {
+          localStorage.clear();
+          localStorage.setItem("salon-move-by", "scroll");
+        });
+        await page.goto(`${ORIGIN}/salon/read/dubliners?at=33`, { waitUntil: "domcontentloaded" });
+        await page.locator(".veil, .breath-now").first().waitFor({ timeout: 30_000 });
+        const sit = page.getByRole("button", { name: /^Sit$/ }).first();
+        if (await sit.isVisible().catch(() => false)) await sit.click();
+        await page.locator(".breath-now").waitFor({ timeout: 30_000 });
+        await page.waitForFunction(() => {
+          const frame = document.querySelector(".reader-frame");
+          return frame?.getAttribute("data-bound") === "full" && frame.getAttribute("data-face-ready") === "yes";
+        });
+        const opened = await spot(page);
+        assert.equal(opened.scene, "s2", `${engine} ${width} did not open in Araby`);
+        let now = opened;
+        for (let i = 0; i < 16 && now.scene === "s2"; i += 1) {
+          await wheel(page, 480, 2);
+          now = await spot(page);
+        }
+        assert.notEqual(now.scene, "s2", `${engine} ${width} stayed in Araby at ${now.index}`);
+        assert.ok(now.index > 36, `${engine} ${width} never reached the next story (${now.index})`);
+        const landed = now.index;
+        await wheel(page, 480, 3);
+        const further = await spot(page);
+        assert.ok(further.index > landed, `${engine} ${width} could not keep reading (${further.index})`);
+        await context.close();
+      } finally {
+        await browser.close();
+      }
+    }
+    await check("chromium", 390, 844);
+    await check("chromium", 1280, 800);
+    if (!(await webkitInstalled())) {
+      if (webKitRequired()) throw new Error("WebKit is not installed; REQUIRE_WEBKIT=1");
+      skipWithoutWebKit(t);
+      return;
+    }
+    await check("webkit", 390, 844);
+    await check("webkit", 1280, 800);
+  },
+);

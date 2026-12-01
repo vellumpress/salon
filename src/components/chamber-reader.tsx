@@ -337,6 +337,10 @@ export function TbrReader({
   const browsingRef = useRef(false);
   const [browseRange, setBrowseRange] = useState<BreathRange | null>(null);
   const browseRangeRef = useRef<BreathRange | null>(null);
+  // The scroll listener stays up while the rest of the book arrives.
+  // Reading `work` from that first render stops the column at the opening.
+  const editionRef = useRef(work);
+  editionRef.current = work;
   const growIdleRef = useRef(0);
   const scrollDirectionRef = useRef<"forward" | "back">("forward");
   const lastScrollTopRef = useRef(0);
@@ -2078,9 +2082,10 @@ export function TbrReader({
               scrollTop: flow.scrollTop,
             };
           }
+          const edition = editionRef.current;
           const range = browseWindow(
             Number.isFinite(stored) ? stored : 0,
-            work.breaths.length,
+            edition.breaths.length,
             LOOKBACK,
             AHEAD,
           );
@@ -2097,7 +2102,7 @@ export function TbrReader({
             if (!current || !column) return;
             const nextRange = extendBrowseRange(
               current,
-              work.breaths.length,
+              editionRef.current.breaths.length,
               {
                 scrollTop: column.scrollTop,
                 scrollHeight: column.scrollHeight,
@@ -2235,7 +2240,8 @@ export function TbrReader({
           }
         }
         if (!best) best = nearest;
-        const current = useTbr.getState().progress[work.id]?.breathIndex ?? 0;
+        const edition = editionRef.current;
+        const current = useTbr.getState().progress[edition.id]?.breathIndex ?? 0;
         let next = Number(best?.getAttribute("data-sentence"));
         const roomBelow = flow.scrollHeight - flow.scrollTop - flow.clientHeight;
         // The band can still be the saved line when the page has hit the
@@ -2264,8 +2270,8 @@ export function TbrReader({
         userScrolledRef.current = true;
         markUserPlace(next, 0, 0);
         // A forward scroll is reading. setBreath would clear the clock.
-        useTbr.getState().noteScrolledBreath(work.id, next, stampAt(work, next));
-        useTbr.getState().setSentenceAt(work.id, next, 0, 0);
+        useTbr.getState().noteScrolledBreath(edition.id, next, stampAt(edition, next));
+        useTbr.getState().setSentenceAt(edition.id, next, 0, 0);
       }, wait);
     };
     let resizeQuietUntil = 0;
