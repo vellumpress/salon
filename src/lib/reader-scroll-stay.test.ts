@@ -164,10 +164,20 @@ async function resizeToolbar(page: Page, size: Size) {
 }
 
 async function untilScene(page: Page, from: string, label: string) {
-  for (let i = 0; i < 24; i += 1) {
+  // A long first chapter needs more than a short burst, and a busy machine
+  // draws the next lines after the finger has already reached the edge.
+  let stalled = 0;
+  for (let i = 0; i < 80; i += 1) {
     const now = await spot(page);
     if (now.scene && now.scene !== from) return now;
     await wheel(page, 700, 4);
+    const after = await spot(page);
+    if (after.scene && after.scene !== from) return after;
+    if (after.index <= now.index) {
+      stalled += 1;
+      await page.waitForTimeout(400);
+    } else stalled = 0;
+    if (stalled > 8) break;
   }
   const stuck = await spot(page);
   assert.notEqual(stuck.scene, from, `${label} stayed in ${from} at breath ${stuck.index}`);
@@ -272,7 +282,8 @@ async function stayBack(page: Page, size: Size, label: string) {
   assert.ok(still.index < advanced.index - 2, `${label} returned to the latest line`);
   assert.notEqual(still.line, advanced.line, `${label} the wait restored the latest line`);
   let further = still;
-  if (still.index > 0) {
+  // Sentence 1 is already the top of the book. There is nothing above it.
+  if (still.index > 1) {
     for (let i = 0; i < 6 && further.index >= still.index; i += 1) {
       if (size.mobile) await drag(page, Math.round(size.height * 0.55), i % 2 === 0 ? 0.22 : 0.78);
       else await wheel(page, -700, 3);
