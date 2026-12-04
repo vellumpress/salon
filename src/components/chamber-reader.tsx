@@ -1844,10 +1844,16 @@ export function TbrReader({
             const offsetNow = node.getBoundingClientRect().top - flowTop + flowNow.scrollTop;
             const nextTop = restoredScrollTop(flowNow.scrollTop, pending, offsetNow);
             if (Math.abs(flowNow.scrollTop - nextTop) > 1) {
+              const was = flowNow.scrollTop;
               scrollIgnoreUntilRef.current = performance.now() + 180;
               scrollLockRef.current = true;
               anchoredScrollRef.current = nextTop;
               flowNow.scrollTop = nextTop;
+              lastScrollTopRef.current = nextTop;
+              // The finger's next move starts from this offset. The old one
+              // puts the sentence back where the column swap threw it.
+              const gesture = gestureRef.current;
+              if (gesture && !gesture.turned) gesture.scrollTop += nextTop - was;
               scrollLockRef.current = false;
             }
           }
@@ -1977,10 +1983,14 @@ export function TbrReader({
             const offsetNow = node.getBoundingClientRect().top - flowTop + flow.scrollTop;
             const nextTop = restoredScrollTop(flow.scrollTop, pending, offsetNow);
             if (Math.abs(flow.scrollTop - nextTop) > 1) {
+              const was = flow.scrollTop;
               scrollIgnoreUntilRef.current = performance.now() + 180;
               scrollLockRef.current = true;
               anchoredScrollRef.current = nextTop;
               flow.scrollTop = nextTop;
+              lastScrollTopRef.current = nextTop;
+              const gesture = gestureRef.current;
+              if (gesture && !gesture.turned) gesture.scrollTop += nextTop - was;
               scrollLockRef.current = false;
             }
           }
@@ -2071,7 +2081,12 @@ export function TbrReader({
         else if (top > lastScrollTopRef.current + 1) scrollDirectionRef.current = "forward";
         lastScrollTopRef.current = top;
         if (!browsingRef.current && moveByRef.current === "scroll") {
-          const held = flow.querySelector<HTMLElement>(".breath-now, [data-sentence]");
+          // The sentence on the glass. A combined selector matches document
+          // order, so the first line above used to win and the page jumped
+          // when the column took over.
+          const held =
+            flow.querySelector<HTMLElement>(".breath-now") ??
+            flow.querySelector<HTMLElement>("[data-sentence]");
           const stored = useTbr.getState().progress[work.id]?.breathIndex ?? 0;
           if (held) {
             const flowTop = flow.getBoundingClientRect().top;

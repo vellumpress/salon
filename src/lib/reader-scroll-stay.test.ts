@@ -545,3 +545,93 @@ test(
     await check("webkit", 1280, 800);
   },
 );
+
+test(
+  "the first drag keeps the sentence that was on the glass",
+  { timeout: 180_000 },
+  async (t) => {
+    await ensureReaderServer();
+    async function check(engine: "chromium" | "webkit", width: number, height: number) {
+      const browser = await launch(engine);
+      try {
+        const mobile = width < 500;
+        const context = await browser.newContext({
+          viewport: { width, height },
+          hasTouch: mobile,
+          isMobile: mobile,
+          deviceScaleFactor: mobile ? PHONE.deviceScaleFactor : 1,
+          userAgent: mobile ? PHONE.userAgent : undefined,
+        });
+        const page = await context.newPage();
+        await page.addInitScript(() => {
+          localStorage.clear();
+          localStorage.setItem("salon-move-by", "scroll");
+        });
+        await page.goto(`${ORIGIN}/salon/read/heart-of-darkness?at=68`, { waitUntil: "domcontentloaded" });
+        await page.locator(".veil, .breath-now").first().waitFor({ timeout: 30_000 });
+        const sit = page.getByRole("button", { name: /^Sit$/ }).first();
+        if (await sit.isVisible().catch(() => false)) await sit.click();
+        await page.locator(".breath-now").waitFor({ timeout: 30_000 });
+        await page.waitForFunction(() => {
+          const frame = document.querySelector(".reader-frame");
+          return frame?.getAttribute("data-bound") === "full" && frame.getAttribute("data-face-ready") === "yes";
+        });
+        const report = await page.evaluate(async () => {
+          const host = document.querySelector("[data-reader-text]");
+          const now = document.querySelector(".breath-now");
+          if (!(host instanceof HTMLElement) || !(now instanceof HTMLElement)) throw new Error("reader missing");
+          const id = now.getAttribute("data-sentence") || "";
+          const text = (now.textContent || "").replace(/\s+/g, " ").trim();
+          const box = host.getBoundingClientRect();
+          const from = { x: box.left + box.width * 0.2, y: box.top + box.height * 0.7 };
+          const dy = -Math.round(box.height * 0.45);
+          const steps = 10;
+          const base = { bubbles: true, cancelable: true, pointerId: 11, pointerType: "touch", isPrimary: true };
+          let prev = now.getBoundingClientRect().top;
+          let worst = 0;
+          host.dispatchEvent(new PointerEvent("pointerdown", { ...base, clientX: from.x, clientY: from.y, buttons: 1 }));
+          for (let i = 1; i <= steps; i += 1) {
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+            host.dispatchEvent(
+              new PointerEvent("pointermove", {
+                ...base,
+                clientX: from.x,
+                clientY: from.y + (dy * i) / steps,
+                buttons: 1,
+              }),
+            );
+            const node = document.querySelector(`[data-sentence="${id}"]`);
+            if (!(node instanceof HTMLElement)) return { id, worst: 9999, missing: true, textSame: false };
+            const top = node.getBoundingClientRect().top;
+            worst = Math.min(worst, top - prev);
+            prev = top;
+          }
+          host.dispatchEvent(
+            new PointerEvent("pointerup", { ...base, clientX: from.x, clientY: from.y + dy, buttons: 0 }),
+          );
+          const node = document.querySelector(`[data-sentence="${id}"]`);
+          const textAfter = (node?.textContent || "").replace(/\s+/g, " ").trim();
+          return { id, worst: Math.round(worst), missing: false, textSame: textAfter === text };
+        });
+        assert.equal(report.missing, false, `${engine} ${width} dropped sentence ${report.id}`);
+        assert.equal(report.textSame, true, `${engine} ${width} rewrote the sentence`);
+        assert.ok(
+          report.worst > -120,
+          `${engine} ${width} jumped the line ${report.worst}px when the column took over`,
+        );
+        await context.close();
+      } finally {
+        await browser.close();
+      }
+    }
+    await check("chromium", 390, 844);
+    await check("chromium", 1280, 800);
+    if (!(await webkitInstalled())) {
+      if (webKitRequired()) throw new Error("WebKit is not installed; REQUIRE_WEBKIT=1");
+      skipWithoutWebKit(t);
+      return;
+    }
+    await check("webkit", 390, 844);
+    await check("webkit", 1280, 800);
+  },
+);
