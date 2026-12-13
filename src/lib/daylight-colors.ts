@@ -188,22 +188,31 @@ function sandColor(
   return ink;
 }
 
-function solidPhase(minute: number): DaylightPhase {
+/** Default night boundary. Wind-down may pass an earlier minute. */
+export const DEFAULT_NIGHT_MINUTE = 20 * 60 + 30;
+
+function solidPhase(minute: number, nightAt: number): DaylightPhase {
   if (minute >= 6 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 12 * 60 - BLEND_RADIUS_MINUTES - 1) {
     return "morning";
   }
   if (minute >= 12 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 18 * 60 - BLEND_RADIUS_MINUTES - 1) {
     return "midday";
   }
-  if (minute >= 18 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 20 * 60 + 30 - BLEND_RADIUS_MINUTES - 1) {
+  if (minute >= 18 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= nightAt - BLEND_RADIUS_MINUTES - 1) {
     return "evening";
   }
   return "night";
 }
 
-export function daylightAtMinute(minute: number): DaylightSample {
+export function daylightAtMinute(minute: number, nightAt = DEFAULT_NIGHT_MINUTE): DaylightSample {
   const m = normalizeMinute(minute);
-  for (const boundary of BOUNDARIES) {
+  const boundaries = [
+    BOUNDARIES[0],
+    BOUNDARIES[1],
+    BOUNDARIES[2],
+    { at: nightAt, from: "evening" as const, to: "night" as const },
+  ];
+  for (const boundary of boundaries) {
     const delta = m - boundary.at;
     if (delta < -BLEND_RADIUS_MINUTES || delta > BLEND_RADIUS_MINUTES) continue;
     const blend = smoothstep((delta + BLEND_RADIUS_MINUTES) / (BLEND_RADIUS_MINUTES * 2));
@@ -228,7 +237,7 @@ export function daylightAtMinute(minute: number): DaylightSample {
     };
   }
 
-  const phase = solidPhase(m);
+  const phase = solidPhase(m, nightAt);
   const solid = DAYLIGHT_SOLIDS[phase];
   const keep = markColor(solid.background, solid.ink);
   return {
@@ -246,8 +255,8 @@ export function daylightAtMinute(minute: number): DaylightSample {
 }
 
 /** Local clock — `getHours`, so the midnight wrap follows the device, not UTC. */
-export function daylightAt(date: Date): DaylightSample {
-  return daylightAtMinute(minutesOfDay(date));
+export function daylightAt(date: Date, nightAt = DEFAULT_NIGHT_MINUTE): DaylightSample {
+  return daylightAtMinute(minutesOfDay(date), nightAt);
 }
 
 function defaultStore(): Store | null {

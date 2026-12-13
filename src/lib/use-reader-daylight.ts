@@ -6,6 +6,7 @@ import {
   writeDaylightEnabled,
   type DaylightSample,
 } from "./daylight-colors.ts";
+import { nightBoundaryMinute } from "./tbr-wind.ts";
 import {
   PAGE_PAPER,
   applyStatusBarColorToDocument,
@@ -84,7 +85,7 @@ export function useReaderDaylight(): ReaderDaylight {
     const on = readDaylightEnabled();
     setEnabledState(on);
     const sync = () => {
-      const next = daylightAt(new Date());
+      const next = daylightAt(new Date(), nightBoundaryMinute());
       remember(readDaylightEnabled(), next);
       setSample(next);
     };
@@ -103,10 +104,12 @@ export function useReaderDaylight(): ReaderDaylight {
       setEnabledState(next);
     };
     window.addEventListener("storage", onStorage);
+    window.addEventListener("tbr-wind", sync);
     return () => {
       window.clearTimeout(timeout);
       if (interval) window.clearInterval(interval);
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener("tbr-wind", sync);
     };
   }, []);
 

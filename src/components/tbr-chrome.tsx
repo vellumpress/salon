@@ -1,5 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import chatSvg from "../../public/icons/chat.svg?raw";
+import circleSvg from "../../public/icons/circle.svg?raw";
+import homeSvg from "../../public/icons/home.svg?raw";
+import readSvg from "../../public/icons/read.svg?raw";
+import searchSvg from "../../public/icons/search.svg?raw";
+
+const ICON_FILES = {
+  search: searchSvg,
+  chat: chatSvg,
+  home: homeSvg,
+  read: readSvg,
+  circle: circleSvg,
+} as const;
 
 /** Hand-drawn marks. Stroke paths, slightly off a perfect circle, in currentColor. */
 export function TbrIcon({
@@ -9,6 +22,20 @@ export function TbrIcon({
   name: "search" | "chat" | "home" | "read" | "circle" | "you" | "sit";
   size?: number;
 }) {
+  const file = ICON_FILES[name as keyof typeof ICON_FILES];
+  if (file) {
+    const sized = file
+      .replace('width="24"', `width="${size}"`)
+      .replace('height="24"', `height="${size}"`);
+    return (
+      <span
+        className="tbr-glyph"
+        style={{ width: size, height: size }}
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: sized }}
+      />
+    );
+  }
   const common = {
     width: size,
     height: size,
@@ -133,9 +160,12 @@ const NAV = [
 export function TbrNav({
   current,
   read,
+  onTab,
 }: {
   current: "home" | "read" | "circle" | "you";
   read?: { id: string; at: number };
+  /** When set, Home, Circle, and You stay in the folded pages. Read still opens the book. */
+  onTab?: (id: "home" | "circle" | "you") => void;
 }) {
   return (
     <nav className="tbr-nav" aria-label="Sections">
@@ -167,8 +197,22 @@ export function TbrNav({
             </Link>
           );
         }
+        const foldTab = item.id === "home" || item.id === "circle" || item.id === "you" ? item.id : null;
         return (
-          <Link key={item.id} to={item.to} className={className} aria-current={on ? "page" : undefined}>
+          <Link
+            key={item.id}
+            to={item.to}
+            className={className}
+            aria-current={on ? "page" : undefined}
+            onClick={
+              onTab && foldTab
+                ? (event) => {
+                    event.preventDefault();
+                    onTab(foldTab);
+                  }
+                : undefined
+            }
+          >
             {body}
           </Link>
         );
