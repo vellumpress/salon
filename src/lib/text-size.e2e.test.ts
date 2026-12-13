@@ -177,7 +177,7 @@ async function checkReader(page: Page, label: string) {
   const initial = await geometry(page);
   assert.ok(initial.now && initial.now.height > 80, `${label} sharp band missing`);
   assert.ok(initial.font > 12, `${label} breath has no size`);
-  assert.match(initial.family, /Cormorant Garamond/);
+  assert.match(initial.family, /Sorts Mill Goudy/);
   assert.equal(initial.size, "0.90", `${label} did not open at the current size`);
   assert.ok(initial.progress != null, `${label} progress bar missing`);
 
@@ -185,8 +185,8 @@ async function checkReader(page: Page, label: string) {
   const slider = page.getByRole("slider", { name: "Text size" });
   const smallMark = page.locator(".text-size-mark-small");
   const largeMark = page.locator(".text-size-mark-large");
-  assert.match(await smallMark.evaluate((el) => getComputedStyle(el).fontFamily), /Outfit/);
-  assert.match(await largeMark.evaluate((el) => getComputedStyle(el).fontFamily), /Outfit/);
+  assert.match(await smallMark.evaluate((el) => getComputedStyle(el).fontFamily), /Azeret Mono/);
+  assert.match(await largeMark.evaluate((el) => getComputedStyle(el).fontFamily), /Azeret Mono/);
   assert.ok(
     Number.parseFloat(await smallMark.evaluate((el) => getComputedStyle(el).fontSize)) <
       Number.parseFloat(await largeMark.evaluate((el) => getComputedStyle(el).fontSize)),

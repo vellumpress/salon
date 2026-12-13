@@ -93,10 +93,12 @@ async function fontsOk(page: Page, where: string) {
     const named = family
       .split(",")
       .map((part) => part.replace(/["']/g, "").trim())
-      .filter((part) => part && !/^(sans-serif|serif|system-ui|emoji|monospace)$/i.test(part));
+      .filter(
+        (part) => part && !/^(sans-serif|serif|system-ui|emoji|monospace|ui-monospace|georgia)$/i.test(part),
+      );
     for (const name of named) {
       assert.ok(
-        name === "Outfit" || name === "Cormorant Garamond",
+        name === "Azeret Mono" || name === "Sorts Mill Goudy",
         `${where} font ${name} from ${family}`,
       );
     }

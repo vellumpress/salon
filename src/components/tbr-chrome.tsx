@@ -1,0 +1,182 @@
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+/** Hand-drawn marks. Stroke paths, slightly off a perfect circle, in currentColor. */
+export function TbrIcon({
+  name,
+  size = 16,
+}: {
+  name: "search" | "chat" | "home" | "read" | "circle" | "you" | "sit";
+  size?: number;
+}) {
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.05,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  if (name === "search") {
+    return (
+      <svg {...common}>
+        <path d="M11 5.2c2.8-.3 5.4 1.6 5.7 4.4.3 2.9-1.7 5.5-4.6 5.8-2.7.3-5.3-1.6-5.6-4.3C6.2 8 8.2 5.5 11 5.2z" />
+        <path d="M15.2 15.4l3.3 3.5" />
+      </svg>
+    );
+  }
+  if (name === "chat") {
+    return (
+      <svg {...common}>
+        <path d="M5 6.2h13.2c.4 2.2.2 6.4-.4 8.2-.4 1.2-1.6 1.8-3.2 1.7H9.2L5.4 19v-3.2C4.2 14.2 4 8.4 5 6.2z" />
+      </svg>
+    );
+  }
+  if (name === "home") {
+    return (
+      <svg {...common}>
+        <path d="M4.5 11.2L12 4.8l7.6 6.5" />
+        <path d="M7 10.6V19h10V10.4" />
+      </svg>
+    );
+  }
+  if (name === "read") {
+    return (
+      <svg {...common}>
+        <path d="M5 6.2c2.2-.5 4.4-.2 7 .6 2.6-.8 4.8-1.1 7-.6v11.2c-2.2-.4-4.6 0-7 1-2.4-1-4.8-1.4-7-1V6.2z" />
+        <path d="M12 6.8v11.2" />
+      </svg>
+    );
+  }
+  if (name === "circle") {
+    return (
+      <svg {...common}>
+        <path d="M8.2 9.2a2.1 2.2 0 1 1 .2 0" />
+        <path d="M15.6 9a2.1 2.2 0 1 1 .15.2" />
+        <path d="M5.2 17.2c.6-2.4 2.2-3.6 4.2-3.5 1.6.1 2.4 1 2.6 1.2.3-.3 1.2-1.2 2.8-1.2 2 .1 3.6 1.2 4.2 3.6" />
+      </svg>
+    );
+  }
+  if (name === "you") {
+    return (
+      <svg {...common}>
+        <path d="M12 5.4a3.1 3.2 0 1 1-.2.1" />
+        <path d="M6.2 18.4c.8-3 2.8-4.4 5.8-4.3 3 .1 5 1.4 5.8 4.4" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common} width={size} height={size}>
+      <path d="M8.2 4.2h7.4c.3 1.6.2 3.2 0 4.6-.4 2.2-1.2 3.6-3.6 5.2-2.4-1.5-3.3-3-3.7-5.2-.2-1.4-.3-3 0-4.6z" />
+      <path d="M8.4 19.2c1.2.5 2.4.7 3.6.6 1.2.1 2.4-.1 3.6-.6" />
+      <path d="M12 14.2v1.6" />
+      <path d="M9.2 8.4h5.4c-.2 2.2-.8 3.6-2.7 4.6-1.8-1-2.4-2.4-2.7-4.6z" fill="var(--tbr-grain, currentColor)" stroke="none" />
+    </svg>
+  );
+}
+
+export function TbrPen({ width }: { width: number }) {
+  const w = Math.max(26, width);
+  return (
+    <svg className="tbr-pen" width={w} height={6} viewBox={`0 0 ${w} 6`} aria-hidden="true">
+      <path
+        d={`M1 3.6 C${(w * 0.3).toFixed(1)} 2.2 ${(w * 0.6).toFixed(1)} 4.4 ${(w - 1).toFixed(1)} 2.8`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function TbrIndex({ cell }: { cell: 1 | 2 | 3 | 4 }) {
+  const on = (n: number) => (n === cell ? "tbr-index-on" : "tbr-index-off");
+  return (
+    <svg className="tbr-index" viewBox="0 0 13 13" width="13" height="13" aria-hidden="true">
+      <rect className={on(1)} x="0.5" y="0.5" width="5" height="5" />
+      <rect className={on(2)} x="7.5" y="0.5" width="5" height="5" />
+      <rect className={on(3)} x="0.5" y="7.5" width="5" height="5" />
+      <rect className={on(4)} x="7.5" y="7.5" width="5" height="5" />
+    </svg>
+  );
+}
+
+export function TbrTally() {
+  return (
+    <svg className="tbr-tally" viewBox="0 0 26 18" width="26" height="18" aria-hidden="true">
+      {[0, 1, 2, 3].map((i) => (
+        <path
+          key={i}
+          d={`M${3 + i * 5.5} 2.5 L${3.4 + i * 5.5} 15.5`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+      ))}
+      <path d="M0.5 12.5 C8 9 15 6.5 24 3" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const NAV = [
+  { id: "home", n: "1", label: "Home", to: "/", icon: "home" as const },
+  { id: "read", n: "2", label: "Read", to: "/curated", icon: "read" as const },
+  { id: "circle", n: "3", label: "Circle", to: "/clubs", icon: "circle" as const },
+  { id: "you", n: "4", label: "You", to: "/profile", icon: "you" as const },
+];
+
+export function TbrNav({
+  current,
+  read,
+}: {
+  current: "home" | "read" | "circle" | "you";
+  read?: { id: string; at: number };
+}) {
+  return (
+    <nav className="tbr-nav" aria-label="Sections">
+      {NAV.map((item) => {
+        const on = item.id === current;
+        const className = on ? "tbr-nav-item is-on" : "tbr-nav-item";
+        const body = (
+          <>
+            {on ? <TbrPen width={item.label.length * 7 + 26} /> : <span className="tbr-pen-gap" />}
+            <span className="tbr-nav-row">
+              <TbrIcon name={item.icon} />
+              <span>
+                {item.n} {item.label}
+              </span>
+            </span>
+          </>
+        );
+        if (item.id === "read" && read) {
+          return (
+            <Link
+              key={item.id}
+              to="/read/$workId"
+              params={{ workId: read.id }}
+              search={{ at: read.at }}
+              className={className}
+              aria-current={on ? "page" : undefined}
+            >
+              {body}
+            </Link>
+          );
+        }
+        return (
+          <Link key={item.id} to={item.to} className={className} aria-current={on ? "page" : undefined}>
+            {body}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function TbrAction({ children }: { children: ReactNode }) {
+  return <span className="tbr-action">{children}</span>;
+}

@@ -33,20 +33,20 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: "Outfit";
+  font-family: "Azeret Mono", ui-monospace, monospace;
   font-style: normal;
   font-weight: 400;
-  font-size: 11px;
-  line-height: 1.15;
-  letter-spacing: 0.012em;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
   color: inherit;
   opacity: 0.88;
 }
 
 .reading-progress-track {
   position: relative;
-  height: 2px;
-  border-radius: 999px;
+  height: 3px;
+  border-radius: 0;
   background: transparent;
 }
 
@@ -68,12 +68,17 @@
 
 .reading-progress-rail {
   right: 0;
-  opacity: 0.18;
+  top: 1px;
+  height: 1px;
+  opacity: 1;
+  background-color: var(--tbr-paper-rule, currentColor);
 }
 
 .reading-progress-fill {
-  opacity: 0.5;
+  opacity: 1;
+  height: 3px;
   max-width: 100%;
+  background-color: var(--tbr-paper-green, #1d5a4a);
 }
 
 .reading-progress-tick {

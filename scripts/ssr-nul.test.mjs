@@ -306,16 +306,16 @@ test("reading faces are local files and the offline page uses them", () => {
     const onDisk = new URL(`../public${file.replace(/^\/salon/, "")}`, import.meta.url);
     assert.equal(existsSync(onDisk), true, file);
   }
-  assert.match(css, /--font-sans:\s*"Outfit"/);
-  assert.match(css, /--font-serif:\s*"Cormorant Garamond"/);
+  assert.match(css, /--font-sans:\s*"Azeret Mono"/);
+  assert.match(css, /--font-serif:\s*"Sorts Mill Goudy"/);
   const sw = renderShellServiceWorker();
   const offline = sw.slice(sw.indexOf("function offlinePage"), sw.indexOf("function fallbackShell"));
-  assert.match(offline, /font-family:\\"Outfit\\"/);
-  assert.match(offline, /\/salon\/fonts\/outfit-latin-400-normal\.woff2/);
+  assert.match(offline, /font-family:\\"Sorts Mill Goudy\\"/);
+  assert.match(offline, /\/salon\/fonts\/sorts-mill-goudy-latin-400-normal\.woff2/);
   assert.doesNotMatch(offline, /system-ui|Times New Roman|Arial|ui-sans-serif|sans-serif/);
   const dest = mkdtempSync(join(tmpdir(), "salon-fonts-"));
   mkdirSync(join(dest, "fonts"));
-  writeFileSync(join(dest, "fonts", "outfit-latin-400-normal.woff2"), "woff");
+  writeFileSync(join(dest, "fonts", "azeret-mono-latin-400-normal.woff2"), "woff");
   const listed = collectShellPrecache(dest);
-  assert.ok(listed.extras.includes("/salon/fonts/outfit-latin-400-normal.woff2"));
+  assert.ok(listed.extras.includes("/salon/fonts/azeret-mono-latin-400-normal.woff2"));
 });

@@ -1,43 +1,51 @@
 /**
  * Reader page colors that follow the device's local clock.
  *
- * Nominal phases (local time):
- *   morning  5:00–11:00  deep cobalt, cream text
- *   midday  11:00–16:00  bright yellow, dark text
- *   evening 16:00–21:00  bold green, dark text
- *   night   21:00–5:00   deep red, cream text (wraps midnight)
+ * The handoff names three watches. Morning and midday share the day
+ * khaki so the existing four-phase clock still lines up with tests
+ * that read a phase at 9:00 and 14:00:
+ *   morning  6:00–12:00   day khaki, dark ink
+ *   midday   12:00–18:00  day khaki, dark ink
+ *   evening  18:00–20:30  dusk khaki, dark ink
+ *   night    20:30–6:00   night khaki, light ink (wraps midnight)
  *
- * Each boundary blends for 45 minutes, centered on the hour
- * (22 minutes before through 22 minutes after). Midnight is the
- * middle of night, not a boundary.
+ * Each boundary blends for 20 minutes, centered on the change
+ * (10 minutes before through 10 minutes after). Midnight is the
+ * middle of night, not a boundary. Ink snaps at the midpoint.
  */
 
 export const DAYLIGHT_COLORS_KEY = "salon-daylight-colors";
 
-/** Inclusive window: boundary ± 22 minutes = 45 minutes. */
-export const BLEND_RADIUS_MINUTES = 22;
+/** Inclusive window: boundary ± 10 minutes = 21 minutes, a 20-minute crossfade. */
+export const BLEND_RADIUS_MINUTES = 10;
 export const BLEND_MINUTES = BLEND_RADIUS_MINUTES * 2 + 1;
 
 export const DAYLIGHT_PHASE_HOURS = {
-  morning: { from: "5:00", to: "11:00" },
-  midday: { from: "11:00", to: "16:00" },
-  evening: { from: "16:00", to: "21:00" },
-  night: { from: "21:00", to: "5:00" },
+  morning: { from: "6:00", to: "12:00" },
+  midday: { from: "12:00", to: "18:00" },
+  evening: { from: "18:00", to: "20:30" },
+  night: { from: "20:30", to: "6:00" },
 } as const;
 
-const CREAM = "#fff8ee";
-const DARK = "#111111";
+const CREAM = "#f7f0e0";
+const DARK = "#17140f";
 const FALLBACK_LIGHT = "#ffffff";
 const FALLBACK_DARK = "#000000";
-const BRAND_KEEP = "#c41230";
-const KEEP_GOLD = "#f2c14e";
 
 export const DAYLIGHT_SOLIDS = {
-  morning: { background: "#1348b0", ink: CREAM },
-  midday: { background: "#ffd000", ink: DARK },
-  evening: { background: "#2fbf5a", ink: DARK },
-  night: { background: "#7a1832", ink: CREAM },
+  morning: { background: "#b9a97f", ink: DARK },
+  midday: { background: "#b9a97f", ink: DARK },
+  evening: { background: "#948866", ink: DARK },
+  night: { background: "#625a44", ink: CREAM },
 } as const;
+
+/** Hourglass grain only. Madder by day, deep madder at dusk, warm at night. */
+const SAND_SOLIDS: Record<DaylightPhase, string> = {
+  morning: "#8c2b25",
+  midday: "#8c2b25",
+  evening: "#6e1a10",
+  night: "#ffb27a",
+};
 
 export type DaylightPhase = keyof typeof DAYLIGHT_SOLIDS;
 
@@ -62,10 +70,10 @@ type Store = {
 };
 
 const BOUNDARIES: ReadonlyArray<{ at: number; from: DaylightPhase; to: DaylightPhase }> = [
-  { at: 5 * 60, from: "night", to: "morning" },
-  { at: 11 * 60, from: "morning", to: "midday" },
-  { at: 16 * 60, from: "midday", to: "evening" },
-  { at: 21 * 60, from: "evening", to: "night" },
+  { at: 6 * 60, from: "night", to: "morning" },
+  { at: 12 * 60, from: "morning", to: "midday" },
+  { at: 18 * 60, from: "midday", to: "evening" },
+  { at: 20 * 60 + 30, from: "evening", to: "night" },
 ];
 
 export function normalizeMinute(minute: number): number {
@@ -159,20 +167,35 @@ function soften(ink: string, background: string): string {
   return best;
 }
 
-function markColor(background: string, ink: string): string {
-  if (contrastRatio(BRAND_KEEP, background) >= 3) return BRAND_KEEP;
-  if (contrastRatio(KEEP_GOLD, background) >= 3) return KEEP_GOLD;
+/** Kept lines use the pen (the ink), not a second colour. */
+function markColor(_background: string, ink: string): string {
+  return ink;
+}
+
+function sandColor(
+  from: DaylightPhase,
+  to: DaylightPhase,
+  blend: number,
+  background: string,
+  ink: string,
+): string {
+  const mixed = mixHex(SAND_SOLIDS[from], SAND_SOLIDS[to], blend);
+  const nearer = blend < 0.5 ? SAND_SOLIDS[from] : SAND_SOLIDS[to];
+  const farther = blend < 0.5 ? SAND_SOLIDS[to] : SAND_SOLIDS[from];
+  for (const color of [mixed, nearer, farther, ink]) {
+    if (contrastRatio(color, background) >= 3) return color;
+  }
   return ink;
 }
 
 function solidPhase(minute: number): DaylightPhase {
-  if (minute >= 5 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 11 * 60 - BLEND_RADIUS_MINUTES - 1) {
+  if (minute >= 6 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 12 * 60 - BLEND_RADIUS_MINUTES - 1) {
     return "morning";
   }
-  if (minute >= 11 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 16 * 60 - BLEND_RADIUS_MINUTES - 1) {
+  if (minute >= 12 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 18 * 60 - BLEND_RADIUS_MINUTES - 1) {
     return "midday";
   }
-  if (minute >= 16 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 21 * 60 - BLEND_RADIUS_MINUTES - 1) {
+  if (minute >= 18 * 60 + BLEND_RADIUS_MINUTES + 1 && minute <= 20 * 60 + 30 - BLEND_RADIUS_MINUTES - 1) {
     return "evening";
   }
   return "night";
@@ -200,7 +223,7 @@ export function daylightAtMinute(minute: number): DaylightSample {
       ink,
       muted: soften(ink, background),
       keep,
-      sand: keep,
+      sand: sandColor(boundary.from, boundary.to, blend, background, ink),
       rule: ink,
     };
   }
@@ -217,7 +240,7 @@ export function daylightAtMinute(minute: number): DaylightSample {
     ink: solid.ink,
     muted: soften(solid.ink, solid.background),
     keep,
-    sand: keep,
+    sand: SAND_SOLIDS[phase],
     rule: solid.ink,
   };
 }

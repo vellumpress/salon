@@ -20,6 +20,7 @@ import {
 import { watchShellUpdates } from "@/lib/shell-update";
 import { attachVisualViewport } from "@/lib/vvh";
 import { FACE_HOLD_CSS, whenReaderFacesReady } from "@/lib/reader-faces";
+import { applyTbrTime } from "@/lib/tbr-time";
 import appCss from "../styles.css?url";
 
 function VisualViewport() {
@@ -40,9 +41,20 @@ function BootMark() {
 }
 
 /**
- * Nothing is readable until Outfit and Cormorant have actually loaded.
+ * Nothing is readable until Sorts Mill Goudy and Azeret Mono have loaded.
  * The hold is paint-only: it does not change face readiness or grouping.
  */
+/** Day, dusk, and night. A head script paints before React; this keeps the clock moving. */
+function TbrClock() {
+  useEffect(() => {
+    const tick = () => applyTbrTime(document.documentElement);
+    tick();
+    const id = window.setInterval(tick, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return null;
+}
+
 function FaceHold() {
   useEffect(() => {
     let live = true;
@@ -127,7 +139,7 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: "https://vellumpress.github.io/salon/og.jpg" },
       { name: "twitter:title", content: WORDMARK },
       { name: "twitter:description", content: APP_DESCRIPTION },
-      { name: "theme-color", content: "#F3F1EB" },
+      { name: "theme-color", content: "#28508e" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
@@ -140,21 +152,21 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       {
         rel: "preload",
-        href: withBase("/fonts/outfit-latin-400-normal.woff2"),
+        href: withBase("/fonts/azeret-mono-latin-400-normal.woff2"),
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
       {
         rel: "preload",
-        href: withBase("/fonts/cormorant-garamond-latin-400-normal.woff2"),
+        href: withBase("/fonts/sorts-mill-goudy-latin-400-normal.woff2"),
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
       {
         rel: "preload",
-        href: withBase("/fonts/cormorant-garamond-latin-400-italic.woff2"),
+        href: withBase("/fonts/sorts-mill-goudy-latin-400-italic.woff2"),
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
@@ -180,6 +192,7 @@ export const Route = createRootRoute({
         <StatusBarSync />
         <BootMark />
         <FaceHold />
+        <TbrClock />
         <VisualViewport />
         <DeferredRemoteSync />
         <OfflineMark />

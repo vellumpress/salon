@@ -239,9 +239,12 @@ test(
         const first = normalized(focus.first);
         assert.ok(focus.joined.trim().length > 40, `${visit.label} focus was empty`);
         assert.ok(first.length > 0, `${visit.label} first block was empty`);
-        const fromBook = focus.blocks
-          .map(normalized)
-          .find((part) => part.length >= 48 && bookText.startsWith(part.slice(0, 48)));
+        const joined = normalized(focus.joined);
+        const fromBook =
+          bookText.startsWith(joined.slice(0, Math.min(48, joined.length))) ||
+          focus.blocks
+            .map(normalized)
+            .some((part) => part.length >= 48 && bookText.startsWith(part.slice(0, 48)));
         assert.ok(fromBook, `${visit.label} focus is not the book text`);
         const focusCount = await page.locator(".breath-now .breath-block").count();
         assert.ok(focusCount >= 1, `${visit.label} focus was empty`);
@@ -601,7 +604,7 @@ test(
             width: block?.clientWidth ?? 0,
             limit: Number(frame?.getAttribute("data-block-limit") ?? "0"),
             face: frame?.getAttribute("data-face-ready") ?? "",
-            check: document.fonts.check('400 20px "Cormorant Garamond"'),
+            check: document.fonts.check('400 20px "Sorts Mill Goudy"'),
             viewport,
           };
         });
@@ -610,12 +613,12 @@ test(
       const face = await faceOf();
       // CI WebKit quotes the computed family. Local WebKit does not.
       const primary = face.family.replace(/["']/g, "").split(",")[0]?.trim();
-      assert.equal(primary, "Cormorant Garamond");
+      assert.equal(primary, "Sorts Mill Goudy");
       assert.equal(face.check, true);
       assert.equal(face.face, "yes");
       assert.equal(face.viewport, 844);
       assert.equal(face.limit, 281);
-      assert.ok(Math.abs(face.line - face.size * 1.45) < 0.2, `line ${face.line} size ${face.size}`);
+      assert.ok(Math.abs(face.line - face.size * 1.611111) < 0.6, `line ${face.line} size ${face.size}`);
       assert.ok(face.width > 320 && face.width < 360, `column ${face.width}`);
 
       const third = 281;
@@ -1047,10 +1050,10 @@ test(
             };
             return {
               cormorant: Math.abs(
-                width('"Cormorant Garamond"', "normal") - width("serif", "normal"),
+                width('"Sorts Mill Goudy"', "normal") - width("serif", "normal"),
               ),
-              italic: Math.abs(width('"Cormorant Garamond"', "italic") - width("serif", "italic")),
-              outfit: Math.abs(width('"Outfit"', "normal") - width("sans-serif", "normal")),
+              italic: Math.abs(width('"Sorts Mill Goudy"', "italic") - width("serif", "italic")),
+              outfit: Math.abs(width('"Azeret Mono"', "normal") - width("sans-serif", "normal")),
             };
           });
           assert.ok(

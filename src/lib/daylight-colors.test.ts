@@ -17,10 +17,10 @@ import {
 } from "./daylight-colors.ts";
 
 const BOUNDARIES = [
-  { minute: 5 * 60, from: "night", to: "morning" },
-  { minute: 11 * 60, from: "morning", to: "midday" },
-  { minute: 16 * 60, from: "midday", to: "evening" },
-  { minute: 21 * 60, from: "evening", to: "night" },
+  { minute: 6 * 60, from: "night", to: "morning" },
+  { minute: 12 * 60, from: "morning", to: "midday" },
+  { minute: 18 * 60, from: "midday", to: "evening" },
+  { minute: 20 * 60 + 30, from: "evening", to: "night" },
 ] as const;
 
 function memoryStore(initial?: Record<string, string>) {
@@ -39,8 +39,8 @@ function memoryStore(initial?: Record<string, string>) {
 test("nominal phases use saturated solids at the middle of each watch", () => {
   const centers: Array<[number, DaylightPhase]> = [
     [8 * 60, "morning"],
-    [13 * 60 + 30, "midday"],
-    [18 * 60 + 30, "evening"],
+    [14 * 60, "midday"],
+    [19 * 60, "evening"],
     [23 * 60, "night"],
     [1 * 60, "night"],
     [0, "night"],
@@ -58,22 +58,22 @@ test("nominal phases use saturated solids at the middle of each watch", () => {
 });
 
 test("phase hours and blend window are the published clock", () => {
-  assert.equal(BLEND_MINUTES, 45);
-  assert.deepEqual(DAYLIGHT_PHASE_HOURS.morning, { from: "5:00", to: "11:00" });
-  assert.deepEqual(DAYLIGHT_PHASE_HOURS.midday, { from: "11:00", to: "16:00" });
-  assert.deepEqual(DAYLIGHT_PHASE_HOURS.evening, { from: "16:00", to: "21:00" });
-  assert.deepEqual(DAYLIGHT_PHASE_HOURS.night, { from: "21:00", to: "5:00" });
-  assert.equal(DAYLIGHT_SOLIDS.morning.background, "#1348b0");
-  assert.equal(DAYLIGHT_SOLIDS.morning.ink, "#fff8ee");
-  assert.equal(DAYLIGHT_SOLIDS.midday.background, "#ffd000");
-  assert.equal(DAYLIGHT_SOLIDS.midday.ink, "#111111");
-  assert.equal(DAYLIGHT_SOLIDS.evening.background, "#2fbf5a");
-  assert.equal(DAYLIGHT_SOLIDS.evening.ink, "#111111");
-  assert.equal(DAYLIGHT_SOLIDS.night.background, "#7a1832");
-  assert.equal(DAYLIGHT_SOLIDS.night.ink, "#fff8ee");
+  assert.equal(BLEND_MINUTES, 21);
+  assert.deepEqual(DAYLIGHT_PHASE_HOURS.morning, { from: "6:00", to: "12:00" });
+  assert.deepEqual(DAYLIGHT_PHASE_HOURS.midday, { from: "12:00", to: "18:00" });
+  assert.deepEqual(DAYLIGHT_PHASE_HOURS.evening, { from: "18:00", to: "20:30" });
+  assert.deepEqual(DAYLIGHT_PHASE_HOURS.night, { from: "20:30", to: "6:00" });
+  assert.equal(DAYLIGHT_SOLIDS.morning.background, "#b9a97f");
+  assert.equal(DAYLIGHT_SOLIDS.morning.ink, "#17140f");
+  assert.equal(DAYLIGHT_SOLIDS.midday.background, "#b9a97f");
+  assert.equal(DAYLIGHT_SOLIDS.midday.ink, "#17140f");
+  assert.equal(DAYLIGHT_SOLIDS.evening.background, "#948866");
+  assert.equal(DAYLIGHT_SOLIDS.evening.ink, "#17140f");
+  assert.equal(DAYLIGHT_SOLIDS.night.background, "#625a44");
+  assert.equal(DAYLIGHT_SOLIDS.night.ink, "#f7f0e0");
 });
 
-test("blend boundaries ease across 45 minutes and match the solids outside", () => {
+test("blend boundaries ease across 20 minutes and match the solids outside", () => {
   for (const boundary of BOUNDARIES) {
     const before = daylightAtMinute(boundary.minute - BLEND_RADIUS_MINUTES - 1);
     const open = daylightAtMinute(boundary.minute - BLEND_RADIUS_MINUTES);
@@ -96,8 +96,10 @@ test("blend boundaries ease across 45 minutes and match the solids outside", () 
     assert.equal(mid.to, boundary.to);
     assert.ok(Math.abs(mid.blend - 0.5) < 1e-9, `${boundary.minute} blend ${mid.blend}`);
     assert.equal(mid.background, mixHex(fromHex, toHex, 0.5));
-    assert.notEqual(mid.background, fromHex);
-    assert.notEqual(mid.background, toHex);
+    if (fromHex !== toHex) {
+      assert.notEqual(mid.background, fromHex);
+      assert.notEqual(mid.background, toHex);
+    }
 
     assert.equal(close.blend, 1);
     assert.equal(close.background, toHex);
@@ -127,7 +129,7 @@ test("midnight stays night — the wrap is not a blend", () => {
 
   assert.equal(daylightAtMinute(-30).background, daylightAtMinute(23 * 60 + 30).background);
   assert.equal(daylightAtMinute(1440 + 60).phase, "night");
-  assert.equal(daylightAtMinute(1440 + 8 * 60).background, DAYLIGHT_SOLIDS.morning.background);
+  assert.equal(daylightAtMinute(1440 + 9 * 60).background, DAYLIGHT_SOLIDS.morning.background);
 });
 
 test("local Date hours follow the device clock across midnight", () => {

@@ -3,19 +3,15 @@ import { withBase } from "./site.ts";
 /**
  * Files the reader paints. Latin and Latin-ext ship as separate unicode-range
  * faces; a paragraph is not shown until both are in hand.
- * Outfit 300 is declared and unused.
+ * Sorts Mill Goudy (roman and italic) and Azeret Mono, weight 400.
  */
 const READER_FACE_FILES = [
-  "outfit-latin-400-normal.woff2",
-  "outfit-latin-ext-400-normal.woff2",
-  "outfit-latin-500-normal.woff2",
-  "outfit-latin-ext-500-normal.woff2",
-  "cormorant-garamond-latin-400-normal.woff2",
-  "cormorant-garamond-latin-ext-400-normal.woff2",
-  "cormorant-garamond-latin-500-normal.woff2",
-  "cormorant-garamond-latin-ext-500-normal.woff2",
-  "cormorant-garamond-latin-400-italic.woff2",
-  "cormorant-garamond-latin-ext-400-italic.woff2",
+  "sorts-mill-goudy-latin-400-normal.woff2",
+  "sorts-mill-goudy-latin-ext-400-normal.woff2",
+  "sorts-mill-goudy-latin-400-italic.woff2",
+  "sorts-mill-goudy-latin-ext-400-italic.woff2",
+  "azeret-mono-latin-400-normal.woff2",
+  "azeret-mono-latin-ext-400-normal.woff2",
 ] as const;
 
 /**
@@ -62,13 +58,11 @@ function faceWidth(family: string, style: string, weight: string): number {
 function realFacesInUse(): boolean {
   const gap = (family: string, style: string, weight: string, generic: string) =>
     Math.abs(faceWidth(`"${family}"`, style, weight) - faceWidth(generic, style, weight));
-  // At 100px, Cormorant roman is only a few pixels off the Linux fallback.
-  // Six pixels clears that gap and still rejects an unloaded face.
+  // Six pixels clears a generic fallback and still rejects an unloaded face.
   return (
-    gap("Cormorant Garamond", "normal", "400", "serif") >= 6 &&
-    gap("Cormorant Garamond", "italic", "400", "serif") >= 6 &&
-    gap("Outfit", "normal", "400", "sans-serif") >= 6 &&
-    gap("Outfit", "normal", "500", "sans-serif") >= 6
+    gap("Sorts Mill Goudy", "normal", "400", "serif") >= 6 &&
+    gap("Sorts Mill Goudy", "italic", "400", "serif") >= 6 &&
+    gap("Azeret Mono", "normal", "400", "sans-serif") >= 6
   );
 }
 

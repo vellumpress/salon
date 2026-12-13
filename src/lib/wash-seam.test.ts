@@ -170,7 +170,7 @@ async function phone(browser: Browser, tint: "evening" | "night" | "off") {
   });
   const page = await context.newPage();
   await page.clock.install({
-    time: new Date(tint === "night" ? "2026-10-27T03:30:00Z" : "2026-10-27T00:30:00Z"),
+    time: new Date(tint === "night" ? "2026-10-27T04:30:00Z" : "2026-10-26T23:00:00Z"),
   });
   await page.addInitScript((mode) => {
     localStorage.clear();
