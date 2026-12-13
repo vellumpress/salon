@@ -235,7 +235,7 @@ async function cover(page: Page): Promise<Cover> {
       return getComputedStyle(document.documentElement).backgroundColor;
     };
     const pane = document.querySelector(".reading-pane");
-    const dock = document.querySelector(".home-dock");
+    const dock = document.querySelector(".tbr-nav");
     return {
       vh,
       shellBottom: box ? Math.round(box.bottom) : 0,
@@ -316,7 +316,7 @@ test(
         assert.equal(short.pad, "0px");
 
         await page.goto(`${ORIGIN}/salon/`, { waitUntil: "domcontentloaded" });
-        await page.locator(".home-dock").waitFor();
+        await page.locator(".tbr-nav").waitFor();
         const home = await cover(page);
         assert.equal(home.pad, "0px");
         assert.ok(home.dockBottom != null);

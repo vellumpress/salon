@@ -236,13 +236,13 @@ async function assertOverlayQuiet(page: Page) {
   assert.equal(paint.shadow, "none");
   assert.equal(paint.backdrop, "none");
   assert.ok(paint.webkitBackdrop === "none" || paint.webkitBackdrop === "");
-  assert.match(paint.family, /Outfit/);
+  assert.match(paint.family, /Azeret Mono/);
   assert.doesNotMatch(paint.family, /sans-serif|serif|system-ui|Arial|Helvetica|Georgia|Times|ui-sans|ui-serif|font8x8/);
   assert.equal(paint.overflow, "hidden");
   assert.equal(paint.whiteSpace, "nowrap");
   assert.equal(paint.ellipsis, "ellipsis");
-  assert.equal(paint.trackHeight, "2px");
-  assert.match(paint.radius, /999px|1e\+?7px|9999/);
+  assert.equal(paint.trackHeight, "3px");
+  assert.match(paint.radius, /^0px$/);
 }
 
 async function assertFaces(page: Page, requested: string[]) {
@@ -257,17 +257,17 @@ async function assertFaces(page: Page, requested: string[]) {
   });
   assert.ok(families.length > 0, "no faces loaded");
   for (const family of families) {
-    assert.match(family, /^(Outfit|Cormorant Garamond)$/, `unexpected face ${family}`);
+    assert.match(family, /^(Azeret Mono|Sorts Mill Goudy)$/, `unexpected face ${family}`);
   }
-  assert.ok(families.includes("Outfit"));
-  assert.ok(families.includes("Cormorant Garamond"));
+  assert.ok(families.includes("Azeret Mono"));
+  assert.ok(families.includes("Sorts Mill Goudy"));
   for (const url of requested) {
-    assert.match(url, /outfit|cormorant/i, `unexpected font request ${url}`);
+    assert.match(url, /azeret-mono|sorts-mill-goudy/i, `unexpected font request ${url}`);
   }
 }
 
 test(
-  "progress increases on a forward tap, the overlay leaves the spotlight rect, and only Outfit and Cormorant load",
+  "progress increases on a forward tap, the overlay leaves the spotlight rect, and only Goudy and Azeret load",
   { timeout: 180_000 },
   async () => {
     const fonts: string[] = [];

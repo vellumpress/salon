@@ -484,10 +484,11 @@ test("homepage Curated is the only curated block; Adapted stays a deep link", ()
   assert.doesNotMatch(src, /STRIP_DRIFT|stripDriftDelta|stripItems|adapted-scroller/);
   assert.doesNotMatch(src, /to=["']\/read\/\$workId["']/);
   assert.doesNotMatch(src, /FEATURED_CAROUSEL|NEXT_FEATURED|CLASSIC_LOCAL_WORKS|ADAPTED_WORKS/);
-  assert.doesNotMatch(home, /FeaturedStrip|featured-strip|cell-featured|Featured|AdaptedStrip|NextStrip/);
-  assert.match(home, /<CuratedStrip /);
-  assert.match(home, /Rituals/);
-  assert.match(home, /Read together/);
+  assert.doesNotMatch(home, /FeaturedStrip|featured-strip|cell-featured|AdaptedStrip|NextStrip/);
+  assert.doesNotMatch(home, /\bFeatured\b|\bAdapted\b/);
+  assert.match(home, /to="\/curated"/);
+  assert.match(home, /to="\/rituals"/);
+  assert.match(home, /to="\/together"/);
   assert.doesNotMatch(css, /\.cell-featured|\.featured-kicker/);
   assert.match(lane, /ADAPTED_WORKS/);
   assert.match(lane, /to=["']\/read\/\$workId["']/);

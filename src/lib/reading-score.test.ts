@@ -498,12 +498,9 @@ test("homepage score tile sits beside the resume column and reuses the You daily
   const mark = readFileSync(new URL("../components/you-friends-mark.tsx", import.meta.url), "utf8");
   const chip = readFileSync(new URL("../components/daily-score-chip.tsx", import.meta.url), "utf8");
 
-  assert.match(
-    home,
-    /data-home-continue[\s\S]*className="resume-column[\s\S]*Resume[\s\S]*resume-continue[\s\S]*Continue[\s\S]*DailyScoreChip placement="continue"/,
-  );
+  assert.match(home, /data-home-continue[\s\S]*DailyScoreChip placement="continue"/);
+  assert.match(home, /unfold to read/);
   assert.doesNotMatch(home, /continue-score/);
-  assert.match(home, /showScore=\{hydrated && !showResume\}/);
   assert.match(mark, /showScore \? <DailyScoreChip \/> : null/);
   assert.match(mark, /Friends[\s\S]*You/);
 
@@ -516,7 +513,6 @@ test("homepage score tile sits beside the resume column and reuses the You daily
   assert.doesNotMatch(chip, /weeklyScore|monthlyScore/);
 
   const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(home, /data-resume-fill=\{resumeFill\}/);
   assert.match(css, /\.daily-score-chip--continue \{[^}]*background: var\(--color-paper\);[^}]*color: var\(--color-ink\);/s);
   assert.match(
     css,

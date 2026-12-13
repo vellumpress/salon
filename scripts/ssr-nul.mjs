@@ -191,18 +191,12 @@ export const STATIC_CACHE_NAME = "tbr-static";
  * has the reading faces.
  */
 export const FONT_FILES = [
-  "/salon/fonts/outfit-latin-300-normal.woff2",
-  "/salon/fonts/outfit-latin-400-normal.woff2",
-  "/salon/fonts/outfit-latin-500-normal.woff2",
-  "/salon/fonts/outfit-latin-ext-300-normal.woff2",
-  "/salon/fonts/outfit-latin-ext-400-normal.woff2",
-  "/salon/fonts/outfit-latin-ext-500-normal.woff2",
-  "/salon/fonts/cormorant-garamond-latin-400-normal.woff2",
-  "/salon/fonts/cormorant-garamond-latin-400-italic.woff2",
-  "/salon/fonts/cormorant-garamond-latin-500-normal.woff2",
-  "/salon/fonts/cormorant-garamond-latin-ext-400-normal.woff2",
-  "/salon/fonts/cormorant-garamond-latin-ext-400-italic.woff2",
-  "/salon/fonts/cormorant-garamond-latin-ext-500-normal.woff2",
+  "/salon/fonts/sorts-mill-goudy-latin-400-normal.woff2",
+  "/salon/fonts/sorts-mill-goudy-latin-ext-400-normal.woff2",
+  "/salon/fonts/sorts-mill-goudy-latin-400-italic.woff2",
+  "/salon/fonts/sorts-mill-goudy-latin-ext-400-italic.woff2",
+  "/salon/fonts/azeret-mono-latin-400-normal.woff2",
+  "/salon/fonts/azeret-mono-latin-ext-400-normal.woff2",
 ];
 
 /**
@@ -828,7 +822,7 @@ function precacheBuild() {
   }).catch(function () {});
 }
 function offlinePage() {
-  var html = "<!DOCTYPE html><html lang=\\"en\\"><head><meta charset=\\"utf-8\\"><meta name=\\"viewport\\" content=\\"width=device-width,initial-scale=1\\"><title>tbr</title><style>@font-face{font-family:\\"Outfit\\";font-style:normal;font-weight:400;font-display:block;src:url(\\"/salon/fonts/outfit-latin-400-normal.woff2\\") format(\\"woff2\\")}html,body{margin:0;background:#F3F1EB;color:#111111;font:16px/1.45 \\"Outfit\\"}main{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}button{margin-top:24px;height:48px;padding:0 18px;border:0;background:#111111;color:#F3F1EB;font:inherit;cursor:pointer}</style></head><body><main><p>Offline</p><p style=\\"margin-top:8px\\">tbr is on this phone. Connect once so it can open without a network.</p><button type=\\"button\\" onclick=\\"location.reload()\\">Retry</button></main></body></html>";
+  var html = "<!DOCTYPE html><html lang=\\"en\\"><head><meta charset=\\"utf-8\\"><meta name=\\"viewport\\" content=\\"width=device-width,initial-scale=1\\"><title>tbr.</title><style>@font-face{font-family:\\"Sorts Mill Goudy\\";font-style:normal;font-weight:400;font-display:swap;src:url(\\"/salon/fonts/sorts-mill-goudy-latin-400-normal.woff2\\") format(\\"woff2\\")}html,body{margin:0;background:#b9a97f;color:#17140f;font:400 16px/22px \\"Sorts Mill Goudy\\"}main{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}button{margin-top:24px;height:48px;padding:0 18px;border:0;border-radius:0;background:#17140f;color:#b9a97f;font:inherit;cursor:pointer}</style></head><body><main><p>Offline</p><p style=\\"margin-top:8px\\">tbr. is on this phone. Connect once so it can open without a network.</p><button type=\\"button\\" onclick=\\"location.reload()\\">Retry</button></main></body></html>";
   return new Response(html, {
     status: 200,
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },

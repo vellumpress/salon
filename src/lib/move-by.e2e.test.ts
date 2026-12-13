@@ -192,13 +192,13 @@ async function check(page: Page, label: string) {
   assert.ok(labelBox && moveBox, `${label} text size or move by missing`);
   assert.ok(moveBox.y >= labelBox.y - 2, `${label} move by is not next to the text size slider`);
   assert.equal((await move.locator("#reader-move-by-label").innerText()).replace(/\s+/g, " ").trim(), "Move by");
-  assert.match(await move.evaluate((el) => getComputedStyle(el).fontFamily), /Outfit/);
+  assert.match(await move.evaluate((el) => getComputedStyle(el).fontFamily), /Azeret Mono/);
   assert.equal(await move.evaluate((el) => getComputedStyle(el).textTransform), "none");
   const scrollBtn = page.getByRole("button", { name: "Scroll", exact: true });
   const tapBtn = page.getByRole("button", { name: "Tap", exact: true });
   assert.equal(await scrollBtn.getAttribute("aria-pressed"), "true");
   assert.equal(await tapBtn.getAttribute("aria-pressed"), "false");
-  assert.match(await scrollBtn.evaluate((el) => getComputedStyle(el).fontFamily), /Outfit/);
+  assert.match(await scrollBtn.evaluate((el) => getComputedStyle(el).fontFamily), /Azeret Mono/);
   await page.getByRole("group", { name: "Sitting length" }).waitFor();
   await page.getByRole("button", { name: "20", exact: true }).click();
   const beforeKeep = (await bands(page)).key;

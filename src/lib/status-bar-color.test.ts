@@ -23,31 +23,26 @@ function channel(hex: string, index: number): number {
   return Number.parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16);
 }
 
-test("night and morning strips match the page, because white glyphs already clear", () => {
-  for (const phase of ["night", "morning"] as const) {
-    const background = DAYLIGHT_SOLIDS[phase].background;
+test("installed status glyphs clear 4.5 on every reader page and the resting paper", () => {
+  const pages = [...Object.values(DAYLIGHT_SOLIDS).map((solid) => solid.background), PAGE_PAPER];
+  for (const background of pages) {
     const paint = statusBarPaint(background, true);
     assert.equal(paint.page, background);
-    assert.equal(paint.strip, background);
-    assert.ok(contrastRatio(STATUS_GLYPH, background) >= STATUS_MIN_CONTRAST);
-  }
-});
-
-test("midday, evening, and paper deepen only toward ink until white glyphs clear 4.5", () => {
-  const pages = [DAYLIGHT_SOLIDS.midday.background, DAYLIGHT_SOLIDS.evening.background, PAGE_PAPER];
-  for (const background of pages) {
-    assert.ok(contrastRatio(STATUS_GLYPH, background) < STATUS_MIN_CONTRAST);
-    const strip = statusStripColor(background);
-    assert.notEqual(strip, background);
-    assert.ok(contrastRatio(STATUS_GLYPH, strip) >= STATUS_MIN_CONTRAST);
-    assert.ok(relativeLuminance(strip) < relativeLuminance(background));
-    for (let index = 0; index < 3; index++) {
-      const pageChannel = channel(background, index);
-      const inkChannel = channel(STATUS_INK, index);
-      const stripChannel = channel(strip, index);
-      const lo = Math.min(pageChannel, inkChannel) - 1;
-      const hi = Math.max(pageChannel, inkChannel) + 1;
-      assert.ok(stripChannel >= lo && stripChannel <= hi, `${background} → ${strip}`);
+    assert.ok(contrastRatio(STATUS_GLYPH, paint.strip) >= STATUS_MIN_CONTRAST, background);
+    if (contrastRatio(STATUS_GLYPH, background) >= STATUS_MIN_CONTRAST) {
+      assert.equal(paint.strip, background);
+    } else {
+      assert.notEqual(paint.strip, background);
+      assert.ok(relativeLuminance(paint.strip) < relativeLuminance(background));
+      const strip = paint.strip;
+      for (let index = 0; index < 3; index++) {
+        const pageChannel = channel(background, index);
+        const inkChannel = channel(STATUS_INK, index);
+        const stripChannel = channel(strip, index);
+        const lo = Math.min(pageChannel, inkChannel) - 1;
+        const hi = Math.max(pageChannel, inkChannel) + 1;
+        assert.ok(stripChannel >= lo && stripChannel <= hi, `${background} → ${strip}`);
+      }
     }
   }
 });
@@ -73,7 +68,7 @@ test("theme-color follows the live page, and the strip variable is the safe shad
   assert.equal(safari.strip, safari.page);
 
   const night = applyStatusBarColor(DAYLIGHT_SOLIDS.night.background, host, true);
-  assert.equal(attrs.get("content"), "#7a1832");
+  assert.equal(attrs.get("content"), DAYLIGHT_SOLIDS.night.background);
   assert.equal(night.page, night.strip);
 
   const paper = applyStatusBarColor("rgb(243, 241, 235)", host, true);
@@ -184,14 +179,10 @@ test("the shell paints under the status bar and daylight publishes theme-color",
   assert.match(css, /--mark-row:\s*calc\(3rem \+ env\(safe-area-inset-top/);
 });
 
-test("black-translucent strips keep the deepened shades, and night and morning stay exact", () => {
-  assert.equal(statusStripColor(DAYLIGHT_SOLIDS.evening.background), "#258743");
-  assert.equal(statusStripColor(DAYLIGHT_SOLIDS.midday.background), "#8d7408");
-  assert.equal(statusStripColor(PAGE_PAPER), "#777674");
-  assert.equal(statusStripColor(DAYLIGHT_SOLIDS.night.background), "#7a1832");
-  assert.equal(statusStripColor(DAYLIGHT_SOLIDS.morning.background), "#1348b0");
-  assert.equal(statusBarPaint(DAYLIGHT_SOLIDS.night.background, true).strip, "#7a1832");
-  assert.equal(statusBarPaint(DAYLIGHT_SOLIDS.midday.background, false).strip, "#ffd000");
+test("safari leaves a light page alone, and a dark page stays exact", () => {
+  assert.equal(statusBarPaint(DAYLIGHT_SOLIDS.midday.background, false).strip, DAYLIGHT_SOLIDS.midday.background);
+  assert.equal(statusBarPaint(DAYLIGHT_SOLIDS.night.background, true).page, DAYLIGHT_SOLIDS.night.background);
+  assert.ok(contrastRatio(STATUS_GLYPH, statusStripColor(PAGE_PAPER)) >= STATUS_MIN_CONTRAST);
 });
 
 function cssBlock(css: string, selector: string): string {

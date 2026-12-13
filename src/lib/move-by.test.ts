@@ -81,7 +81,10 @@ test("move by sits next to text size, in Outfit, and leaves sits, scores, and th
 
   assert.match(css, /\.move-by-row\s*\{[^}]*font-family:\s*var\(--font-sans\)[^}]*text-transform:\s*none/);
   assert.match(css, /\.move-by-choices button\s*\{[^}]*font-family:\s*var\(--font-sans\)/);
-  assert.doesNotMatch(css, /font-family:\s*["'](?!Outfit|Cormorant Garamond)[^"']+["']/);
+  assert.doesNotMatch(
+    css,
+    /font-family:\s*["'](?!Outfit|Cormorant Garamond|Sorts Mill Goudy|Azeret Mono)[^"']+["']/,
+  );
 
   const bands = css.match(/\.focus-band-now\s*\{[^}]+\}/)?.[0] ?? "";
   assert.match(bands, /height:\s*calc\(\(100% - var\(--focus-lead\)\) \/ 3\)/);

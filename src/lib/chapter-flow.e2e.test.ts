@@ -267,7 +267,7 @@ async function runCrossing(page: Page, label: string, shoot: boolean) {
       rule: getComputedStyle(el.nextElementSibling as Element).height,
     };
   });
-  assert.match(face.family, /Outfit/);
+  assert.match(face.family, /Azeret Mono|Sorts Mill Goudy/);
   assert.match(face.caps, /small-caps/);
   assert.equal(face.rule, "1px");
   assert.match((await chapterLabel(page)) ?? "", /PART ONE/i);

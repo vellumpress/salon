@@ -157,7 +157,7 @@ test("install stores reading faces, and an offline launch still serves them", as
   }
 
   sandboxOffline(listeners);
-  const fontUrl = `${ORIGIN}/salon/fonts/outfit-latin-400-normal.woff2`;
+  const fontUrl = `${ORIGIN}/salon/fonts/azeret-mono-latin-400-normal.woff2`;
   const event = {
     request: { url: fontUrl, method: "GET", mode: "cors" },
     waitUntil() {},
@@ -173,8 +173,8 @@ test("install stores reading faces, and an offline launch still serves them", as
 
   const page = await api.offlinePage();
   const html = await page.text();
-  assert.match(html, /font-family:"Outfit"/);
-  assert.match(html, /\/salon\/fonts\/outfit-latin-400-normal\.woff2/);
+  assert.match(html, /font-family:"Sorts Mill Goudy"/);
+  assert.match(html, /\/salon\/fonts\/sorts-mill-goudy-latin-400-normal\.woff2/);
   assert.doesNotMatch(html, /system-ui|Times New Roman|Arial|ui-sans-serif/);
   assert.equal(api.isStaticAsset(new URL(fontUrl)), true);
 });

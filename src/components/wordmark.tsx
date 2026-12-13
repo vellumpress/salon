@@ -23,7 +23,9 @@ export function Wordmark({
       <span className="wordmark-name" aria-hidden="true">
         tbr
       </span>
-      <span className="wordmark-stop" aria-hidden="true" />
+      <span className="wordmark-stop" aria-hidden="true">
+        .
+      </span>
     </span>
   );
 }
