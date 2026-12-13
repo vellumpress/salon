@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PagesShell } from "@/components/pages-shell";
 import { documentIsWordmarkShell } from "@/lib/wordmark-shell";
 import { DailyScoreChip } from "@/components/daily-score-chip";
@@ -12,6 +12,7 @@ import {
   useShelfSearch,
 } from "@/components/shelf-search";
 import { TbrIcon, TbrIndex, TbrNav, TbrTally } from "@/components/tbr-chrome";
+import { TbrFolded, type FoldId } from "@/components/tbr-pages";
 import { catalogCount } from "@/lib/catalog";
 import { shelfWork } from "@/lib/catalog/shelf";
 import { prefetchOpening } from "@/lib/prefetch-work";
@@ -72,6 +73,8 @@ function HomeBody() {
   const hostedSits = useTbr((state) => state.hostedSits);
   const [now, setNow] = useState<Date | null>(null);
   const [open, setOpen] = useState<1 | 2 | 3 | 4 | null>(null);
+  const [fold, setFold] = useState<FoldId | null>(null);
+  const [foldWork, setFoldWork] = useState<string | undefined>(undefined);
 
   const pick = rows[0]?.cards[0]?.work;
   const resumeWork = last ? shelfWork(last.id) : undefined;
@@ -140,7 +143,126 @@ function HomeBody() {
     window.setTimeout(go, reduce ? 120 : 280);
   }
 
+  function openFold(cell: 1 | 2 | 3 | 4, id: FoldId, workId?: string) {
+    unfold(cell, () => {
+      setFold(id);
+      setFoldWork(workId);
+      setOpen(null);
+    });
+  }
+
+  function foldBack() {
+    setFold(null);
+    setFoldWork(undefined);
+  }
+
   const resumeTitle = resumeWork?.title?.trim() || last?.title || "";
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = gridRef.current;
+    if (!node || fold) return;
+    const points = new Map<number, { x: number; y: number }>();
+    let start = 0;
+    let fired = false;
+    const span = () => {
+      const all = [...points.values()];
+      if (all.length < 2) return 0;
+      return Math.hypot(all[0].x - all[1].x, all[0].y - all[1].y);
+    };
+    const down = (event: PointerEvent) => {
+      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (points.size === 2) {
+        start = span();
+        fired = false;
+      }
+    };
+    const move = (event: PointerEvent) => {
+      if (!points.has(event.pointerId)) return;
+      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (points.size < 2 || fired || start < 24) return;
+      if (span() - start < 36) return;
+      fired = true;
+      const all = [...points.values()];
+      const hit = document.elementFromPoint((all[0].x + all[1].x) / 2, (all[0].y + all[1].y) / 2);
+      const cell = Number(hit?.closest("[data-cell]")?.getAttribute("data-cell"));
+      if (cell === 1 || cell === 2 || cell === 3 || cell === 4) {
+        node.dispatchEvent(new CustomEvent("tbr-spread", { detail: cell }));
+      }
+    };
+    const up = (event: PointerEvent) => {
+      points.delete(event.pointerId);
+    };
+    const spread = (event: Event) => {
+      const cell = (event as CustomEvent<number>).detail;
+      if (cell === 1) {
+        if (last) {
+          unfold(1, () =>
+            router.navigate({
+              to: "/read/$workId",
+              params: { workId: last.id },
+              search: { at: last.breathIndex },
+            }),
+          );
+        } else setFinder(true);
+      } else if (cell === 2) openFold(2, "stats");
+      else if (cell === 3) openFold(3, pick ? "book" : "curated", pick?.id);
+      else openFold(4, "feed");
+    };
+    node.addEventListener("pointerdown", down);
+    node.addEventListener("pointermove", move);
+    node.addEventListener("pointerup", up);
+    node.addEventListener("pointercancel", up);
+    node.addEventListener("tbr-spread", spread);
+    return () => {
+      node.removeEventListener("pointerdown", down);
+      node.removeEventListener("pointermove", move);
+      node.removeEventListener("pointerup", up);
+      node.removeEventListener("pointercancel", up);
+      node.removeEventListener("tbr-spread", spread);
+    };
+  }, [fold, last, pick, router]);
+
+  useEffect(() => {
+    if (!fold) return;
+    const node = document.querySelector(".tbr-sheet");
+    if (!(node instanceof HTMLElement)) return;
+    const points = new Map<number, { x: number; y: number }>();
+    let start = 0;
+    let fired = false;
+    const span = () => {
+      const all = [...points.values()];
+      if (all.length < 2) return 0;
+      return Math.hypot(all[0].x - all[1].x, all[0].y - all[1].y);
+    };
+    const down = (event: PointerEvent) => {
+      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (points.size === 2) {
+        start = span();
+        fired = false;
+      }
+    };
+    const move = (event: PointerEvent) => {
+      if (!points.has(event.pointerId)) return;
+      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (points.size < 2 || fired || start < 24) return;
+      if (start - span() < 36) return;
+      fired = true;
+      setFold(null);
+      setFoldWork(undefined);
+    };
+    const up = (event: PointerEvent) => points.delete(event.pointerId);
+    node.addEventListener("pointerdown", down);
+    node.addEventListener("pointermove", move);
+    node.addEventListener("pointerup", up);
+    node.addEventListener("pointercancel", up);
+    return () => {
+      node.removeEventListener("pointerdown", down);
+      node.removeEventListener("pointermove", move);
+      node.removeEventListener("pointerup", up);
+      node.removeEventListener("pointercancel", up);
+    };
+  }, [fold]);
 
   return (
     <main
@@ -172,8 +294,20 @@ function HomeBody() {
       </header>
 
       <p className="tbr-sub">
-        <span>{now ? `${formatWhen(now)} · ${laneName(now)}` : "time · lane"}</span>
-        <span>{now ? formatDay(now) : ""}</span>
+        <span>
+          {fold
+            ? fold
+            : now
+              ? `${formatWhen(now)} · ${laneName(now)}`
+              : "time · lane"}
+        </span>
+        {fold ? (
+          <button type="button" className="tbr-action" onClick={foldBack}>
+            fold back ↖
+          </button>
+        ) : (
+          <span>{now ? formatDay(now) : ""}</span>
+        )}
       </p>
 
       <HomeScreenHint />
@@ -203,9 +337,18 @@ function HomeBody() {
             import a pdf →
           </Link>
         </div>
+      ) : fold ? (
+        <TbrFolded
+          id={fold}
+          workId={foldWork}
+          onOpen={(id, workId) => {
+            setFold(id);
+            setFoldWork(workId);
+          }}
+        />
       ) : (
-        <div className="tbr-grid" data-open={open ?? undefined}>
-          <section className="tbr-block tbr-paper" data-home-continue="">
+        <div className="tbr-grid" ref={gridRef} data-open={open ?? undefined}>
+          <section className="tbr-block tbr-paper" data-home-continue="" data-cell="1">
             <div className="tbr-block-label">
               <span>1 Resume</span>
               <TbrIndex cell={1} />
@@ -262,16 +405,12 @@ function HomeBody() {
             )}
           </section>
 
-          <section className="tbr-block tbr-ground">
+          <section className="tbr-block tbr-ground" data-cell="2">
             <div className="tbr-block-label">
               <span>2 This week</span>
               <TbrIndex cell={2} />
             </div>
-            <button
-              type="button"
-              className="tbr-block-hit"
-              onClick={() => unfold(2, () => router.navigate({ to: "/profile" }))}
-            >
+            <button type="button" className="tbr-block-hit" onClick={() => openFold(2, "stats")}>
               <span className="tbr-stat">{hydrated ? `${weekMinutes} min` : ""}</span>
               <span className="tbr-meta">{hydrated ? `${weekDays} days` : ""}</span>
               <span className="tbr-tally-row">
@@ -279,12 +418,15 @@ function HomeBody() {
               </span>
             </button>
             <DailyScoreChip placement="continue" />
-            <Link to="/rituals" className="tbr-action" preload="intent">
+            <button type="button" className="tbr-action" onClick={() => openFold(2, "routine")}>
               + routine
+            </button>
+            <Link to="/rituals" className="tbr-action" preload="intent">
+              rituals →
             </Link>
           </section>
 
-          <section className="tbr-block tbr-ground">
+          <section className="tbr-block tbr-ground" data-cell="3">
             <div className="tbr-block-label">
               <span>3 For you</span>
               <TbrIndex cell={3} />
@@ -293,9 +435,7 @@ function HomeBody() {
               <button
                 type="button"
                 className="tbr-block-hit"
-                onClick={() =>
-                  unfold(3, () => router.navigate({ to: "/book/$workId", params: { workId: pick.id } }))
-                }
+                onClick={() => openFold(3, "book", pick.id)}
               >
                 <span className="tbr-title">{pick.title}</span>
                 <span className="tbr-meta">{pick.author}</span>
@@ -311,7 +451,7 @@ function HomeBody() {
             </Link>
           </section>
 
-          <section className="tbr-block tbr-circle">
+          <section className="tbr-block tbr-circle" data-cell="4">
             <div className="tbr-block-label">
               <span>4 Circle</span>
               <TbrIndex cell={4} />
@@ -320,7 +460,7 @@ function HomeBody() {
               <button
                 type="button"
                 className="tbr-block-hit"
-                onClick={() => unfold(4, () => router.navigate({ to: "/together" }))}
+                onClick={() => openFold(4, "feed")}
               >
                 <span className="tbr-title">{liveSit.workTitle}</span>
                 <span className="tbr-meta">@{liveSit.hostHandle}</span>
@@ -338,7 +478,21 @@ function HomeBody() {
         </div>
       )}
 
-      <TbrNav current="home" read={last ? { id: last.id, at: last.breathIndex } : undefined} />
+      <TbrNav
+        current={
+          fold === "feed" || fold === "circles" || fold === "reading" || fold === "chats"
+            ? "circle"
+            : fold === "stats" || fold === "routine" || fold === "shelf" || fold === "colophon"
+              ? "you"
+              : "home"
+        }
+        read={last ? { id: last.id, at: last.breathIndex } : undefined}
+        onTab={(tab) => {
+          if (tab === "home") foldBack();
+          else if (tab === "circle") openFold(4, "feed");
+          else openFold(2, "shelf");
+        }}
+      />
     </main>
   );
 }

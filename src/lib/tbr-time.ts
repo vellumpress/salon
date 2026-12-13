@@ -66,10 +66,22 @@ export function applyTbrTime(root: HTMLElement, now?: Date): TbrPhase {
     },
   } as const;
   const radius = 10;
+  let nightAt = 20 * 60 + 30;
+  try {
+    const raw = globalThis.localStorage?.getItem("tbr-wind-down");
+    if (raw) {
+      const parsed = JSON.parse(raw) as { on?: boolean; from?: number };
+      if (parsed?.on && typeof parsed.from === "number") {
+        nightAt = Math.max(18 * 60 + 30, Math.min(20 * 60 + 30, Math.round(parsed.from)));
+      }
+    }
+  } catch {
+    /* private mode */
+  }
   const bounds = [
     { at: 6 * 60, from: "night" as const, to: "day" as const },
     { at: 18 * 60, from: "day" as const, to: "dusk" as const },
-    { at: 20 * 60 + 30, from: "dusk" as const, to: "night" as const },
+    { at: nightAt, from: "dusk" as const, to: "night" as const },
   ];
   const clock = now ?? new Date();
   const minute = clock.getHours() * 60 + clock.getMinutes();
@@ -90,7 +102,7 @@ export function applyTbrTime(root: HTMLElement, now?: Date): TbrPhase {
   }
   if (blend === 0 && from === to) {
     if (minute >= 6 * 60 + radius && minute < 18 * 60 - radius) phase = "day";
-    else if (minute >= 18 * 60 + radius && minute < 20 * 60 + 30 - radius) phase = "dusk";
+    else if (minute >= 18 * 60 + radius && minute < nightAt - radius) phase = "dusk";
     else phase = "night";
     from = phase;
     to = phase;
