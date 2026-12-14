@@ -693,7 +693,7 @@ html[data-status-motion="1"] .status-bar-fill::before {
   fill: var(--color-ink);
   fill-opacity: 0.7;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: var(--tracking-kicker);
 }
@@ -2711,7 +2711,7 @@ html.together-compose .upcoming-slot {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.14em;
   line-height: 1.35;
   text-transform: lowercase;
@@ -3172,7 +3172,7 @@ html.together-compose .upcoming-slot {
   background: var(--color-paper, #f4efe6);
   padding: 0.35rem 0.2rem;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--color-ink, #1a1a1a);
 }
@@ -4570,7 +4570,7 @@ html.together-compose.together-kb .reader-daylight .chat-field {
 .text-size-mark {
   flex: none;
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   text-transform: none;
   letter-spacing: 0;
@@ -4634,8 +4634,8 @@ html.together-compose.together-kb .reader-daylight .chat-field {
   flex: none;
   max-width: 4.6rem;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-size: 0.75rem;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.15;
   text-align: center;
