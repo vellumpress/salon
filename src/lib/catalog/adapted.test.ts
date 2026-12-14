@@ -473,13 +473,14 @@ test("homepage search is local binds only — no Gutenberg-only dead ends", () =
 
 test("homepage Curated is the only curated block; Adapted stays a deep link", () => {
   const src = readFileSync(new URL("../../components/curated-strip.tsx", import.meta.url), "utf8");
+  const mix = readFileSync(new URL("../../components/daily-mix.ts", import.meta.url), "utf8");
   const door = readFileSync(new URL("../../components/door-carousel.tsx", import.meta.url), "utf8");
   const home = readFileSync(new URL("../../routes/index.tsx", import.meta.url), "utf8");
   const lane = readFileSync(new URL("../../routes/adapted.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../../styles.css", import.meta.url), "utf8");
 
   assert.match(`${src}\n${door}`, /to=["']\/curated["']/);
-  assert.match(src, /homeMixRows/);
+  assert.match(mix, /homeMixRows/);
   assert.doesNotMatch(src, /to=["']\/adapted["']/);
   assert.doesNotMatch(src, /STRIP_DRIFT|stripDriftDelta|stripItems|adapted-scroller/);
   assert.doesNotMatch(src, /to=["']\/read\/\$workId["']/);
