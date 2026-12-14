@@ -162,6 +162,7 @@ export const allTsFiles = [
   "src/lib/you-radar.test.ts",
   "src/lib/site.test.ts",
   "src/lib/chunk-reload.test.ts",
+  "src/lib/cached-edition.test.ts",
   "src/lib/shell-update.test.ts",
   "src/lib/wordmark-shell.test.ts",
   "src/lib/net.test.ts",

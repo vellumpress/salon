@@ -1,40 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useDailyMix } from "@/components/daily-mix";
 import { DoorCarousel } from "@/components/door-carousel";
 import { WorksCard } from "@/components/works-card";
-import { usePersistHydrated } from "@/components/resume-link";
 import { GUEST_CURATORS } from "@/lib/catalog/curated";
-import { homeMixRows, mixHistoryFromState, type MixRow } from "@/lib/catalog/home-mix";
+import { type MixRow } from "@/lib/catalog/home-mix";
 import { curatedDoorSlides, DOOR_LOOP_SECONDS } from "@/lib/home-doors";
-import { dayKey } from "@/lib/day-key";
 import { mosaicFills, type Fill } from "@/lib/mondrian";
-import { useTbr } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-/**
- * Homepage Curated door. One block, same shape as Rituals and Read together.
- * The daily rows live on /curated. Guest lists stay one tap from that page.
- */
-export function useDailyMix() {
-  const hydrated = usePersistHydrated();
-  const progress = useTbr((state) => state.progress);
-  const favorites = useTbr((state) => state.favorites);
-  const sitHistory = useTbr((state) => state.sitHistory);
-  const [day, setDay] = useState<string | null>(null);
-
-  useEffect(() => {
-    setDay(dayKey(Date.now()));
-  }, []);
-
-  const ready = Boolean(hydrated && day);
-  const rows = useMemo(() => {
-    if (!day) return [];
-    const history = ready ? mixHistoryFromState({ progress, favorites, sitHistory }) : mixHistoryFromState(null);
-    return homeMixRows(history, day);
-  }, [day, ready, progress, favorites, sitHistory]);
-
-  return { ready, day, rows };
-}
+export { useDailyMix } from "@/components/daily-mix";
 
 export function mixTeaser(rows: MixRow[]) {
   const lead = rows[0];

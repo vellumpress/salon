@@ -205,6 +205,10 @@ export function installChunkReloadGuard() {
   host.__tbrChunkGuard = true;
 
   window.addEventListener("vite:preloadError", (event) => {
+    // Preventing the default resolves the import as undefined. The next
+    // `module[name ?? "default"]` then throws and the shelf is replaced by
+    // the offline error screen. Let the rejection stand while offline.
+    if (isOfflineNow()) return;
     event.preventDefault();
     recoverFromChunkLoad();
   });

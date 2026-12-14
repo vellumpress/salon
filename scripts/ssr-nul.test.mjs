@@ -109,7 +109,9 @@ test("pages safety strips index and 404 without touching hashed assets", () => {
   assert.match(html, /type="module"/);
   assert.match(html, /data-shell-paint/);
   assert.match(html, /\/salon\/sw\.js/);
-  assert.match(html, /updateViaCache:"none"/);
+  assert.match(html, /updateViaCache:"all"/);
+  assert.match(html, /navigator\.onLine===false\)return/);
+  assert.match(html, /cache:"reload"/);
   assert.ok(html.includes(asset));
   assert.ok(html.includes("__root__\uFFFD"));
   assert.match(html, /data-spa-pages-restore[\s\S]*data-shell-network/);

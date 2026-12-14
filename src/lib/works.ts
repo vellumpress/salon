@@ -1,3 +1,4 @@
+import { readCachedEdition } from "./cached-edition";
 import { isLocalBound } from "./catalog/full-pdf";
 import { readableIds, shelfWork } from "./catalog/shelf";
 import { canonicalWorkId } from "./work-id-alias";
@@ -83,7 +84,11 @@ function hydrateLocal(id: string) {
   const waiting = localWait.get(id);
   if (waiting) return waiting;
   const pending = loader()
-    .then((raw) => storeEdition(id, raw as Work, true))
+    .catch(async () => (await readCachedEdition(canonicalWorkId(id))) as Work | undefined)
+    .then((raw) => {
+      if (!raw) return cache.get(id);
+      return storeEdition(id, raw as Work, true);
+    })
     .finally(() => localWait.delete(id));
   localWait.set(id, pending);
   return pending;
@@ -98,7 +103,9 @@ function loadLocalOpening(id: string) {
   const waiting = openingWait.get(id);
   if (waiting) return waiting;
   const pending = loader()
+    .catch(async () => (await readCachedEdition(canonicalWorkId(id))) as Work | undefined)
     .then((raw) => {
+      if (!raw) return cache.get(id);
       if (editionReady(id)) return cache.get(id);
       const chosen = preferLoadedWork(cache.get(id), raw as Work);
       if (chosen && cache.get(id) !== chosen) cache.set(id, chosen);
