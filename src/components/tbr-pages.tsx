@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState, type ReactNode } from "react";
-import { useDailyMix } from "@/components/curated-strip";
+import { useDailyMix } from "@/components/daily-mix";
 import { useLastRead, usePersistHydrated } from "@/components/resume-link";
 import { shelfWork } from "@/lib/catalog/shelf";
 import { weekMinutesSeries } from "@/lib/reading-stats";

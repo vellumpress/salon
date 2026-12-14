@@ -4,7 +4,7 @@ import { PagesShell } from "@/components/pages-shell";
 import { documentIsWordmarkShell } from "@/lib/wordmark-shell";
 import { DailyScoreChip } from "@/components/daily-score-chip";
 import { useLastRead, usePersistHydrated } from "@/components/resume-link";
-import { useDailyMix } from "@/components/curated-strip";
+import { useDailyMix } from "@/components/daily-mix";
 import { HomeScreenHint } from "@/components/home-screen-hint";
 import {
   ShelfSearchBar,

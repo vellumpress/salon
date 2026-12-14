@@ -130,6 +130,47 @@ async function putShell(caches, name, html = shellHtml()) {
   );
 }
 
+test("an offline font or script is served from cache and does not fetch", async () => {
+  let fetches = 0;
+  const { caches, listeners } = loadWorker({
+    onLine: false,
+    fetchImpl() {
+      fetches += 1;
+      return Promise.reject(new TypeError("Failed to fetch"));
+    },
+  });
+  const fontUrl = `${ORIGIN}/salon/fonts/azeret-mono-latin-400-normal.woff2`;
+  const staticCache = await caches.open("tbr-static");
+  await staticCache.put(
+    fontUrl,
+    new Response("face-bytes", { status: 200, headers: { "content-type": "font/woff2" } }),
+  );
+  const scriptUrl = `${ORIGIN}/salon/assets/works-card-abc.js`;
+  const assetCache = await caches.open(SHELL_ASSET_CACHE_NAME);
+  await assetCache.put(
+    scriptUrl,
+    new Response("export {}", { status: 200, headers: { "content-type": "text/javascript" } }),
+  );
+  async function ask(url) {
+    const event = {
+      request: { url, method: "GET", mode: "cors" },
+      waitUntil() {},
+      respondWith(promise) {
+        event.result = promise;
+      },
+    };
+    listeners.fetch(event);
+    return event.result;
+  }
+  const font = await ask(fontUrl);
+  assert.equal(font.status, 200);
+  assert.equal(await font.text(), "face-bytes");
+  const script = await ask(scriptUrl);
+  assert.equal(script.status, 200);
+  assert.equal(await script.text(), "export {}");
+  assert.equal(fetches, 0);
+});
+
 test("install stores reading faces, and an offline launch still serves them", async () => {
   const bodies = new Map();
   let online = true;
