@@ -21,7 +21,7 @@ export function OfflineMark() {
   if (!offline) return null;
   return (
     <p
-      className="pointer-events-none fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-30 font-sans text-[11px] tracking-[0.08em] text-ink/70"
+      className="pointer-events-none fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-30 font-sans text-xs tracking-[0.08em] text-ink/70"
       data-offline=""
     >
       Offline

@@ -46,6 +46,15 @@ test("login matches the wordmark document before painting the form", () => {
   assert.match(gate, /hydration error #418/);
 });
 
+test("club and old reader links match the wordmark document before they redirect", () => {
+  for (const file of ["../routes/clubs.tsx", "../routes/reader.$readerId.tsx"]) {
+    const page = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.match(page, /documentIsWordmarkShell\(document\)/, file);
+    assert.match(page, /if \(!booted\) return <PagesShell \/>/, file);
+    assert.match(page, /hydration error #418/, file);
+  }
+});
+
 test("home, curated, import, and the page import match the wordmark document first", () => {
   for (const file of ["../routes/index.tsx", "../routes/curated.tsx", "../routes/page.tsx", "../routes/import.tsx"]) {
     const page = readFileSync(new URL(file, import.meta.url), "utf8");

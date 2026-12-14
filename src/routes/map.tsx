@@ -73,7 +73,7 @@ function MapPage() {
             <div className="mt-2 flex flex-wrap gap-1.5">
               <button
                 type="button"
-                className={`rounded-full px-2.5 py-1 font-sans text-[0.7rem] tracking-wide ${place === "All" ? "bg-ink text-paper" : "bg-paper-deep text-ink"}`}
+                className={`rounded-full px-2.5 py-1 font-sans text-xs tracking-wide ${place === "All" ? "bg-ink text-paper" : "bg-paper-deep text-ink"}`}
                 onClick={() => setPlace("All")}
               >
                 All
@@ -82,7 +82,7 @@ function MapPage() {
                 <button
                   key={r.label}
                   type="button"
-                  className={`rounded-full px-2.5 py-1 font-sans text-[0.7rem] tracking-wide ${place === r.label ? "bg-ink text-paper" : "bg-paper-deep text-ink"}`}
+                  className={`rounded-full px-2.5 py-1 font-sans text-xs tracking-wide ${place === r.label ? "bg-ink text-paper" : "bg-paper-deep text-ink"}`}
                   onClick={() => setPlace(r.label)}
                 >
                   {r.label}
@@ -92,7 +92,7 @@ function MapPage() {
           </div>
           {active ? (
             <div className="border-b border-ink px-4 py-4">
-              <p className="font-sans text-[0.65rem] uppercase tracking-[0.16em] text-muted">
+              <p className="font-sans text-xs uppercase tracking-[0.16em] text-muted">
                 {active.place}
               </p>
               <p className="mt-1 type-lede">

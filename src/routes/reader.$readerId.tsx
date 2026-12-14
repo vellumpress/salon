@@ -1,4 +1,7 @@
+import { useLayoutEffect, useState } from "react";
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { PagesShell } from "@/components/pages-shell";
+import { documentIsWordmarkShell } from "@/lib/wordmark-shell";
 import { normalizeHandle } from "@/lib/social";
 
 export const Route = createFileRoute("/reader/$readerId")({
@@ -7,8 +10,16 @@ export const Route = createFileRoute("/reader/$readerId")({
 
 /** Old reader cards pointed at the demo salon. A real handle opens their profile. */
 function ReaderRedirect() {
+  // A direct open is the wordmark shell. Painting the profile into it raises hydration error #418.
+  const [booted, setBooted] = useState(
+    () => typeof document !== "undefined" && !documentIsWordmarkShell(document),
+  );
+  useLayoutEffect(() => {
+    setBooted(true);
+  }, []);
   const { readerId } = Route.useParams();
   const handle = normalizeHandle(readerId.replace(/^local:/, ""));
+  if (!booted) return <PagesShell />;
   if (handle.length >= 2) {
     return <Navigate to="/friends/$handle" params={{ handle }} replace />;
   }
