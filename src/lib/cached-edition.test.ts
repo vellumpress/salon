@@ -48,8 +48,9 @@ test("an opened book is read back from the Cache API when the chunk request fail
   });
   try {
     const read = await readCachedEdition("the-bet");
+    const breaths = read?.breaths as { text?: string }[] | undefined;
     assert.equal(read?.title, "The Bet");
-    assert.equal(read?.breaths[0]?.text, "It was a dark autumn night.");
+    assert.equal(breaths?.[0]?.text, "It was a dark autumn night.");
     assert.equal(await readCachedEdition("the-awakening"), undefined);
   } finally {
     if (previous === undefined) delete (globalThis as { caches?: CacheStorage }).caches;
