@@ -5385,38 +5385,6 @@ html[data-palette="v1"] {
 
 .tbr-sheet .tbr-action { color: inherit; }
 
-/* Reader chrome only. The reading page keeps Daylight. */
-.reader-daylight .nav-reveal,
-.reader-daylight .nav-reveal-btn,
-.reader-daylight .daylight-switch,
-.reader-daylight .sit-preset {
-  background: #ffffff;
-  color: #1a1a1a;
-  -webkit-text-fill-color: #1a1a1a;
-  font-family: var(--tbr-mono, "Azeret Mono", ui-monospace, monospace);
-  font-size: 12px;
-  font-weight: 400;
-}
-.reader-daylight .nav-reveal-btn-ink,
-.reader-daylight .sit-preset-on {
-  background: #1f2f5a;
-  color: #ffffff;
-  -webkit-text-fill-color: #ffffff;
-}
-.reader-frame > footer,
-.reader-frame > footer button,
-.reader-frame > footer a {
-  font-family: var(--tbr-mono, "Azeret Mono", ui-monospace, monospace);
-  font-size: 12px;
-  font-weight: 400;
-}
-.reader-daylight .chapter-toast {
-  color: #1a1a1a;
-  background: #ffffff;
-  border: 1px solid #1a1a1a;
-  text-transform: none;
-}
-
 /* Numbered hairline tiles. One navy or orange block; the rest stay paper. */
 .tbr-tile {
   display: flex;
