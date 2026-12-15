@@ -81,7 +81,7 @@ export function ReaderAuthForm({
           onClick={() => onMode("up")}
           className={cn(
             "flex h-14 items-center justify-center font-sans text-sm",
-            mode === "up" ? "bg-paper text-ink" : "bg-paper text-ink",
+            mode === "up" ? "tbr-auth-on" : "bg-paper text-ink",
           )}
         >
           Create account
@@ -91,7 +91,7 @@ export function ReaderAuthForm({
           onClick={() => onMode("in")}
           className={cn(
             "flex h-14 items-center justify-center font-sans text-sm",
-            mode === "in" ? "bg-paper text-ink" : "bg-paper text-ink",
+            mode === "in" ? "tbr-auth-on" : "bg-paper text-ink",
           )}
         >
           Sign in
@@ -201,7 +201,7 @@ export function ReaderAuthForm({
       <button
         type="submit"
         disabled={busy || createBlocked}
-        className="tbr-tile-action flex h-16 w-full items-center justify-center disabled:opacity-60"
+        className="tbr-auth-go flex h-16 w-full items-center justify-center font-sans text-sm disabled:opacity-60"
       >
         {busy
           ? mode === "up"
