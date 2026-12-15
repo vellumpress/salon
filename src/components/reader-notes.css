@@ -46,7 +46,7 @@
   overflow: auto;
   padding: 0.85rem 0.9rem 1rem;
   border: 1px solid currentColor;
-  background: var(--color-paper, #fff8e8);
+  background: var(--color-paper, #ffffff);
   color: var(--color-ink, #1a1a1a);
   font-family: var(--font-sans);
   pointer-events: auto;
@@ -83,10 +83,10 @@
   border-color: currentColor;
 }
 
-.note-swatch-yellow { background: #ffe14a; }
-.note-swatch-green { background: #3ddc6a; }
-.note-swatch-blue { background: #4d8dff; }
-.note-swatch-red { background: #ff4b4b; }
+.note-swatch-yellow { background: #e07b39; }
+.note-swatch-green { background: #1f2f5a; }
+.note-swatch-blue { background: #1a1a1a; }
+.note-swatch-red { background: #e07b39; }
 
 .note-dot {
   flex: none;
@@ -167,25 +167,25 @@
 }
 
 .note-hl-yellow {
-  background: #ffe14a;
-  color: #1a1400;
-  -webkit-text-fill-color: #1a1400;
+  background: #e07b39;
+  color: #1a1a1a;
+  -webkit-text-fill-color: #1a1a1a;
 }
 
 .note-hl-green {
-  background: #3ddc6a;
-  color: #06210f;
-  -webkit-text-fill-color: #06210f;
+  background: #1f2f5a;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
 }
 
 .note-hl-blue {
-  background: #4d8dff;
-  color: #061226;
-  -webkit-text-fill-color: #061226;
+  background: #1a1a1a;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
 }
 
 .note-hl-red {
-  background: #ff4b4b;
-  color: #2a0606;
-  -webkit-text-fill-color: #2a0606;
+  background: #e07b39;
+  color: #1a1a1a;
+  -webkit-text-fill-color: #1a1a1a;
 }

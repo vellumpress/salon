@@ -14,10 +14,10 @@
 import { contrastRatio, mixHex } from "./daylight-colors.ts";
 
 /** Resting page. Matches `--color-paper`. */
-export const PAGE_PAPER = "#f3f1eb";
+export const PAGE_PAPER = "#ffffff";
 
 /** Brand / daylight dark ink. Light strips mix toward this, not a new hue. */
-export const STATUS_INK = "#111111";
+export const STATUS_INK = "#1a1a1a";
 
 /** `black-translucent` status glyphs are white. */
 export const STATUS_GLYPH = "#ffffff";

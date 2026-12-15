@@ -11,7 +11,7 @@ import {
   ShelfSearchHits,
   useShelfSearch,
 } from "@/components/shelf-search";
-import { TbrIcon, TbrIndex, TbrNav, TbrTally } from "@/components/tbr-chrome";
+import { Scrawl, TbrIcon, TbrIndex, TbrNav, TbrTally } from "@/components/tbr-chrome";
 import { TbrFolded, type FoldId } from "@/components/tbr-pages";
 import { catalogCount } from "@/lib/catalog";
 import { shelfWork } from "@/lib/catalog/shelf";
@@ -70,6 +70,7 @@ function HomeBody() {
   const readingMinutesByDay = useTbr((state) => state.readingMinutesByDay);
   const sittingMinutes = useTbr((state) => state.sittingMinutes);
   const handle = useTbr((state) => state.handle);
+  const chatCount = (useTbr((state) => state.following) ?? []).length;
   const hostedSits = useTbr((state) => state.hostedSits);
   const [now, setNow] = useState<Date | null>(null);
   const [open, setOpen] = useState<1 | 2 | 3 | 4 | null>(null);
@@ -271,16 +272,23 @@ function HomeBody() {
       data-home-open={open ?? ""}
     >
       <header className="tbr-top">
-        <Wordmark />
-        <div className="tbr-top-actions">
-          <button type="button" className="tbr-icon-btn" onClick={() => setFinder(true)} aria-label="search">
-            <TbrIcon name="search" />
-            <span>search</span>
-          </button>
-          <Link to="/friends" className="tbr-icon-btn" aria-label="chat">
-            <TbrIcon name="chat" />
-            <span>chat</span>
-          </Link>
+        <div className="tbr-top-left">
+          <Wordmark />
+          <div className="tbr-top-actions">
+            <button type="button" className="tbr-icon-btn" onClick={() => setFinder(true)} aria-label="search">
+              <TbrIcon name="search" />
+              <span>search</span>
+            </button>
+            <Scrawl>
+              <Link to="/friends" className="tbr-icon-btn" aria-label="chat">
+                <TbrIcon name="chat" />
+                <span>chat</span>
+                <span className="tbr-badge">{chatCount}</span>
+              </Link>
+            </Scrawl>
+          </div>
+        </div>
+        <div className="tbr-id">
           {handle ? (
             <Link to="/profile" className="tbr-place">
               @{handle}
@@ -299,7 +307,7 @@ function HomeBody() {
             ? fold
             : now
               ? `${formatWhen(now)} · ${laneName(now)}`
-              : "time · lane"}
+              : "time"}
         </span>
         {fold ? (
           <button type="button" className="tbr-action" onClick={foldBack}>
@@ -405,24 +413,26 @@ function HomeBody() {
             )}
           </section>
 
-          <section className="tbr-block tbr-ground" data-cell="2">
+          <section className="tbr-block tbr-paper" data-cell="2">
             <div className="tbr-block-label">
               <span>2 This week</span>
-              <TbrIndex cell={2} />
             </div>
             <button type="button" className="tbr-block-hit" onClick={() => openFold(2, "stats")}>
-              <span className="tbr-stat">{hydrated ? `${weekMinutes} min` : ""}</span>
-              <span className="tbr-meta">{hydrated ? `${weekDays} days` : ""}</span>
-              <span className="tbr-tally-row">
+              <span className="tbr-stat">{hydrated ? `${weekMinutes} min` : "0 min"}</span>
+              <span className="tbr-days">
                 <TbrTally />
+                <span className="tbr-meta">{hydrated ? `${weekDays} days` : "0 days"}</span>
               </span>
+              {now ? (
+                <span className="tbr-when">{`${formatWhen(now)} · ${laneName(now).toLowerCase()}`}</span>
+              ) : null}
             </button>
             <DailyScoreChip placement="continue" />
             <button type="button" className="tbr-action" onClick={() => openFold(2, "routine")}>
               + routine
             </button>
-            <Link to="/rituals" className="tbr-action" preload="intent">
-              rituals →
+            <Link to="/rituals" className="tbr-sr" preload="intent">
+              rituals
             </Link>
           </section>
 
@@ -468,16 +478,15 @@ function HomeBody() {
             ) : (
               <p className="tbr-title">no circle yet</p>
             )}
-            <Link to="/clubs" className="tbr-action" preload="intent">
-              + start a circle
-            </Link>
             <Link to="/together" className="tbr-action" preload="intent">
-              read together
+              join
             </Link>
           </section>
         </div>
       )}
 
+      {finder || fold ? null : <div className="tbr-rest" />}
+      <div className="tbr-scroll-mark" aria-hidden="true" />
       <TbrNav
         current={
           fold === "feed" || fold === "circles" || fold === "reading" || fold === "chats"

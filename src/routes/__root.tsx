@@ -139,7 +139,7 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: "https://vellumpress.github.io/salon/og.jpg" },
       { name: "twitter:title", content: WORDMARK },
       { name: "twitter:description", content: APP_DESCRIPTION },
-      { name: "theme-color", content: "#28508e" },
+      { name: "theme-color", content: "#ffffff" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },

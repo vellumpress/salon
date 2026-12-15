@@ -71,7 +71,7 @@ test("theme-color follows the live page, and the strip variable is the safe shad
   assert.equal(attrs.get("content"), DAYLIGHT_SOLIDS.night.background);
   assert.equal(night.page, night.strip);
 
-  const paper = applyStatusBarColor("rgb(243, 241, 235)", host, true);
+  const paper = applyStatusBarColor("rgb(255, 255, 255)", host, true);
   assert.equal(paper.page, PAGE_PAPER);
   assert.equal(attrs.get("content"), PAGE_PAPER);
   assert.ok(contrastRatio(STATUS_GLYPH, paper.strip) >= STATUS_MIN_CONTRAST);
@@ -89,10 +89,10 @@ test("chrome sampling skips a transparent layer and keeps an opaque page color",
   assert.equal(cssColorToHex("rgba(122, 24, 50, 0)"), null);
   assert.equal(firstOpaqueBackground(["rgba(0, 0, 0, 0)", "rgb(122, 24, 50)"]), "#7a1832");
   assert.equal(
-    firstOpaqueBackground(["rgba(243, 241, 235, 0.2)", "rgb(243, 241, 235)"]),
+    firstOpaqueBackground(["rgba(255, 255, 255, 0.2)", "rgb(255, 255, 255)"]),
     PAGE_PAPER,
   );
-  assert.equal(cssColorToHex("#F3F1EB"), PAGE_PAPER);
+  assert.equal(cssColorToHex("#ffffff"), PAGE_PAPER);
 });
 
 test("leaving the reader does not read the status tint back off the page", () => {
@@ -103,7 +103,7 @@ test("leaving the reader does not read the status tint back off the page", () =>
   body.parentElement = root;
   const view = {
     getComputedStyle(node: unknown) {
-      if (node === mark) return { backgroundColor: "rgb(243, 241, 235)" };
+      if (node === mark) return { backgroundColor: "rgb(255, 255, 255)" };
       return { backgroundColor: "rgb(255, 208, 0)" };
     },
   };
@@ -136,11 +136,11 @@ test("a second theme-color publish replaces the node, so Safari leaves the homep
     </head><body></body></html>`,
   );
   const stale = doc.querySelector('meta[name="theme-color"]');
-  publishThemeColor(doc, "#f3f1eb");
+  publishThemeColor(doc, "#ffffff");
   const paper = [...doc.querySelectorAll('meta[name="theme-color"]')];
   assert.equal(paper.length, 1);
   assert.notEqual(paper[0], stale);
-  assert.equal(paper[0]?.getAttribute("content"), "#f3f1eb");
+  assert.equal(paper[0]?.getAttribute("content"), "#ffffff");
 
   const morning = DAYLIGHT_SOLIDS.morning.background;
   const painted = applyStatusBarColorToDocument(morning, doc);
@@ -152,7 +152,7 @@ test("a second theme-color publish replaces the node, so Safari leaves the homep
   assert.equal(painted.strip, morning);
   assert.equal(doc.documentElement.style.getPropertyValue("--status-page"), morning);
 
-  const home = applyStatusBarColorToDocument("rgb(243, 241, 235)", doc);
+  const home = applyStatusBarColorToDocument("rgb(255, 255, 255)", doc);
   assert.equal(home.page, PAGE_PAPER);
   assert.equal(doc.querySelector('meta[name="theme-color"]')?.getAttribute("content"), PAGE_PAPER);
   assert.equal(doc.documentElement.style.getPropertyValue("--status-page"), PAGE_PAPER);

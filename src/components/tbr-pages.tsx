@@ -550,7 +550,7 @@ function ColophonPage({ onOpen }: { onOpen: (id: FoldId, workId?: string) => voi
       <Link to="/friends" className="tbr-action">
         share the line →
       </Link>
-      <p className="tbr-meta">Sorts Mill Goudy and Azeret Mono · #b9a97f</p>
+      <p className="tbr-meta">Sorts Mill Goudy and Azeret Mono</p>
     </section>
   );
 }

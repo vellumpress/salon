@@ -5,12 +5,12 @@
  * The shelf's green is the sheet's forest, not the brighter Mondrian forest.
  */
 export const BRAND = {
-  paper: "#f3f1eb",
-  ink: "#111111",
+  paper: "#ffffff",
+  ink: "#1a1a1a",
   navy: "#1f2f5a",
-  shelfForest: "#32463a",
-  olive: "#aba56d",
-  oxblood: "#4b2a28",
+  shelfForest: "#1f2f5a",
+  olive: "#8a8a8a",
+  oxblood: "#e07b39",
 } as const;
 
 export type WordmarkSurface =

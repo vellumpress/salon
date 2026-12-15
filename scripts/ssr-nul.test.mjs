@@ -138,7 +138,7 @@ test("pages safety strips index and 404 without touching hashed assets", () => {
 
 test("the face-hold style sits ahead of the shell paint style", () => {
   const face = `<style data-face-hold="1">html:not([data-faces="ready"]) body { color: transparent !important; }</style>`;
-  const paint = `<style data-shell-paint>html,body{background:#F3F1EB;color:#111111}</style>`;
+  const paint = `<style data-shell-paint>html,body{background:#ffffff;color:#1a1a1a}</style>`;
   const html = `<head><script data-spa-pages-restore></script>${paint}<title>tbr.</title>${face}</head>`;
   const next = placeFaceHoldStyleFirst(html);
   assert.ok(next.indexOf(face) < next.indexOf(paint));

@@ -78,7 +78,7 @@
   opacity: 1;
   height: 3px;
   max-width: 100%;
-  background-color: var(--tbr-paper-green, #1d5a4a);
+  background-color: var(--tbr-resume-green, #8fd0b8);
 }
 
 .reading-progress-tick {

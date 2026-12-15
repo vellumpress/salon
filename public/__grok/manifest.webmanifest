@@ -5,8 +5,8 @@
   "start_url": "/salon/",
   "scope": "/salon/",
   "display": "standalone",
-  "background_color": "#F3F1EB",
-  "theme_color": "#F3F1EB",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/salon/icon-192.png",
