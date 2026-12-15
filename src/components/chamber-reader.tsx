@@ -3689,7 +3689,7 @@ export function TbrReader({
       )}
 
       {overlay === "threshold" ? (
-        <div className="veil bg-paper text-ink">
+        <div className="veil tbr-gate text-ink">
           {gateMode === "share" ? (
             <>
               <div className="veil-body">
