@@ -7,6 +7,7 @@ import {
   withFullPdf,
   withLocalBound,
 } from "@/lib/catalog/full-pdf";
+import { PlaceChip } from "@/components/place-chip";
 import { Scrawl } from "@/components/tbr-chrome";
 import { prefetchWork } from "@/lib/prefetch-work";
 import { cn } from "@/lib/utils";
@@ -109,6 +110,7 @@ function ShelfSearchHit({ item, index }: { item: ShelfWork; index: number }) {
         {item.year != null ? ` · ${item.year}` : ""}
       </span>
       <span className="tbr-tile-title">{item.title}</span>
+      <PlaceChip work={item} tone="accent" />
       <span className="tbr-tile-action">open →</span>
     </Link>
   );
