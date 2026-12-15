@@ -175,8 +175,8 @@ export function renderWebManifest(hostHeader, site = {}) {
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#F3F1EB",
-      theme_color: "#F3F1EB",
+      background_color: "#ffffff",
+      theme_color: "#ffffff",
       icons: [
         {
           src: "/icon-192.png",
@@ -216,7 +216,7 @@ export function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
       "apple-mobile-web-app-status-bar-style",
       '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
     ],
-    ["theme-color", '<meta name="theme-color" content="#F3F1EB">'],
+    ["theme-color", '<meta name="theme-color" content="#ffffff">'],
   ];
 }
 

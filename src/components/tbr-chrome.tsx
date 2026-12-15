@@ -105,6 +105,25 @@ export function TbrIcon({
   );
 }
 
+const SCRAWL_PATHS = [
+  "M14 40C6 30 8 8 30 6C58 3 96 8 98 24C101 42 84 56 50 58C22 60 6 48 16 32",
+  "M12 42C3 28 7 7 32 5C60 2 94 11 97 26C100 44 82 57 46 58C18 59 5 46 15 30",
+  "M16 38C7 29 5 10 34 7C62 3 93 7 97 23C102 41 78 55 44 56C16 57 8 44 18 31",
+];
+
+/** A loose pen loop around inline content. It does not take space or taps. */
+export function Scrawl({ children, variant = 0 }: { children: ReactNode; variant?: number }) {
+  const d = SCRAWL_PATHS[Math.abs(variant) % SCRAWL_PATHS.length] ?? SCRAWL_PATHS[0];
+  return (
+    <span className="tbr-scrawl">
+      {children}
+      <svg className="tbr-scrawl-loop" viewBox="0 0 104 64" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d={d} />
+      </svg>
+    </span>
+  );
+}
+
 export function TbrPen({ width }: { width: number }) {
   const w = Math.max(26, width);
   return (
@@ -174,7 +193,6 @@ export function TbrNav({
         const className = on ? "tbr-nav-item is-on" : "tbr-nav-item";
         const body = (
           <>
-            {on ? <TbrPen width={item.label.length * 7 + 26} /> : <span className="tbr-pen-gap" />}
             <span className="tbr-nav-row">
               <TbrIcon name={item.icon} />
               <span>

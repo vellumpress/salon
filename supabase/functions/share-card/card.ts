@@ -11,8 +11,8 @@ import { resvgWasmBytes } from "./resvg-wasm.ts";
 
 const CARD_W = 1080;
 const CARD_H = 1350;
-const PAPER = "#f3f1eb";
-const INK = "#111111";
+const PAPER = "#ffffff";
+const INK = "#1a1a1a";
 const RED = "#1f2f5a";
 const BLUE = "#1f2f5a";
 const YELLOW = "#e07b39";

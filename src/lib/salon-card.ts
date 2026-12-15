@@ -9,8 +9,8 @@ import { APP_NAME, publicUrl } from "./site.ts";
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
 
-const INK = "#111111";
-const PAPER = "#f3f1eb";
+const INK = "#1a1a1a";
+const PAPER = "#ffffff";
 const RED = "#1f2f5a";
 const BLUE = "#1f2f5a";
 const FOREST = "#1f2f5a";

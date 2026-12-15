@@ -135,7 +135,7 @@ function completionHtml(message: PopupMessage): string {
 <title>Signing in…</title>
 <style>
   @font-face{font-family:"Azeret Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/salon/fonts/azeret-mono-latin-400-normal.woff2") format("woff2")}
-  html,body{margin:0;min-height:100%;background:#28508e;color:#f7f0e0;font:400 14px/1.4 "Azeret Mono"}
+  html,body{margin:0;min-height:100%;background:#ffffff;color:#1a1a1a;font:400 14px/1.4 "Azeret Mono"}
   main{min-height:100vh;display:grid;place-items:center;padding:1.5rem;text-align:center}
 </style>
 </head>
