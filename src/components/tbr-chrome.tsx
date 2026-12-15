@@ -105,10 +105,12 @@ export function TbrIcon({
   );
 }
 
+/* Perimeter loops. They stay in the outer band of the box so a wide
+   italic title is circled, not slashed. The ends overlap like a pen. */
 const SCRAWL_PATHS = [
-  "M14 40C6 30 8 8 30 6C58 3 96 8 98 24C101 42 84 56 50 58C22 60 6 48 16 32",
-  "M12 42C3 28 7 7 32 5C60 2 94 11 97 26C100 44 82 57 46 58C18 59 5 46 15 30",
-  "M16 38C7 29 5 10 34 7C62 3 93 7 97 23C102 41 78 55 44 56C16 57 8 44 18 31",
+  "M38 4C18 3 8 4 4 5C2 7 1 30 1 58C1 82 2 94 6 97C18 101 55 101 80 99C94 98 99 96 99 90C99 62 99 22 98 8C97 4 72 2 40 3C26 3 16 4 30 5",
+  "M34 5C16 3 7 4 3 6C1 8 2 34 1 60C1 84 2 95 7 98C20 102 58 101 82 99C95 97 99 95 99 88C99 60 98 20 97 7C96 3 70 2 36 3C22 4 12 4 28 6",
+  "M42 4C20 2 9 3 4 5C2 7 1 36 1 62C1 86 3 95 8 98C22 102 60 101 84 99C96 97 99 94 99 86C99 58 99 18 97 6C96 3 68 2 40 3C24 3 14 4 32 6",
 ];
 
 /** A loose pen loop around inline content. It does not take space or taps. */
@@ -117,7 +119,7 @@ export function Scrawl({ children, variant = 0 }: { children: ReactNode; variant
   return (
     <span className="tbr-scrawl">
       {children}
-      <svg className="tbr-scrawl-loop" viewBox="0 0 104 64" preserveAspectRatio="none" aria-hidden="true">
+      <svg className="tbr-scrawl-loop" viewBox="0 0 100 102" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="1" d={d} />
       </svg>
     </span>
