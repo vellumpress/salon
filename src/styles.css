@@ -5146,15 +5146,29 @@ html[data-palette="v1"] {
   flex-direction: column;
   align-items: flex-start;
   height: auto;
-  min-height: 96px;
-  overflow: hidden;
+  min-height: min-content;
+  overflow: visible;
 }
 .tbr-search .tbr-tile-title {
   display: block;
+  height: auto;
   max-width: 100%;
+  overflow: visible;
   overflow-wrap: anywhere;
   word-break: break-word;
   white-space: normal;
+}
+.tbr-search .place-chip {
+  position: static;
+  display: flex;
+  width: 100%;
+  margin-top: 8px;
+}
+.tbr-search .tbr-tile-action,
+.tbr-search > .tbr-action {
+  position: static;
+  margin-top: 8px;
+  flex: 0 0 auto;
 }
 
 .tbr-search-bar {
@@ -5436,6 +5450,17 @@ html[data-palette="v1"] {
   background: #e07b39;
   color: #1a1a1a;
   -webkit-text-fill-color: #1a1a1a;
+}
+.tbr-gate .bg-paper,
+.reader-daylight .tbr-gate .bg-paper {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  -webkit-text-fill-color: #1a1a1a;
+  box-shadow: inset 0 0 0 1px #1a1a1a;
+}
+.tbr-gate .veil-body,
+.tbr-gate .veil-preface {
+  justify-content: flex-start;
 }
 .tbr-auth-on {
   background: #1f2f5a;
