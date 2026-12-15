@@ -22,6 +22,8 @@ import { readerIntro } from "@/lib/reader-intro";
 import { isSectionBreak, splitEmphasis } from "@/lib/emphasized-text";
 import { openSitInProgress, shouldShowPreface } from "@/lib/reader-threshold";
 import { FavoriteMark } from "@/components/favorite-mark";
+import { Scrawl, TbrIcon } from "@/components/tbr-chrome";
+import { Wordmark } from "@/components/wordmark";
 import { PlaceChip } from "@/components/place-chip";
 import { Hourglass } from "@/components/hourglass";
 import { ReadingProgress } from "@/components/reading-progress";
@@ -307,6 +309,7 @@ export function TbrReader({
   const rememberHostedSit = useTbr((s) => s.rememberHostedSit);
   const keepWithSit = useTbr((s) => s.keepWithSit);
   const myHandle = useTbr((s) => s.handle) ?? "";
+  const chatCount = (useTbr((s) => s.following) ?? []).length;
   const complete = useTbr((s) => s.complete);
   const ensure = useTbr((s) => s.ensure);
   const setReadingNow = useTbr((s) => s.setReadingNow);
@@ -3690,6 +3693,35 @@ export function TbrReader({
 
       {overlay === "threshold" ? (
         <div className="veil tbr-gate text-ink">
+          <header className="tbr-top">
+            <div className="tbr-top-left">
+              <Wordmark />
+              <div className="tbr-top-actions">
+                <Link to="/" className="tbr-icon-btn" aria-label="search">
+                  <TbrIcon name="search" />
+                  <span>search</span>
+                </Link>
+                <Scrawl>
+                  <Link to="/friends" className="tbr-icon-btn" aria-label="chat">
+                    <TbrIcon name="chat" />
+                    <span>chat</span>
+                    <span className="tbr-badge">{chatCount}</span>
+                  </Link>
+                </Scrawl>
+              </div>
+            </div>
+            <div className="tbr-id">
+              {myHandle ? (
+                <Link to="/profile" className="tbr-place">
+                  @{myHandle}
+                </Link>
+              ) : (
+                <Link to="/login" className="tbr-place">
+                  sign in
+                </Link>
+              )}
+            </div>
+          </header>
           {gateMode === "share" ? (
             <>
               <div className="veil-body">
