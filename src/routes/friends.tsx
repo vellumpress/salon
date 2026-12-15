@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { TbrNav } from "@/components/tbr-chrome";
+import { Scrawl, TbrNav } from "@/components/tbr-chrome";
 import { useKeptLines } from "@/components/kept-sentences";
 import { ResumeLink, usePersistHydrated } from "@/components/resume-link";
 import {
@@ -384,7 +384,7 @@ function FriendsPage() {
 
         <Link to="/together" className="tbr-tile is-orange">
           <span className="tbr-tile-label">4 Invite</span>
-          <span className="tbr-tile-title">Rooms</span>
+          <span className="tbr-tile-title"><Scrawl>Rooms</Scrawl></span>
           <span className="tbr-tile-action">invite →</span>
         </Link>
       </div>
