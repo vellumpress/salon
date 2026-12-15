@@ -5460,6 +5460,25 @@ html[data-palette="v1"] {
 
 .tbr-sheet .tbr-action { color: inherit; }
 
+/* Last-sitting actions. A wrapping row so next and share never share a box. */
+.tbr-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+  margin-top: 8px;
+}
+.tbr-end-actions > .tbr-action {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  align-self: center;
+  margin-top: 0;
+  min-height: 44px;
+  padding: 12px 8px;
+}
+
 /* Book gate, before the reading page. Daylight stays on the page itself. */
 .veil.tbr-gate,
 .reader-daylight .veil.tbr-gate {

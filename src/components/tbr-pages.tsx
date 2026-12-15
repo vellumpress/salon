@@ -544,12 +544,14 @@ function ColophonPage({ onOpen }: { onOpen: (id: FoldId, workId?: string) => voi
         {work.year ? ` · ${work.year}` : ""} · {last.minutes} min · {clock}
       </p>
       <p className="tbr-meta">read</p>
-      <button type="button" className="tbr-action" onClick={() => onOpen("book", work.id)}>
-        next →
-      </button>
-      <Link to="/friends" className="tbr-action">
-        share the line →
-      </Link>
+      <div className="tbr-end-actions">
+        <button type="button" className="tbr-action" onClick={() => onOpen("book", work.id)}>
+          next →
+        </button>
+        <Link to="/friends" className="tbr-action">
+          share the line →
+        </Link>
+      </div>
       <p className="tbr-meta">Sorts Mill Goudy and Azeret Mono</p>
     </section>
   );
