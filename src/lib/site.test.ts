@@ -73,7 +73,7 @@ test("wordmark colors follow the sheet and the homepage mark has no gloss", () =
   assert.doesNotMatch(wordmark, /wordmark-tagline|wordmark-lockup/);
   assert.doesNotMatch(home, /to be read/i);
   assert.match(home, /<Wordmark/);
-  assert.match(css, /--color-oxblood:\s*#4b2a28/);
+  assert.match(css, /--color-oxblood:\s*#1a1a1a/);
   assert.doesNotMatch(css, /wordmark-tagline/);
 });
 

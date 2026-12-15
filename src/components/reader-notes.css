@@ -83,10 +83,10 @@
   border-color: currentColor;
 }
 
-.note-swatch-yellow { background: #e07b39; }
-.note-swatch-green { background: #1f2f5a; }
-.note-swatch-blue { background: #1a1a1a; }
-.note-swatch-red { background: #e07b39; }
+.note-swatch-yellow { background: #ffe14a; }
+.note-swatch-green { background: #3ddc6a; }
+.note-swatch-blue { background: #4d8dff; }
+.note-swatch-red { background: #ff4b4b; }
 
 .note-dot {
   flex: none;
@@ -167,25 +167,25 @@
 }
 
 .note-hl-yellow {
-  background: #e07b39;
-  color: #1a1a1a;
-  -webkit-text-fill-color: #1a1a1a;
+  background: #ffe14a;
+  color: #1a1400;
+  -webkit-text-fill-color: #1a1400;
 }
 
 .note-hl-green {
-  background: #1f2f5a;
-  color: #ffffff;
-  -webkit-text-fill-color: #ffffff;
+  background: #3ddc6a;
+  color: #06210f;
+  -webkit-text-fill-color: #06210f;
 }
 
 .note-hl-blue {
-  background: #1a1a1a;
-  color: #ffffff;
-  -webkit-text-fill-color: #ffffff;
+  background: #4d8dff;
+  color: #061226;
+  -webkit-text-fill-color: #061226;
 }
 
 .note-hl-red {
-  background: #e07b39;
-  color: #1a1a1a;
-  -webkit-text-fill-color: #1a1a1a;
+  background: #ff4b4b;
+  color: #2a0606;
+  -webkit-text-fill-color: #2a0606;
 }
