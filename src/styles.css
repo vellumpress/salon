@@ -1449,6 +1449,9 @@ html:has(.board-doors) body {
   padding: var(--spacing-rule);
   padding-bottom: 0;
   background: var(--color-ink);
+  grid-auto-rows: auto;
+  height: auto;
+  overflow: visible;
 }
 
 .curated-mosaic {
@@ -1480,59 +1483,56 @@ html:has(.board-doors) body {
   flex-direction: column;
   justify-content: flex-start;
   min-width: 0;
-  min-height: 0;
+  min-height: min-content;
   padding: 0.7rem 0 0.45rem;
   background: var(--block-fill);
   color: var(--color-ink);
 }
 
-/* Phone pairs share a line. One book fills the tile; the rest swipe through. */
+/* One book fills the tile. The next waits off-screen so its title is not clipped. */
 .curated-block.is-pair-a,
 .curated-block.is-pair-b {
   grid-column: 1 / -1;
 }
-.curated-block,
-.curated-block .works-card,
+.curated-block {
+  height: auto;
+  min-height: min-content;
+  overflow: hidden;
+}
+.curated-block.tbr-tile,
+.curated-block .cell-works,
+.curated-block .works-scroller {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.curated-block .works-scroller {
+  display: flex;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 .curated-block .works-card.has-detail {
-  height: auto;
-  max-height: none;
-  overflow: visible;
-}
-.curated-block .works-title {
-  overflow: visible;
-  display: block;
-  height: auto;
-  white-space: normal;
-  text-overflow: unset;
-  -webkit-line-clamp: unset;
-}
-.curated-block.is-hero .works-card.has-detail,
-.curated-block.is-pair-a .works-card.has-detail,
-.curated-block.is-pair-b .works-card.has-detail {
   flex: 0 0 100%;
   width: 100%;
   min-width: 0;
   max-width: 100%;
+  height: auto;
+  max-height: none;
+  box-sizing: border-box;
+  overflow: visible;
 }
-
-/* Two large books at once, so the personal block grows with cards rather than empty color. */
-.curated-block.is-hero .works-scroller {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: auto auto;
-  grid-auto-columns: 100%;
-  align-items: start;
-  column-gap: 0.85rem;
-  row-gap: 0.7rem;
-  padding: 0.15rem 1.15rem 0.55rem;
-  scroll-padding-inline: 1.15rem;
-}
-
-.curated-block.is-hero .works-card.has-detail {
-  flex: none;
-  width: 100%;
-  min-width: 0;
-  max-width: none;
+.curated-block .works-card.has-detail .works-title,
+.curated-block .works-title {
+  overflow: visible;
+  display: block;
+  height: auto;
+  max-height: none;
+  white-space: normal;
+  text-overflow: unset;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: unset;
 }
 
 .curated-block.is-pair-a .works-scroller,
@@ -1542,10 +1542,13 @@ html:has(.board-doors) body {
 }
 
 .curated-block.is-pair-a .works-card.has-detail,
-.curated-block.is-pair-b .works-card.has-detail {
-  flex: 0 0 calc(100% - 0.85rem);
-  min-width: calc(100% - 0.85rem);
-  max-width: calc(100% - 0.85rem);
+.curated-block.is-pair-b .works-card.has-detail,
+.curated-block.is-hero .works-card.has-detail,
+.curated-block.is-wide .works-card.has-detail {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .curated-block.is-yellow,
@@ -1929,13 +1932,13 @@ html:has(.board-doors) body {
     grid-column: span 5;
   }
   .curated-block.is-pair-a .works-card.has-detail,
-  .curated-block.is-pair-b .works-card.has-detail {
-    flex: 0 0 15.5rem;
-    min-width: 15.5rem;
-    max-width: 17.5rem;
-  }
-  .curated-block.is-hero .works-scroller {
-    grid-auto-columns: 100%;
+  .curated-block.is-pair-b .works-card.has-detail,
+  .curated-block.is-hero .works-card.has-detail,
+  .curated-block.is-wide .works-card.has-detail {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .daily-score-chip--continue {
     width: 7.5rem;
@@ -2532,9 +2535,9 @@ html:has(.board-doors) body {
 }
 
 /* The column runs to both screen edges.
-   Bottom: the column stops at the Keep / Shelf / Send bar, so the faded
-   line under the focus line is not covered. The top still runs under the
-   status bar.
+   Bottom: under the bar. A page-colored band covers that strip so the
+   faded line under the focus line is not visible there.
+   Top: under the mark row and the status bar.
    Top: under the mark row and the status bar, the same way. The header keeps
    its own safe-area padding so Home / Rituals stay clear of the clock when
    the bar is open. When the bar is hidden the header is transparent, and
@@ -2550,7 +2553,7 @@ html:has(.board-doors) body {
 }
 
 .reader-turn-bleed {
-  margin-bottom: 0;
+  margin-bottom: calc(-1 * (3rem + env(safe-area-inset-bottom, 0px)));
 }
 
 /* The pane paints up through the mark row and the status bar. The side
@@ -2559,6 +2562,20 @@ html:has(.board-doors) body {
    open, and drops its pointer events when it fades. */
 .reader-turn-bleed > .reading-pane {
   margin-top: calc(-1 * var(--reader-top-lead, 0px));
+}
+
+/* The column still reaches the screen edge. This band keeps the faded
+   line under the focus line from sitting in the Keep / Shelf / Send row. */
+.reader-turn-bleed > .reading-pane::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(3rem + 1.25rem + env(safe-area-inset-bottom, 0px));
+  background: var(--reader-bg, var(--color-paper));
+  pointer-events: none;
 }
 
 .reader-turn-bleed > .reader-side {
