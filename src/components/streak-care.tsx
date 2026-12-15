@@ -78,49 +78,47 @@ export function StreakCare() {
   }
 
   return (
-    <section className="cell-nudge bg-paper text-ink">
-      <p className="border-b border-ink px-4 py-3 type-kicker">Your ritual</p>
-      <div className="px-4 py-4">
-        <p className="type-card">Make reading a ritual.</p>
-        <p className="mt-1 max-w-md font-sans text-sm text-ink/70">
-          Pick a time and we'll remind you. Miss a day? We'll save your streak once.
-        </p>
-        <div className="mt-4 grid gap-px bg-ink">
-          <label className="flex h-12 items-center bg-paper px-3">
-            <span className="sr-only">Ritual name</span>
-            <input
-              type="text"
-              value={name}
-              maxLength={RITUAL_NAME_MAX}
-              onChange={(event) => setName(event.target.value.slice(0, RITUAL_NAME_MAX))}
-              onBlur={rememberName}
-              className="min-w-0 flex-1 border-0 bg-transparent font-sans text-base text-ink focus-visible:outline-none"
+    <section className="tbr-tile cell-nudge">
+      <p className="tbr-tile-label">Your ritual</p>
+      <p className="tbr-tile-title">Make reading a ritual.</p>
+      <p className="tbr-tile-meta">
+        Pick a time and we'll remind you. Miss a day? We'll save your streak once.
+      </p>
+      <div className="flex w-full flex-col">
+        <label className="flex h-12 w-full items-center border-t border-ink">
+          <span className="sr-only">Ritual name</span>
+          <input
+            type="text"
+            value={name}
+            maxLength={RITUAL_NAME_MAX}
+            onChange={(event) => setName(event.target.value.slice(0, RITUAL_NAME_MAX))}
+            onBlur={rememberName}
+            className="min-w-0 flex-1 border-0 bg-transparent font-sans text-base text-ink focus-visible:outline-none"
+          />
+        </label>
+        <div className="flex w-full items-stretch border-t border-ink">
+          <label className="flex h-12 min-w-0 flex-1 items-center">
+            <span className="sr-only">Reminder time</span>
+            <MinuteClock
+              value={clock}
+              onChange={setClock}
+              className="min-w-0 flex-1 border-0 bg-transparent font-sans text-base text-ink"
             />
           </label>
-          <div className="flex flex-wrap items-center gap-px bg-ink">
-            <label className="flex h-12 min-w-0 flex-1 items-center bg-paper px-3">
-              <span className="sr-only">Reminder time</span>
-              <MinuteClock
-                value={clock}
-                onChange={setClock}
-                className="min-w-0 flex-1 border-0 bg-transparent font-sans text-base text-ink"
-              />
-            </label>
-            <button
-              type="button"
-              onClick={() => void save(!reminder?.enabled)}
-              className="h-12 bg-ink px-4 font-sans text-sm text-paper"
-            >
-              {reminder?.enabled ? "On" : "Remind me"}
-            </button>
-            <button
-              type="button"
-              onClick={() => void tryIt()}
-              className="h-12 bg-yellow px-4 font-sans text-sm text-ink"
-            >
-              Try it
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => void save(!reminder?.enabled)}
+            className="h-12 border-l border-ink bg-transparent px-4 font-sans text-sm text-ink"
+          >
+            {reminder?.enabled ? "On" : "Remind me"}
+          </button>
+          <button
+            type="button"
+            onClick={() => void tryIt()}
+            className="h-12 border-l border-ink bg-transparent px-4 font-sans text-sm text-ink"
+          >
+            Try it
+          </button>
         </div>
         {preview ? (
           <div className="mt-4 border border-ink px-3 py-3">
