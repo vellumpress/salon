@@ -3337,9 +3337,10 @@ export function TbrReader({
               type="button"
               onClick={() => setOverlay("spine")}
               data-chapter-label={shownPlace}
-              className="flex min-w-0 flex-1 items-center truncate bg-paper px-2.5 type-kicker text-ink sm:px-4"
+              title={shownPlace}
+              className="flex min-w-0 flex-1 items-center bg-paper px-2.5 type-kicker text-ink sm:px-4"
             >
-              {shownPlace}
+              <span className="block min-w-0 truncate">{shownPlace}</span>
             </button>
             <Link
               to="/rituals"

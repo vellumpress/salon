@@ -5104,6 +5104,7 @@ html[data-palette="v1"] {
   border-radius: 50%;
   background: #1a1a1a;
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
   font-family: var(--tbr-mono);
   font-size: 12px;
   font-weight: 400;
@@ -5113,12 +5114,13 @@ html[data-palette="v1"] {
   position: relative;
   display: inline-flex;
   align-items: center;
+  padding: 0.12em 0.2em;
 }
 .tbr-scrawl-loop {
   position: absolute;
-  inset: -8px -12px;
-  width: calc(100% + 24px);
-  height: calc(100% + 16px);
+  inset: -7px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 14px);
   overflow: visible;
   pointer-events: none;
 }
@@ -5176,7 +5178,8 @@ html[data-palette="v1"] {
   flex-direction: column;
   min-height: 0;
   overflow: auto;
-  padding: 0 0 12px;
+  /* The tab bar is 8px + 44px + 12px. Keep the last row clear of it. */
+  padding: 0 0 calc(8px + 44px + 12px + env(safe-area-inset-bottom, 0px));
 }
 .tbr-search .cell-search-hit,
 .tbr-search .tbr-tile {
@@ -5598,6 +5601,7 @@ html[data-palette="v1"] {
 .tbr-tile.is-orange .tbr-tally > span { background: #1a1a1a; }
 .curated-block.tbr-tile { padding-bottom: 14px; }
 .curated-block.tbr-tile .curated-block-title { padding-left: 0; padding-right: 0; }
+.curated-block-title .tbr-scrawl { margin-top: 18px; padding: 8px 10px; }
 .bg-red,
 .bg-yellow { color: #1a1a1a; }
 .home-import.tbr-tile .home-import-note,
