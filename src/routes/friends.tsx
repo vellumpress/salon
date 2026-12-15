@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { TbrNav } from "@/components/tbr-chrome";
 import { useKeptLines } from "@/components/kept-sentences";
 import { ResumeLink, usePersistHydrated } from "@/components/resume-link";
 import {
@@ -388,6 +389,7 @@ function FriendsPage() {
           Rooms
         </Link>
       </div>
+      <TbrNav current="circle" />
     </div>
   );
 }

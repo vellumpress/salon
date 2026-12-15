@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { TbrNav } from "@/components/tbr-chrome";
 import { PagesShell } from "@/components/pages-shell";
 import { YouReading, type YouChrome } from "@/components/you-reading";
 import { useLastRead, usePersistHydrated } from "@/components/resume-link";
@@ -258,18 +259,19 @@ function ProfileBody() {
                 >
                   <span className="type-kicker opacity-80">{prompt.work.author}</span>
                   <span className="mt-1 type-lede">{prompt.work.title}</span>
-                  <span className="mt-2 font-sans text-sm opacity-80">Sit</span>
+                  <span className="mt-2 font-sans text-sm opacity-80">read →</span>
                 </Link>
               ) : (
                 <Link to="/rituals" role="listitem" className="you-tile is-half bg-blue text-paper">
                   <span className="type-kicker opacity-80">Rituals</span>
-                  <span className="mt-1 type-lede">Open a timed sit</span>
+                  <span className="mt-1 type-lede">Open a timed page</span>
                 </Link>
               )}
             </div>
           </section>
         }
       />
+      <TbrNav current="you" />
     </div>
   );
 

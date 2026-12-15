@@ -5009,15 +5009,18 @@ html[data-palette="v1"] {
 .tbr-circle .tbr-index-off { stroke: var(--tbr-circle-muted); }
 .tbr-index-on { fill: currentColor; stroke: currentColor; stroke-width: 1; }
 
+.board > .tbr-nav { grid-column: 1 / -1; }
 .tbr-nav {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  margin: 0 24px 0;
+  margin: 0;
+  padding: 8px 24px calc(18px + env(safe-area-inset-bottom, 0px));
   min-height: 40px;
-  padding-top: 8px;
-  padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--tbr-ground-ink);
+  background: var(--tbr-ground);
+  color: var(--tbr-ground-ink);
+  flex: none;
 }
 
 .tbr-nav-item {
@@ -5074,6 +5077,128 @@ html[data-palette="v1"] {
 }
 
 .tbr-grid { touch-action: none; }
+/* Older screens pick up the same chrome: mono header on the ground, italic titles, navy and orange used sparingly. */
+.frame-screen:not(.reader-daylight) > header,
+.cell-mark {
+  background: var(--tbr-ground);
+  color: var(--tbr-ground-ink);
+  border-color: var(--tbr-ground-rule);
+}
+.frame-screen:not(.reader-daylight) > header a,
+.frame-screen:not(.reader-daylight) > header button,
+.frame-screen:not(.reader-daylight) > header h1,
+.cell-mark > a,
+.cell-mark > span,
+.cell-mark > button {
+  background: transparent;
+  color: var(--tbr-ground-ink);
+  border-color: var(--tbr-ground-rule);
+  font-family: var(--tbr-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.frame-screen:not(.reader-daylight) .type-title,
+.frame-screen:not(.reader-daylight) .type-lede,
+.board .type-title,
+.board .type-lede {
+  font-family: var(--tbr-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.frame-screen:not(.reader-daylight) .type-kicker,
+.frame-screen:not(.reader-daylight) .type-chrome,
+.cell-mark .type-chrome,
+.cell-mark .type-kicker {
+  font-family: var(--tbr-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.you-tile.bg-yellow { background: var(--tbr-paper); color: var(--tbr-paper-ink); }
+.you-tile.bg-blue { background: var(--tbr-navy); color: var(--tbr-resume-ink); }
+.you-tile.bg-red,
+.frame-screen:not(.reader-daylight) a.bg-red,
+.frame-screen:not(.reader-daylight) button.bg-red {
+  background: var(--tbr-orange);
+  color: #1a1a1a;
+}
+.tbr-navy-block {
+  background: var(--tbr-navy);
+  color: var(--tbr-resume-ink);
+}
+/* Paper for the old mosaic fills. Orange is the hero and the sign-in mark only. */
+.frame-screen:not(.reader-daylight) .bg-red:not(.you-tile),
+.frame-screen:not(.reader-daylight) .bg-red:not(.you-tile) :where(p, span) {
+  background: var(--tbr-paper);
+  color: var(--tbr-paper-ink);
+}
+.tbr-orange-block,
+.tbr-orange-block :where(p, span),
+.frame-screen:not(.reader-daylight) > header a.bg-red:not(.you-tile),
+.frame-screen:not(.reader-daylight) > header button.bg-red:not(.you-tile) {
+  background: var(--tbr-orange);
+  color: #1a1a1a;
+}
+.frame-screen:not(.reader-daylight) .bg-yellow:not(.you-tile),
+.frame-screen:not(.reader-daylight) .bg-forest,
+.frame-screen:not(.reader-daylight) .bg-blue:not(.you-tile),
+.frame-screen:not(.reader-daylight) .bg-ink:not(.you-tile),
+.frame-screen:not(.reader-daylight) .bg-yellow:not(.you-tile) :where(p, span),
+.frame-screen:not(.reader-daylight) .bg-forest :where(p, span),
+.frame-screen:not(.reader-daylight) .bg-blue:not(.you-tile) :where(p, span) {
+  background: var(--tbr-paper);
+  color: var(--tbr-paper-ink);
+}
+.board .bg-red:not(.you-tile),
+.board .bg-yellow:not(.you-tile),
+.board .bg-blue:not(.you-tile),
+.board .bg-forest,
+.board .bg-red:not(.you-tile) :where(p, span),
+.board .bg-yellow:not(.you-tile) :where(p, span),
+.board .bg-blue:not(.you-tile) :where(p, span),
+.board .bg-forest :where(p, span) {
+  background: var(--tbr-paper);
+  color: var(--tbr-paper-ink);
+}
+.frame-screen:not(.reader-daylight) > header,
+.frame-screen:not(.reader-daylight) > header a.bg-ink:not(.you-tile),
+.frame-screen:not(.reader-daylight) > header a.bg-paper:not(.you-tile),
+.frame-screen:not(.reader-daylight) > header a.bg-yellow:not(.you-tile),
+.frame-screen:not(.reader-daylight) > header button.bg-ink:not(.you-tile),
+.frame-screen:not(.reader-daylight) > header button.bg-paper:not(.you-tile),
+.frame-screen:not(.reader-daylight) > header button.bg-yellow:not(.you-tile),
+.frame-screen:not(.reader-daylight) > header h1,
+.cell-mark,
+.cell-mark > a,
+.cell-mark > span,
+.cell-mark > button {
+  background: var(--tbr-ground);
+  color: var(--tbr-ground-ink);
+}
+.reader-mark {
+  background: var(--tbr-ground);
+  color: var(--tbr-ground-ink);
+  border-bottom-color: var(--tbr-ground-rule);
+}
+.reader-mark .bg-red { background: var(--tbr-ground-rule); }
+.reader-mark a,
+.reader-mark button {
+  background: transparent;
+  color: var(--tbr-ground-ink);
+  border-color: var(--tbr-ground-rule);
+  font-family: var(--tbr-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.reader-daylight .reader-mark,
+.reader-daylight .reader-mark a,
+.reader-daylight .reader-mark button {
+  background: var(--tbr-ground);
+  color: var(--tbr-ground-ink);
+}
+
 .tbr-glyph { display: inline-flex; flex: none; }
 .tbr-glyph svg { display: block; width: 100%; height: 100%; }
 

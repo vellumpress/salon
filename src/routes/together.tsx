@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { CLUBS } from "@/lib/social";
 import { clubPair, searchFlag, shareOrCopy } from "@/lib/shuffle";
+import { TbrNav } from "@/components/tbr-chrome";
 import { ComingSoon } from "@/components/coming-soon";
 import { ResumeLink } from "@/components/resume-link";
 import { fillClass, fillInk, type Fill } from "@/lib/mondrian";
@@ -258,10 +259,10 @@ function TogetherPage() {
         />
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <div className="flex min-h-40 flex-col justify-end bg-red p-5 text-paper sm:min-h-48 sm:p-8">
+          <div className="tbr-orange-block flex min-h-40 flex-col justify-end p-5 sm:min-h-48 sm:p-8">
             <p className="type-kicker opacity-80">Friends</p>
             <p className="type-title mt-2">
-              Sit the same page.
+              Read the same page.
             </p>
             <p className="type-pitch mt-2.5 max-w-xl text-paper/85">
               Share a link. Name a night. The room holds both of you — two phones, one hour,
@@ -288,14 +289,14 @@ function TogetherPage() {
               preload="intent"
               className="flex h-14 items-center justify-center border-t border-ink bg-paper font-sans text-sm text-ink sm:border-l sm:border-t-0"
             >
-              Sit with a friend
+              Read with a friend
             </Link>
             <button
               type="button"
               onClick={() => setHosting(true)}
               className="flex h-14 items-center justify-center border-t border-ink bg-forest font-sans text-sm text-paper"
             >
-              Host a sit
+              Host a reading
             </button>
             <button
               type="button"
@@ -372,13 +373,12 @@ function TogetherPage() {
                 Day and time, already named.
               </p>
               <p className="mt-2 max-w-xl font-serif text-base leading-snug text-paper/85 sm:text-lg">
-                Times show on your own clock. Walk in when it starts — or sooner. The door
-                stays open.
+                Times show on your own clock. Walk in when it starts, or a little early.
               </p>
             </div>
             {upcoming.length === 0 ? (
               <p className="border-b border-ink px-5 py-6 font-serif text-lg text-ink/70 sm:px-8">
-                No sits on the board yet. Start a club and name a night.
+                Nothing on the board yet. Start a club and name a night.
               </p>
             ) : (
               upcoming.map((sit) => (
@@ -447,13 +447,13 @@ function TogetherPage() {
             </section>
           ) : null}
 
-          <div className="border-b border-ink bg-yellow px-5 py-6 text-ink sm:px-8">
+          <div className="tbr-navy-block border-b border-ink px-5 py-6 sm:px-8">
             <p className="type-kicker opacity-70">House clubs</p>
             <p className="mt-2 type-lede">
               Live rooms, one book each.
             </p>
             <p className="mt-2 max-w-xl font-serif text-base leading-snug opacity-80 sm:text-lg">
-              The house keeps a few rooms open. Join, then sit. Everyone in the room reads
+              The house keeps a few rooms open. Join, then read. Everyone in the room reads
               the same work in real time.
             </p>
           </div>
@@ -477,6 +477,7 @@ function TogetherPage() {
           </section>
         </div>
       )}
+      <TbrNav current="circle" />
     </div>
   );
 }

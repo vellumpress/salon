@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PagesShell } from "@/components/pages-shell";
+import { TbrNav } from "@/components/tbr-chrome";
 import { Wordmark } from "@/components/wordmark";
 import { documentIsWordmarkShell } from "@/lib/wordmark-shell";
 
@@ -19,15 +20,21 @@ function MissingPage() {
   }, []);
   if (!booted) return <PagesShell />;
   return (
-    <div className="flex min-h-svh flex-col justify-end bg-paper p-8 text-ink">
-      <Wordmark />
-      <p className="mt-3 type-title">This page is not on the shelf.</p>
-      <Link
-        to="/"
-        className="mt-6 inline-flex h-12 w-fit items-center justify-center border border-ink px-4 font-sans text-sm"
-      >
-        Home
-      </Link>
-    </div>
+    <main className="board board-doors tbr-home">
+      <header className="tbr-top">
+        <Wordmark />
+      </header>
+      <p className="tbr-sub">
+        <span>missing page</span>
+      </p>
+      <section className="tbr-block tbr-paper" style={{ flex: 1 }}>
+        <p className="tbr-block-label">1</p>
+        <p className="tbr-title">This page is not on the shelf.</p>
+        <Link to="/" className="tbr-action">
+          home →
+        </Link>
+      </section>
+      <TbrNav current="home" />
+    </main>
   );
 }
