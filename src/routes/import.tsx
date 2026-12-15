@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { TbrNav } from "@/components/tbr-chrome";
 import { HomeImport } from "@/components/home-import";
 import { PagesShell } from "@/components/pages-shell";
 import { ResumeLink } from "@/components/resume-link";
@@ -38,6 +39,7 @@ function ImportBody() {
         <ResumeLink />
       </div>
       <HomeImport />
+      <TbrNav current="you" />
     </main>
   );
 }

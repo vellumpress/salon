@@ -8,6 +8,7 @@ import {
 } from "@/lib/auth/client";
 import { ReaderAuthForm } from "@/components/reader-auth-form";
 import { PagesShell } from "@/components/pages-shell";
+import { TbrNav } from "@/components/tbr-chrome";
 import { Wordmark } from "@/components/wordmark";
 import { documentIsWordmarkShell } from "@/lib/wordmark-shell";
 import { liveAuthAvailable, withBase } from "@/lib/site";
@@ -342,6 +343,7 @@ function LoginBody() {
           </>
         ) : null}
       </div>
+      <TbrNav current="you" />
     </div>
   );
 }

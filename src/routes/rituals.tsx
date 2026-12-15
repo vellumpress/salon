@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { TbrNav } from "@/components/tbr-chrome";
 import { PagesShell } from "@/components/pages-shell";
 import { documentIsWordmarkShell } from "@/lib/wordmark-shell";
 import { useTbr, type WorkProgress } from "@/lib/store";
@@ -140,6 +141,7 @@ function RitualsBody() {
         setQuery={setQuery}
         count={searching ? matches.length : poolSize}
       />
+      <TbrNav current="read" />
     </main>
   );
 }

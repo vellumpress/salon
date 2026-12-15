@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PagesShell } from "@/components/pages-shell";
 import { CuratedRows } from "@/components/curated-strip";
+import { TbrNav } from "@/components/tbr-chrome";
 import { ResumeLink } from "@/components/resume-link";
 import { documentIsWordmarkShell } from "@/lib/wordmark-shell";
 
@@ -38,6 +39,7 @@ function CuratedBody() {
         <ResumeLink />
       </div>
       <CuratedRows />
+      <TbrNav current="read" />
     </main>
   );
 }
