@@ -101,7 +101,15 @@ export function CuratedStrip({ fill }: { fill: Fill }) {
   );
 }
 
-/** Every daily row, as a Mondrian block. Guest lists stay on this page. */
+function curatedTone(index: number, rows: readonly { title: string }[]) {
+  const navyAt = Math.max(0, rows.findIndex((row) => row.title === "Start here"));
+  if (index === navyAt) return "navy";
+  const orangeAt = rows.findIndex((_, i) => i !== navyAt);
+  if (index === orangeAt) return "orange";
+  return "paper";
+}
+
+/** Every daily row, as a numbered tile. Guest lists stay on this page. */
 export function CuratedRows() {
   const { ready, day, rows } = useDailyMix();
   const shown = rows
@@ -110,7 +118,6 @@ export function CuratedRows() {
       cards: row.cards.filter((card) => card.work.title.trim() && card.blurb.trim() && card.time.trim()),
     }))
     .filter((row) => row.cards.length > 0);
-  const fills = curatedBlockFills(shown.length, `curated-${day ?? "today"}`);
   const sizes = curatedBlockSizes(shown);
 
   return (
@@ -122,24 +129,25 @@ export function CuratedRows() {
       data-mix-day={day ?? ""}
     >
       {GUEST_CURATORS.length > 0 ? (
-        <Link to="/curated/lists" preload="intent" className="curated-lists-block">
-          <span className="type-kicker">Today</span>
-          <span className="type-chrome">Guest lists</span>
+        <Link to="/curated/lists" preload="intent" className="curated-lists-block tbr-tile">
+          <span className="tbr-tile-label">Today</span>
+          <span className="tbr-tile-action">guest lists →</span>
         </Link>
       ) : null}
       {shown.map((row, index) => {
         const headingId = `mix-${row.id.replace(/[^a-z0-9]+/gi, "-")}`;
-        const fill = fills[index] ?? "yellow";
+        const tone = curatedTone(index, shown);
         const size = sizes[index] ?? "unit";
         return (
           <div
             key={row.id}
-            className={cn("curated-block", `is-${fill}`, `is-${size}`)}
+            className={cn("curated-block tbr-tile", tone === "navy" && "is-navy", tone === "orange" && "is-orange", `is-${size}`)}
             data-mix-row={row.id}
-            data-block-fill={fill}
+            data-block-fill={tone}
             data-block-size={size}
           >
-            <h2 id={headingId} className="curated-block-title pillar-title">
+            <p className="tbr-tile-label">{index + 1} {row.title}</p>
+            <h2 id={headingId} className="curated-block-title tbr-tile-title">
               {row.title}
             </h2>
             <div className="cell-works curated-lane">
@@ -154,6 +162,7 @@ export function CuratedRows() {
                 ))}
               </div>
             </div>
+            <Link to="/curated/lists" className="tbr-tile-action">+ curated</Link>
           </div>
         );
       })}

@@ -125,12 +125,12 @@ export function HomeImport() {
   }
 
   return (
-    <section className="home-import" aria-labelledby="home-import-title" data-home-import="">
-      <p className="type-kicker text-muted">On this phone</p>
-      <h2 id="home-import-title" className="type-title">
+    <section className="home-import tbr-tile is-navy" aria-labelledby="home-import-title" data-home-import="">
+      <p className="tbr-tile-label">1 Import</p>
+      <h2 id="home-import-title" className="tbr-tile-title">
         Import
       </h2>
-      <p className="home-import-note">A PDF or a link, in the same sitting. It stays here.</p>
+      <p className="home-import-note tbr-tile-meta">A PDF or a link, in one go. It stays here.</p>
 
       <div className="home-import-actions">
         <label className="home-import-btn home-import-btn-ink">

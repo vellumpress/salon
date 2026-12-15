@@ -7,7 +7,7 @@
 export const BRAND = {
   paper: "#f3f1eb",
   ink: "#111111",
-  navy: "#333e56",
+  navy: "#1f2f5a",
   shelfForest: "#32463a",
   olive: "#aba56d",
   oxblood: "#4b2a28",

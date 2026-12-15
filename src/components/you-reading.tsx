@@ -351,30 +351,25 @@ function Today({
 }) {
   const daily = model.daily;
   const readingDay = daily.kind === "reading";
+  const hero = (
+    <>
+      <ScoreHourglass model={model} hide={scoreHide} paused={paused} />
+      {paused ? (
+        <p className="tbr-tile-meta">Scoring is paused. Baselines stay where they were, so coming back won’t look like a decline.</p>
+      ) : null}
+      {daily.learningNote ? <p className="tbr-tile-meta">{daily.learningNote}</p> : null}
+      {readingDay && daily.versusUsual != null && !scoreHide ? (
+        <p className="tbr-tile-meta">{versusCopy(daily.versusUsual)}</p>
+      ) : null}
+      <p className="tbr-tile-meta">
+        {daily.line}
+        {!readingDay && model.week.score != null ? ` This week is ${model.week.score}.` : ""}
+      </p>
+    </>
+  );
   return (
     <>
-      <section className="border-b border-ink bg-paper px-4 py-6 text-ink">
-        <p className="type-kicker text-muted">{handle || "This sitting"}</p>
-        <ScoreHourglass model={model} hide={scoreHide} paused={paused} />
-        {paused ? (
-          <p className="type-pitch mx-auto mt-4 max-w-sm text-center text-ink/80">
-            Scoring is paused. Baselines stay where they were, so coming back won’t look like a decline.
-          </p>
-        ) : null}
-        {daily.learningNote ? (
-          <p className="type-pitch mx-auto mt-3 max-w-sm text-center text-ink/70">{daily.learningNote}</p>
-        ) : null}
-        {readingDay && daily.versusUsual != null && !scoreHide ? (
-          <p className="type-chrome mx-auto mt-4 inline-flex bg-yellow px-3 py-2 text-ink">
-            {versusCopy(daily.versusUsual)}
-          </p>
-        ) : null}
-        <p className="type-pitch mx-auto mt-4 max-w-sm text-center text-ink/80">
-          {daily.line}
-          {!readingDay && model.week.score != null ? ` This week is ${model.week.score}.` : ""}
-        </p>
-      </section>
-      <ContributorBars parts={daily.contributors} onOpen={onOpen} />
+      <ContributorBars parts={daily.contributors} onOpen={onOpen} hero={hero} kicker={handle || "This sitting"} />
       {model.insight ? <InsightCard card={model.insight} onDismiss={onDismiss} /> : null}
       <ReadingNow last={last} desk={reading.desk} />
       <LinesBoundary fallback={<LinesFallback kicker="Line of the day" />}>
@@ -395,16 +390,20 @@ function versusCopy(delta: number) {
 function ContributorBars({
   parts,
   onOpen,
+  hero,
+  kicker,
 }: {
   parts: ContributorResult[];
   onOpen: (id: ContributorId) => void;
+  hero?: ReactNode;
+  kicker?: string;
 }) {
   const order = CONTRIBUTOR_IDS.map((id) => parts.find((part) => part.id === id)).filter(
     (part): part is ContributorResult => Boolean(part),
   );
   return (
     <section aria-label="Contributors">
-      {order.map((part) => {
+      {order.map((part, index) => {
         const width = part.status === "scored" && part.value != null ? part.value : 0;
         const value =
           part.status === "scored" && part.value != null
@@ -412,26 +411,26 @@ function ContributorBars({
             : part.status === "learning"
               ? "Still learning"
               : "—";
+        const navy = index === 0;
         return (
-          <button
-            key={part.id}
-            type="button"
-            onClick={() => onOpen(part.id)}
-            className="flex w-full items-center gap-3 border-b border-ink bg-paper px-4 py-3 text-left"
-          >
-            <span className="type-chrome w-[6.5rem] shrink-0 text-ink">{NAME[part.id]}</span>
-            <span className="relative h-2.5 flex-1 bg-paper-deep" aria-hidden>
-              <span className="absolute inset-y-0 left-0" style={{ width: `${width}%`, background: COLOR[part.id] }} />
+          <div key={part.id} className={cn("tbr-tile", navy && "is-navy")}>
+            <p className="tbr-tile-label">
+              {index + 1} <span>{NAME[part.id]}</span>
+            </p>
+            {navy && (kicker || hero) ? (
+              <>
+                {kicker ? <p className="tbr-tile-meta">{kicker}</p> : null}
+                {hero}
+              </>
+            ) : null}
+            <p className="tbr-tile-title">{value}</p>
+            <span className="tbr-tally" aria-hidden>
+              <span style={{ width: `${width}%` }} />
             </span>
-            <span
-              className={cn(
-                "shrink-0 text-right text-ink",
-                part.status === "scored" ? "type-card w-10 tabular-nums" : "type-kicker w-24",
-              )}
-            >
-              {value}
-            </span>
-          </button>
+            <button type="button" onClick={() => onOpen(part.id)} className="tbr-tile-action">
+              open →
+            </button>
+          </div>
         );
       })}
     </section>
@@ -447,9 +446,9 @@ function InsightCard({
 }) {
   if (!card) return null;
   return (
-    <section className="border-b border-ink bg-yellow px-4 py-5 text-ink">
-      <p className="type-kicker">{card.kicker}</p>
-      <h2 className="type-lede mt-2">{card.title}</h2>
+    <section className="tbr-tile">
+      <p className="tbr-tile-label">{card.kicker}</p>
+      <h2 className="tbr-tile-title">{card.title}</h2>
       <p className="type-pitch mt-3 max-w-prose">{card.body}</p>
       <button
         type="button"
@@ -478,9 +477,9 @@ function ReadingNow({
   const [open, setOpen] = useState(false);
   if (!primary) {
     return (
-      <section className="border-b border-ink bg-paper px-4 py-5">
-        <p className="type-kicker text-muted">Reading now</p>
-        <p className="type-lede mt-2">Nothing open on the desk.</p>
+      <section className="tbr-tile">
+        <p className="tbr-tile-label">Reading now</p>
+        <p className="tbr-tile-title">Nothing open on the desk.</p>
         <Link to="/rituals" className="type-chrome mt-3 inline-flex text-ink underline underline-offset-4">
           Open a ritual
         </Link>
@@ -488,7 +487,7 @@ function ReadingNow({
     );
   }
   return (
-    <section className="border-b border-ink bg-forest text-paper">
+    <section className="tbr-tile">
       <div className="flex items-stretch">
         <Link
           to="/read/$workId"
@@ -703,7 +702,7 @@ function ContributorSheet({
       <button type="button" onClick={onBack} className="type-kicker flex min-h-12 items-center px-4">
         ← Today
       </button>
-      <div className="border-y border-ink px-4 py-5" style={{ background: COLOR[id], color: id === "rhythm" ? "var(--color-ink)" : "var(--color-paper)" }}>
+      <div className="border-y border-ink px-4 py-5" style={{ background: COLOR[id], color: id === "rhythm" || id === "range" ? "#1a1a1a" : "var(--tbr-resume-ink)" }}>
         <p className="type-kicker opacity-80">{NAME[id]}</p>
         <p className="type-title mt-2 tabular-nums">{scoreHide && part?.status === "scored" ? NAME[id] : value}</p>
         <p className="type-chrome mt-3 opacity-80">

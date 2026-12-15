@@ -242,12 +242,12 @@ function LoginBody() {
     <div className="frame-screen bg-paper text-ink">
       <LoginHeader />
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="flex flex-col justify-end bg-ink px-5 py-5 text-paper">
-          <p className="type-kicker opacity-80">This sitting</p>
-          <p className="mt-2 type-mark">
+        <div className="tbr-tile is-navy">
+          <p className="tbr-tile-label">1 {mode === "up" ? "Create an account" : "Sign in"}</p>
+          <p className="tbr-tile-title">
             {mode === "up" ? "Create an account" : "Sign in"}
           </p>
-          <p className="mt-2 max-w-xl font-serif text-base text-paper/80">
+          <p className="tbr-tile-meta">
             {mode === "up"
               ? "Pick an @name once. Then an email and a password."
               : "Email and password, or a code from your email."}
@@ -274,9 +274,7 @@ function LoginBody() {
                 }}
                 className={cn(
                   "flex h-16 items-center justify-center font-sans text-sm [touch-action:manipulation] disabled:opacity-60",
-                  provider.providerId === "grok-google"
-                    ? "bg-blue text-paper"
-                    : "bg-ink text-paper",
+                  "bg-paper text-ink",
                 )}
               >
                 Continue with {provider.label}
