@@ -177,7 +177,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: () => (
-    <html lang="en" className="antialiased" suppressHydrationWarning>
+    <html lang="en" className="antialiased" data-palette="v2" suppressHydrationWarning>
       <head>
         {/*
           data-face-hold lets the Pages build move this style ahead of the

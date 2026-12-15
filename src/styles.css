@@ -4866,7 +4866,63 @@ main.board.board-doors.tbr-home {
 
 .tbr-paper { background: var(--tbr-paper); color: var(--tbr-paper-ink); }
 .tbr-ground { background: var(--tbr-ground); color: var(--tbr-ground-ink); box-shadow: inset 0 0 0 1px var(--tbr-ground-rule); }
-.tbr-circle { background: var(--tbr-circle); color: var(--tbr-circle-ink); }
+.tbr-circle { background: var(--tbr-accent-bg); color: var(--tbr-accent-ink); }
+
+/* v2 is the live default. data-palette="v1" on html restores the 13 Dec tiles. */
+:root,
+html[data-palette="v2"] {
+  --tbr-navy: #1f2f5a;
+  --tbr-orange: #e07b39;
+  --tbr-resume-bg: var(--tbr-navy);
+  --tbr-resume-ink: #f7f0e0;
+  --tbr-resume-muted: #c1c6cb;
+  --tbr-resume-green: #8fd0b8;
+  --tbr-resume-track: #3d4d73;
+  --tbr-week-bg: var(--tbr-paper);
+  --tbr-week-ink: var(--tbr-paper-ink);
+  --tbr-week-muted: var(--tbr-paper-muted);
+  --tbr-accent-bg: var(--tbr-orange);
+  --tbr-accent-ink: #1a1a1a;
+  --tbr-accent-muted: #2a1c14;
+}
+
+html[data-palette="v1"] {
+  --tbr-resume-bg: var(--tbr-paper);
+  --tbr-resume-ink: var(--tbr-paper-ink);
+  --tbr-resume-muted: var(--tbr-paper-muted);
+  --tbr-resume-green: var(--tbr-paper-green);
+  --tbr-resume-track: var(--tbr-paper-rule);
+  --tbr-week-bg: var(--tbr-ground);
+  --tbr-week-ink: var(--tbr-ground-ink);
+  --tbr-week-muted: var(--tbr-ground-muted);
+  --tbr-accent-bg: var(--tbr-circle);
+  --tbr-accent-ink: var(--tbr-circle-ink);
+  --tbr-accent-muted: var(--tbr-circle-muted);
+}
+
+.tbr-home .tbr-block[data-cell="1"] {
+  background: var(--tbr-resume-bg);
+  color: var(--tbr-resume-ink);
+  box-shadow: none;
+}
+.tbr-home .tbr-block[data-cell="1"] .tbr-meta { color: var(--tbr-resume-muted); }
+.tbr-home .tbr-block[data-cell="1"] .tbr-progress {
+  background:
+    linear-gradient(var(--tbr-resume-green), var(--tbr-resume-green)) 0 0 / var(--tbr-read, 0%) 3px no-repeat,
+    linear-gradient(var(--tbr-resume-track), var(--tbr-resume-track)) 0 1px / 100% 1px no-repeat;
+}
+.tbr-home .tbr-block[data-cell="2"],
+.tbr-home .tbr-block[data-cell="3"] {
+  background: var(--tbr-week-bg);
+  color: var(--tbr-week-ink);
+  box-shadow: none;
+}
+.tbr-home .tbr-block[data-cell="2"] .tbr-meta,
+.tbr-home .tbr-block[data-cell="3"] .tbr-meta { color: var(--tbr-week-muted); }
+.tbr-home .tbr-block[data-cell="2"] .tbr-index-off,
+.tbr-home .tbr-block[data-cell="3"] .tbr-index-off { stroke: var(--tbr-week-muted); }
+.tbr-home .tbr-block[data-cell="2"] .tbr-tally { color: var(--tbr-paper-green); }
+.tbr-circle .tbr-index-off { stroke: var(--tbr-accent-muted); }
 
 .tbr-block-label,
 .tbr-sand,
@@ -4880,7 +4936,8 @@ main.board.board-doors.tbr-home {
 
 .tbr-meta { position: relative; color: var(--tbr-paper-muted); }
 .tbr-ground .tbr-meta { color: var(--tbr-ground-muted); }
-.tbr-circle .tbr-meta { color: var(--tbr-circle-muted); }
+.tbr-circle .tbr-meta { color: var(--tbr-accent-muted); }
+.tbr-home .tbr-block[data-cell="1"] .tbr-index-off { stroke: var(--tbr-resume-muted); }
 
 .tbr-title {
   position: relative;
