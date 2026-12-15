@@ -103,7 +103,7 @@ test("paintSalonCard draws a framed card without throwing", () => {
     CARD_WIDTH,
     CARD_HEIGHT,
   );
-  assert.equal(fills.filter((color) => color === "#c41230").length, 2);
+  assert.equal(fills.filter((color) => color === "#1f2f5a").length, 2);
 });
 
 test("tbr card share paints an image before any hosted persist", () => {

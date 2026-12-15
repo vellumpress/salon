@@ -113,14 +113,12 @@ function RitualsBody() {
         <ShelfSearchHits matches={matches} query={query} />
       ) : (
         <>
-          <div className="cell-wide flex min-h-0 flex-col justify-end bg-yellow p-5 text-ink">
-            <span className="type-kicker opacity-70">
-              For the hour
-            </span>
-            <span className="type-lede mt-1">
+          <div className="cell-wide tbr-tile is-navy">
+            <span className="tbr-tile-label">1 For the hour</span>
+            <span className="tbr-tile-title">
               Reading shaped for before sleep, waking, a walk, unwind.
             </span>
-            <span className="type-pitch mt-2 max-w-xl opacity-80">
+            <span className="tbr-tile-meta">
               Pick a lane. One work at a time — contemporary New York hours, older
               pages.
             </span>
@@ -239,6 +237,7 @@ function RitualsSection({
           })}
         </div>
       </div>
+      <p className="tbr-tile-label" style={{ padding: "12px 18px 0" }}>2 {active.label}</p>
       <div className="cell-rail cell-ritual-stack" aria-label={`${active.label} ritual works`}>
         <div className="ritual-stack" key={`${active.id}-${openPlan?.id ?? "lane"}`}>
           {serializeOpen && openPlan ? (

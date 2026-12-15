@@ -267,8 +267,10 @@ function FriendsPage() {
 
       <div className="min-h-0 min-w-0 flex-1 overflow-x-clip overflow-y-auto">
         {hydrated && !handle ? (
-          <form onSubmit={(event) => void claim(event)} className="flex items-stretch border-b border-ink">
-            <label className="flex min-w-0 flex-1 items-center">
+          <form onSubmit={(event) => void claim(event)} className="tbr-tile">
+            <p className="tbr-tile-label">1 Your @handle</p>
+            <p className="tbr-tile-title">Claim a name</p>
+            <label className="flex min-w-0 w-full items-center">
               <span className="sr-only">Your @handle</span>
               <input
                 value={draft}
@@ -283,11 +285,8 @@ function FriendsPage() {
                 className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 font-serif text-base text-ink placeholder:text-ink/40 focus-visible:outline-none"
               />
             </label>
-            <button
-              type="submit"
-              className="inline-flex h-12 shrink-0 items-center bg-ink px-4 font-sans text-sm text-paper"
-            >
-              Claim
+            <button type="submit" className="tbr-tile-action">
+              + claim
             </button>
           </form>
         ) : null}
@@ -297,8 +296,9 @@ function FriendsPage() {
         ) : null}
 
         {hydrated ? (
-          <section aria-label="Find a handle">
-            <label className="flex min-w-0 items-center border-b border-ink">
+          <section aria-label="Find a handle" className="tbr-tile">
+            <p className="tbr-tile-label">2 Find someone</p>
+            <label className="flex min-w-0 w-full items-center">
               <span className="sr-only">Find @handle</span>
               <input
                 value={query}
@@ -347,8 +347,8 @@ function FriendsPage() {
         {hydrated ? (
           <section aria-label="Friends">
             {people.length === 0 ? (
-              <div>
-                <h2 className="type-kicker border-b border-ink px-4 py-3 text-muted">Readers to follow</h2>
+              <div className="tbr-tile">
+                <h2 className="tbr-tile-label">3 Readers to follow</h2>
                 {suggestions.length > 0
                   ? suggestions.map((person) => (
                       <SuggestRow
@@ -382,11 +382,10 @@ function FriendsPage() {
           </section>
         ) : null}
 
-        <Link
-          to="/together"
-          className="block px-4 py-8 text-center font-sans text-sm text-ink/60"
-        >
-          Rooms
+        <Link to="/together" className="tbr-tile is-orange">
+          <span className="tbr-tile-label">4 Invite</span>
+          <span className="tbr-tile-title">Rooms</span>
+          <span className="tbr-tile-action">invite →</span>
         </Link>
       </div>
       <TbrNav current="circle" />

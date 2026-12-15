@@ -13,10 +13,10 @@ const CARD_W = 1080;
 const CARD_H = 1350;
 const PAPER = "#f3f1eb";
 const INK = "#111111";
-const RED = "#c41230";
-const BLUE = "#1b4b8a";
-const YELLOW = "#e2c200";
-const FOREST = "#0f5c38";
+const RED = "#1f2f5a";
+const BLUE = "#1f2f5a";
+const YELLOW = "#e07b39";
+const FOREST = "#1f2f5a";
 
 const FILL_HEX = {
   red: RED,

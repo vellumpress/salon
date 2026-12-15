@@ -260,7 +260,7 @@ function TogetherPage() {
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="tbr-orange-block flex min-h-40 flex-col justify-end p-5 sm:min-h-48 sm:p-8">
-            <p className="type-kicker opacity-80">Friends</p>
+            <p className="tbr-tile-label">1 Friends</p>
             <p className="type-title mt-2">
               Read the same page.
             </p>
@@ -275,28 +275,21 @@ function TogetherPage() {
             ) : null}
           </div>
 
-          <div className="grid grid-cols-1 border-b border-ink sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => setRooming(true)}
-              className="flex h-14 items-center justify-center bg-ink font-sans text-sm text-paper"
-            >
-              Open a room
+          <div className="grid grid-cols-1 sm:grid-cols-2">
+            <button type="button" onClick={() => setRooming(true)} className="tbr-tile">
+              <span className="tbr-tile-label">2 Open a room</span>
+              <span className="tbr-tile-title">Open a room</span>
+              <span className="tbr-tile-action">+ room</span>
             </button>
-            <Link
-              to="/shuffle"
-              search={{ together: true }}
-              preload="intent"
-              className="flex h-14 items-center justify-center border-t border-ink bg-paper font-sans text-sm text-ink sm:border-l sm:border-t-0"
-            >
-              Read with a friend
+            <Link to="/shuffle" search={{ together: true }} preload="intent" className="tbr-tile">
+              <span className="tbr-tile-label">3 Read with a friend</span>
+              <span className="tbr-tile-title">Read with a friend</span>
+              <span className="tbr-tile-action">+ friend</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => setHosting(true)}
-              className="flex h-14 items-center justify-center border-t border-ink bg-forest font-sans text-sm text-paper"
-            >
-              Host a reading
+            <button type="button" onClick={() => setHosting(true)} className="tbr-tile">
+              <span className="tbr-tile-label">4 Host a reading</span>
+              <span className="tbr-tile-title">Host a reading</span>
+              <span className="tbr-tile-action">+ reading</span>
             </button>
             <button
               type="button"
@@ -304,9 +297,11 @@ function TogetherPage() {
                 setCreated(null);
                 setCreating(true);
               }}
-              className="flex h-14 items-center justify-center border-t border-ink bg-yellow font-sans text-sm text-ink sm:border-l"
+              className="tbr-tile"
             >
-              Start a book club
+              <span className="tbr-tile-label">5 Start a book club</span>
+              <span className="tbr-tile-title">Start a book club</span>
+              <span className="tbr-tile-action">+ club</span>
             </button>
           </div>
 

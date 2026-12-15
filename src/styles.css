@@ -59,16 +59,16 @@
   --color-paper: #b9a97f;
   --color-paper-deep: #948866;
   --color-muted: #413b2c;
-  --color-red: #c41230;
-  --color-blue: #1b4b8a;
-  --color-yellow: #e2c200;
-  --color-forest: #0f5c38;
+  --color-red: #e07b39;
+  --color-blue: #1f2f5a;
+  --color-yellow: #e07b39;
+  --color-forest: #1f2f5a;
   --color-green: var(--color-forest);
   --color-rule: #111111;
   /* Brand sheet. The square stop, and the shelf's navy / olive. */
   --color-oxblood: #4b2a28;
   --color-olive: #aba56d;
-  --color-navy: #333e56;
+  --color-navy: #1f2f5a;
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
@@ -1526,34 +1526,14 @@ html:has(.board-doors) body {
   max-width: calc(100% - 0.85rem);
 }
 
-.curated-block.is-yellow {
-  --block-fill: var(--color-yellow);
-  color: var(--color-ink);
-}
-
-.curated-block.is-paper {
-  --block-fill: var(--color-paper);
-  color: var(--color-ink);
-}
-
-.curated-block.is-red {
-  --block-fill: var(--color-red);
-  color: var(--color-paper);
-}
-
-.curated-block.is-blue {
-  --block-fill: var(--color-blue);
-  color: var(--color-paper);
-}
-
-.curated-block.is-forest {
-  --block-fill: var(--color-forest);
-  color: var(--color-paper);
-}
-
+.curated-block.is-yellow,
+.curated-block.is-paper,
+.curated-block.is-red,
+.curated-block.is-blue,
+.curated-block.is-forest,
 .curated-block.is-ink {
-  --block-fill: var(--color-ink);
-  color: var(--color-paper);
+  --block-fill: var(--tbr-paper);
+  color: var(--tbr-paper-ink);
 }
 
 .curated-block-title {
@@ -1776,8 +1756,8 @@ html:has(.board-doors) body {
 }
 
 .ritual-chip.is-active {
-  background: var(--color-yellow);
-  color: var(--color-ink);
+  background: var(--tbr-navy);
+  color: var(--tbr-resume-ink);
 }
 
 .ritual-chip:focus-visible {
@@ -3568,9 +3548,10 @@ html.together-compose .chat-field {
   justify-content: center;
   padding: 0.7rem 1rem;
   font-family: var(--font-sans);
-  font-size: var(--text-chrome);
-  letter-spacing: var(--tracking-chrome);
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
@@ -3582,8 +3563,8 @@ html.together-compose .chat-field {
 }
 
 .home-import-btn-ink {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--tbr-navy);
+  color: var(--tbr-resume-ink);
 }
 
 .home-import-btn-paper {
@@ -5301,3 +5282,89 @@ html[data-palette="v1"] {
 .tbr-shelf-line { width: 100%; height: 8px; color: currentColor; }
 
 .tbr-sheet .tbr-action { color: inherit; }
+
+/* Numbered hairline tiles. One navy or orange block; the rest stay paper. */
+.tbr-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 16px 18px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--tbr-paper-rule);
+  border-radius: 0;
+  background: var(--tbr-paper);
+  color: var(--tbr-paper-ink);
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+}
+.tbr-tile.is-navy {
+  background: var(--tbr-navy);
+  color: var(--tbr-resume-ink);
+  border-bottom-color: var(--tbr-navy);
+}
+.tbr-tile.is-orange {
+  background: var(--tbr-orange);
+  color: #1a1a1a;
+  border-bottom-color: #e07b39;
+}
+.tbr-tile-label,
+.tbr-tile-meta,
+.tbr-tile-action {
+  font-family: var(--tbr-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 16px;
+}
+.tbr-tile-title {
+  margin: 0;
+  font-family: var(--tbr-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 32px;
+}
+.tbr-tile-action {
+  margin-top: auto;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.tbr-tally {
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.tbr-tally > span {
+  display: block;
+  height: 100%;
+  background: var(--tbr-paper-green);
+}
+.tbr-tile.is-navy .tbr-tally > span { background: var(--tbr-resume-green); }
+.tbr-tile.is-orange .tbr-tally > span { background: #1a1a1a; }
+.curated-block.tbr-tile { padding-bottom: 14px; }
+.curated-block.tbr-tile .curated-block-title { padding-left: 0; padding-right: 0; }
+.bg-red,
+.bg-yellow { color: #1a1a1a; }
+.home-import.tbr-tile .home-import-note,
+.home-import.tbr-tile .home-import-url-label,
+.home-import.tbr-tile .home-import-empty,
+.home-import.tbr-tile .home-import-list-label,
+.home-import.tbr-tile .home-import-link input {
+  color: var(--tbr-resume-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.home-import.tbr-tile .home-import-link input {
+  font-size: 16px;
+  border-color: var(--tbr-resume-ink);
+}

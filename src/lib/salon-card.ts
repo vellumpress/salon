@@ -11,14 +11,14 @@ export const CARD_HEIGHT = 1350;
 
 const INK = "#111111";
 const PAPER = "#f3f1eb";
-const RED = "#c41230";
-const BLUE = "#1b4b8a";
-const FOREST = "#0f5c38";
+const RED = "#1f2f5a";
+const BLUE = "#1f2f5a";
+const FOREST = "#1f2f5a";
 
 const FILL_HEX: Record<Fill, string> = {
   red: RED,
   blue: BLUE,
-  yellow: "#e2c200",
+  yellow: "#e07b39",
   forest: FOREST,
   paper: PAPER,
   ink: INK,
