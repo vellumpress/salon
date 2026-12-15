@@ -5132,11 +5132,29 @@ html[data-palette="v1"] {
 
 .tbr-search {
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
   overflow: auto;
-  padding: 0 24px 12px;
+  padding: 0 0 12px;
+}
+.tbr-search .cell-search-hit,
+.tbr-search .tbr-tile {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  height: auto;
+  min-height: 96px;
+  overflow: hidden;
+}
+.tbr-search .tbr-tile-title {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
 }
 
 .tbr-search-bar {
@@ -5384,6 +5402,23 @@ html[data-palette="v1"] {
 .tbr-shelf-line { width: 100%; height: 8px; color: currentColor; }
 
 .tbr-sheet .tbr-action { color: inherit; }
+
+/* Reader bottom bar only. The page and its Daylight colors stay. */
+.reader-daylight.reader-frame > footer .chrome-fade button,
+.reader-daylight.reader-frame > footer .chrome-fade a {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  -webkit-text-fill-color: #1a1a1a;
+  font-family: var(--tbr-mono, "Azeret Mono", ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 400;
+}
+.reader-daylight.reader-frame > footer .chrome-fade .bg-yellow,
+.reader-daylight.reader-frame > footer .chrome-fade .bg-red {
+  background-color: #1f2f5a;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}
 
 /* Numbered hairline tiles. One navy or orange block; the rest stay paper. */
 .tbr-tile {

@@ -160,6 +160,7 @@ function ReadBody({ directShell }: { directShell: boolean }) {
     if (device) return undefined;
     // A held bind stays off the reader. The door's shelf intro is still a line of the book.
     if (isEnReadableOff(canonicalWorkId(workId))) return null;
+    if (!shelfWork(workId)) return null;
     if (directShell && !useTbr.persist.hasHydrated()) return undefined;
     const saved = useTbr.getState().progress[workId]?.breathIndex;
     return workReadyForAt(peekWork(workId), resumeTarget(at, saved));
@@ -194,6 +195,7 @@ function ReadBody({ directShell }: { directShell: boolean }) {
     let live = true;
     const cached = workReadyForAt(peekWork(workId), place);
     if (cached) setWork(cached);
+    else if (!shelfWork(workId)) setWork(null);
     else setWork(undefined);
     void loadWork(workId, (next) => {
       const ready = workReadyForAt(next, place);
@@ -201,6 +203,10 @@ function ReadBody({ directShell }: { directShell: boolean }) {
     })
       .then(async (next) => {
         if (!live) return;
+        if (!next && !peekWork(workId) && !shelfWork(workId)) {
+          setWork(null);
+          return;
+        }
         let edition = next;
         const deadline = Date.now() + 20000;
         while (live) {
