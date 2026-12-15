@@ -5462,6 +5462,7 @@ html[data-palette="v1"] {
 .tbr-gate .veil-preface {
   justify-content: flex-start;
 }
+.tbr-gate > .tbr-top { flex: 0 0 auto; }
 .tbr-auth-on {
   background: #1f2f5a;
   color: #ffffff;
