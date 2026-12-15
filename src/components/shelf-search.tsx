@@ -7,7 +7,7 @@ import {
   withFullPdf,
   withLocalBound,
 } from "@/lib/catalog/full-pdf";
-import { PlaceChip } from "@/components/place-chip";
+import { Scrawl } from "@/components/tbr-chrome";
 import { prefetchWork } from "@/lib/prefetch-work";
 import { cn } from "@/lib/utils";
 
@@ -46,9 +46,9 @@ export function ShelfSearchBar({
     >
       <label
         htmlFor={id}
-        className="type-kicker flex shrink-0 items-center px-3 uppercase text-muted"
+        className="tbr-tile-label flex shrink-0 items-center px-3"
       >
-        Search
+        <Scrawl>1 Search</Scrawl>
       </label>
       <input
         id={id}
@@ -60,7 +60,7 @@ export function ShelfSearchBar({
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="search"
-        className="h-9 min-w-0 flex-1 border-0 bg-transparent font-serif text-base tracking-pitch text-ink placeholder:text-muted/70 focus-visible:outline-none"
+        className="h-12 min-w-0 flex-1 border-0 bg-transparent font-sans text-base text-ink placeholder:text-muted/70 focus-visible:outline-none"
       />
       <span className="type-kicker flex shrink-0 items-center px-3 tabular-nums text-muted">
         {count}
@@ -78,44 +78,38 @@ export function ShelfSearchHits({
 }) {
   if (matches.length === 0) {
     return (
-      <div className="cell-wide flex min-h-0 flex-col justify-end bg-paper p-5 text-ink">
-        <span className="type-kicker opacity-70">The shelf</span>
-        <span className="type-lede mt-1">
-          Nothing matches
-        </span>
-        <span className="type-pitch mt-2 opacity-70">
-          No title, author, or year for “{query.trim()}”.
-        </span>
+      <div className="tbr-tile">
+        <span className="tbr-tile-label">1 Shelf</span>
+        <span className="tbr-tile-title">Nothing matches</span>
+        <span className="tbr-tile-meta">No title, author, or year for “{query.trim()}”.</span>
       </div>
     );
   }
 
   return (
     <>
-      {matches.map((item) => (
-        <ShelfSearchHit key={item.id} item={item} />
+      {matches.map((item, index) => (
+        <ShelfSearchHit key={item.id} item={item} index={index} />
       ))}
     </>
   );
 }
 
-function ShelfSearchHit({ item }: { item: ShelfWork }) {
+function ShelfSearchHit({ item, index }: { item: ShelfWork; index: number }) {
   return (
     <Link
       to="/read/$workId"
       params={{ workId: item.id }}
       onPointerDown={() => prefetchWork(item.id)}
       onFocus={() => prefetchWork(item.id)}
-      className="cell-search-hit relative flex min-h-0 flex-col justify-end overflow-hidden bg-paper p-4 text-ink sm:p-5"
+      className={cn("tbr-tile cell-search-hit", index === 0 && "is-navy")}
     >
-      <span className="type-kicker opacity-70">
-        {item.author}
-        {item.year != null ? <span className="opacity-60"> · {item.year}</span> : null}
+      <span className="tbr-tile-label">
+        {index + 1} {item.author}
+        {item.year != null ? ` · ${item.year}` : ""}
       </span>
-      <PlaceChip work={item} tone="accent" className="mt-1.5" />
-      <span className="type-lede mt-1">
-        {item.title}
-      </span>
+      <span className="tbr-tile-title">{item.title}</span>
+      <span className="tbr-tile-action">open →</span>
     </Link>
   );
 }

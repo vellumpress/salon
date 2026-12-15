@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { CLUBS } from "@/lib/social";
 import { clubPair, searchFlag, shareOrCopy } from "@/lib/shuffle";
-import { TbrNav } from "@/components/tbr-chrome";
+import { Scrawl, TbrNav } from "@/components/tbr-chrome";
 import { ComingSoon } from "@/components/coming-soon";
 import { ResumeLink } from "@/components/resume-link";
 import { fillClass, fillInk, type Fill } from "@/lib/mondrian";
@@ -262,7 +262,7 @@ function TogetherPage() {
           <div className="tbr-orange-block flex min-h-40 flex-col justify-end p-5 sm:min-h-48 sm:p-8">
             <p className="tbr-tile-label">1 Friends</p>
             <p className="type-title mt-2">
-              Read the same page.
+              <Scrawl>Read the same page.</Scrawl>
             </p>
             <p className="type-pitch mt-2.5 max-w-xl text-paper/85">
               Share a link. Name a night. The room holds both of you — two phones, one hour,

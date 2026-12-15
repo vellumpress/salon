@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ScoreHourglass } from "@/components/score-hourglass";
+import { Scrawl } from "@/components/tbr-chrome";
 import { LaneStrip, YouActivity } from "@/components/you-stats";
 import {
   CONTRIBUTOR_IDS,
@@ -831,14 +832,14 @@ function SettingsView({
 }) {
   return (
     <section>
-      <p className="border-b border-ink px-4 py-3 type-kicker text-muted">Settings</p>
+      <div className="tbr-tile is-navy">
+        <p className="tbr-tile-label"><Scrawl>1 Settings</Scrawl></p>
+        <p className="tbr-tile-title">This phone</p>
+      </div>
       <ScoreSwitches scoreHide={scoreHide} paused={paused} onHide={onHide} onPause={onPause} />
-      <button
-        type="button"
-        onClick={onCalculated}
-        className="type-lede flex min-h-14 w-full items-center border-b border-ink px-4 text-left"
-      >
-        How this is calculated
+      <button type="button" onClick={onCalculated} className="tbr-tile">
+        <span className="tbr-tile-label">4 How this is calculated</span>
+        <span className="tbr-tile-action">open →</span>
       </button>
       {settings}
     </section>
@@ -857,28 +858,24 @@ function ScoreSwitches({
   onPause: (paused: boolean) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-px border-b border-ink bg-ink">
+    <div>
       <button
         type="button"
         onClick={() => onHide(!scoreHide)}
-        className={cn("min-h-16 px-3 py-3 text-left", scoreHide ? "bg-yellow text-ink" : "bg-paper text-ink")}
+        className={cn("tbr-tile", scoreHide && "is-orange")}
         aria-pressed={scoreHide}
       >
-        <span className="type-kicker">{scoreHide ? "Score hidden" : "Hide score"}</span>
-        <span className="type-pitch mt-1 block">
-          {scoreHide ? "Contributors stay" : "Keep the bars, hide the number"}
-        </span>
+        <span className="tbr-tile-label">2 {scoreHide ? "Score hidden" : "Hide score"}</span>
+        <span className="tbr-tile-meta">{scoreHide ? "Contributors stay" : "Keep the bars, hide the number"}</span>
       </button>
       <button
         type="button"
         onClick={() => onPause(!paused)}
-        className={cn("min-h-16 px-3 py-3 text-left", paused ? "bg-ink text-paper" : "bg-paper text-ink")}
+        className="tbr-tile"
         aria-pressed={paused}
       >
-        <span className="type-kicker">{paused ? "Paused" : "Pause scoring"}</span>
-        <span className="type-pitch mt-1 block">
-          {paused ? "Resume when you’re ready" : "Travel, illness, or a rest"}
-        </span>
+        <span className="tbr-tile-label">3 {paused ? "Paused" : "Pause scoring"}</span>
+        <span className="tbr-tile-meta">{paused ? "Resume when you’re ready" : "Travel, illness, or a rest"}</span>
       </button>
     </div>
   );

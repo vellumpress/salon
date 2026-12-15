@@ -7,6 +7,7 @@ import { GUEST_CURATORS } from "@/lib/catalog/curated";
 import { type MixRow } from "@/lib/catalog/home-mix";
 import { curatedDoorSlides, DOOR_LOOP_SECONDS } from "@/lib/home-doors";
 import { mosaicFills, type Fill } from "@/lib/mondrian";
+import { Scrawl } from "@/components/tbr-chrome";
 import { cn } from "@/lib/utils";
 
 export { useDailyMix } from "@/components/daily-mix";
@@ -148,7 +149,7 @@ export function CuratedRows() {
           >
             <p className="tbr-tile-label">{index + 1} {row.title}</p>
             <h2 id={headingId} className="curated-block-title tbr-tile-title">
-              {row.title}
+              {tone === "navy" ? <Scrawl>{row.title}</Scrawl> : row.title}
             </h2>
             <div className="cell-works curated-lane">
               <div className="works-scroller is-snap" role="list" aria-labelledby={headingId}>

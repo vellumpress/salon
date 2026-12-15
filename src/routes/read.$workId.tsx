@@ -245,9 +245,9 @@ function ReadBody({ directShell }: { directShell: boolean }) {
             Home
           </Link>
         </header>
-        <div className="flex min-h-0 flex-1 flex-col justify-end p-5 sm:p-8">
-          <p className="type-kicker text-muted">{meta?.author ?? ""}</p>
-          <p className="mt-2 type-title">{meta?.title ?? "Opening"}</p>
+        <div className="tbr-tile is-navy">
+          <p className="tbr-tile-label">1 {meta?.author || "Opening"}</p>
+          <p className="tbr-tile-title">{meta?.title ?? "Opening"}</p>
         </div>
       </ReadGate>
     );
@@ -264,10 +264,10 @@ function ReadBody({ directShell }: { directShell: boolean }) {
             Home
           </Link>
         </header>
-        <div className="flex min-h-0 flex-1 flex-col justify-end p-5 sm:p-8">
-          <p className="type-kicker text-muted">{meta?.author ?? ""}</p>
-          <p className="mt-2 type-title">{meta?.title ?? "This sitting"}</p>
-          <p className="mt-3 font-serif text-lg text-muted">
+        <div className="tbr-tile">
+          <p className="tbr-tile-label">1 {meta?.author || "Book"}</p>
+          <p className="tbr-tile-title">{meta?.title ?? "This sitting"}</p>
+          <p className="tbr-tile-meta">
             {typeof navigator !== "undefined" && navigator.onLine === false
               ? "Offline"
               : "This text would not come."}
@@ -275,7 +275,7 @@ function ReadBody({ directShell }: { directShell: boolean }) {
           {workId === "page" ? (
             <Link
               to="/page"
-              className="mt-8 flex h-14 items-center justify-center bg-ink font-sans text-sm text-paper"
+              className="tbr-tile-action"
             >
               Import
             </Link>
