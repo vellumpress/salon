@@ -4,6 +4,7 @@ import test from "node:test";
 import type { Work } from "./literature.ts";
 import { breathsFor } from "./literature.ts";
 import { openingBreathIndex, STORY_INTRODUCTION_IDS, STORY_PREFACE_IDS, storyIntroductionStartIndex, storyPrefaceStartIndex } from "./opening-scene.ts";
+import { ritualChapterStart } from "./catalog/ritual-sit-measure.ts";
 
 function load(id: string): Work {
   return JSON.parse(readFileSync(new URL(`./catalog/texts/${id}.json`, import.meta.url), "utf8")) as Work;
@@ -111,6 +112,22 @@ test("story-introduction exception is per book: other books still skip an editor
   ]);
   assert.equal(storyIntroductionStartIndex(sample), null);
   assert.equal(storyIntroductionStartIndex({ ...sample, id: "the-story-of-gosta-berling" }), 0);
+  assert.equal(ritualChapterStart(sample), 1);
+});
+
+test("The Time Machine opens on Chapter I · Introduction, the dinner that begins the novel", () => {
+  const book = load("the-time-machine");
+  assert.equal(book.scenes[0]?.title, "Chapter I · Introduction");
+  assert.equal(book.scenes[1]?.title, "Chapter II · The Machine");
+  assert.match(book.breaths[0]?.text ?? "", /^The Time Traveller/);
+  assert.equal(ritualChapterStart(book), 0);
+  assert.equal(openingBreathIndex(book), 0);
+  const shape = readFileSync(new URL("./work-shape.ts", import.meta.url), "utf8");
+  const body = shape.slice(shape.indexOf("export function chapterStartIndex"));
+  assert.ok(
+    body.indexOf("(?:chapter|book|part|act|scene)\\s+(?:one|1|i)\\b") >= 0,
+    "chapterStartIndex keeps a Chapter I whose title also says Introduction",
+  );
 });
 
 test("The Steel Flea: a fresh Sit opens on Leskov's own Preface, the narrator's frame for the legend", () => {

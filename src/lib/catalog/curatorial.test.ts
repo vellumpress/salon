@@ -11604,7 +11604,7 @@ test("Mira POST-#189 CLEAR is Next lead Manalive, then Captain Blood, The Monoma
       year: 1895,
       breaths: 307,
       scenes: 17,
-      minutes: 7,
+      minutes: 8,
       shelfMinutes: 12,
       opening: "Time Traveller",
       stop: "heart of man",
