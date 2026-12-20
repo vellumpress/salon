@@ -2659,7 +2659,7 @@ export const RITUAL_SIT_MINUTES: Record<string, number> = {
   "captain-blood": 5,
   "the-monomaniac": 5,
   "tartarin-de-tarascon": 5,
-  "the-time-machine": 7,
+  "the-time-machine": 8,
   "prisoner-of-zenda": 5,
   kidnapped: 5,
   "revolt-of-the-angels": 5,

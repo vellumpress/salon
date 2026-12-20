@@ -44,8 +44,11 @@ export function ritualChapterStart(work: Work): number {
   const numbered = work.scenes.find((scene, index) => {
     if (index > 2) return false;
     const label = `${scene.title} ${scene.place}`.trim();
+    // Keep this aligned with chapterStartIndex.
+    if (isChapterOne(scene.title) || isChapterOne(label)) return true;
+    if (/^(?:chapter|book|part|act|scene)\s+(?:one|1|i)\b/i.test(scene.title.trim())) return true;
     if (skip.test(label)) return false;
-    return isChapterOne(scene.title) || isChapterOne(label);
+    return false;
   });
   if (numbered) {
     const at = sceneStartIndex(work, numbered.id);

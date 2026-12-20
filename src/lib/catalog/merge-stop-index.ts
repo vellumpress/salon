@@ -2057,7 +2057,7 @@ export const MERGE_STOP_INDEX: Readonly<Record<string, readonly number[]>> = {
     4
   ],
   "the-time-machine": [
-    77
+    51
   ],
   "the-titan": [
     16

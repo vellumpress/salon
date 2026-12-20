@@ -97,8 +97,13 @@ export function chapterStartIndex(work: Work) {
   const numbered = work.scenes.find((scene, index) => {
     if (index > 2) return false;
     const label = `${scene.title} ${scene.place}`.trim();
+    // "Chapter I · Introduction" is the novel's first chapter, not front
+    // matter. isChapterOne misses the middle dot, and the skip list then
+    // sees "Introduction" and would otherwise open on Chapter II.
+    if (isChapterOne(scene.title) || isChapterOne(label)) return true;
+    if (/^(?:chapter|book|part|act|scene)\s+(?:one|1|i)\b/i.test(scene.title.trim())) return true;
     if (skip.test(label)) return false;
-    return isChapterOne(scene.title) || isChapterOne(label);
+    return false;
   });
   if (numbered) {
     const at = sceneStartIndex(work, numbered.id);
