@@ -171,7 +171,18 @@ async function untilScene(page: Page, from: string, label: string) {
     const now = await spot(page);
     if (now.scene && now.scene !== from) return now;
     await wheel(page, 700, 4);
-    const after = await spot(page);
+    // Sample after the burst, then wait for the reader to catch up. A busy
+    // runner can leave the breath index unchanged for longer than one frame.
+    let after = await spot(page);
+    const settleUntil = Date.now() + 2500;
+    while (
+      Date.now() < settleUntil &&
+      after.index <= now.index &&
+      !(after.scene && after.scene !== from)
+    ) {
+      await page.waitForTimeout(50);
+      after = await spot(page);
+    }
     if (after.scene && after.scene !== from) return after;
     if (after.index <= now.index) {
       stalled += 1;
