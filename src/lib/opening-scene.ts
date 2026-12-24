@@ -70,6 +70,8 @@ export function openingBreathIndex(work: Work) {
 export const STORY_INTRODUCTION_IDS: ReadonlySet<string> = new Set([
   // Lagerlöf's Introduction (I. The Priest, II. The Beggar) is the opening of the saga.
   "the-story-of-gosta-berling",
+  // Blake's Introduction is the first poem ("Piping down the valleys wild"), not an editor's note.
+  "songs-of-innocence-and-of-experience",
 ]);
 
 /**

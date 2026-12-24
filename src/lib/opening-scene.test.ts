@@ -87,7 +87,10 @@ test("a leading front: true scene is skipped and a later tag is not", () => {
 test("Gösta Berling: a fresh Sit opens on Introduction · I. The Priest, the story's own first chapter", () => {
   const gosta = load("the-story-of-gosta-berling");
   assert.equal(gosta.id, "the-story-of-gosta-berling");
-  assert.deepEqual([...STORY_INTRODUCTION_IDS], ["the-story-of-gosta-berling"]);
+  assert.deepEqual([...STORY_INTRODUCTION_IDS], [
+    "the-story-of-gosta-berling",
+    "songs-of-innocence-and-of-experience",
+  ]);
   const at = storyIntroductionStartIndex(gosta);
   assert.equal(at, 0);
   const scene = gosta.scenes.find((item) => item.id === gosta.breaths[at!]!.sceneId)!;
@@ -113,6 +116,23 @@ test("story-introduction exception is per book: other books still skip an editor
   assert.equal(storyIntroductionStartIndex(sample), null);
   assert.equal(storyIntroductionStartIndex({ ...sample, id: "the-story-of-gosta-berling" }), 0);
   assert.equal(ritualChapterStart(sample), 1);
+});
+
+test("Songs of Innocence opens on Blake's Introduction, the first poem", () => {
+  const book = load("songs-of-innocence-and-of-experience");
+  assert.equal(book.scenes[0]?.title, "Introduction");
+  assert.equal(book.scenes[1]?.title, "The Shepherd");
+  assert.match(book.breaths[0]?.text ?? "", /^Piping down the valleys wild/);
+  assert.equal(storyIntroductionStartIndex(book), 0);
+  assert.equal(openingBreathIndex(book), 0);
+  assert.equal(ritualChapterStart(book), 0);
+  const shape = readFileSync(new URL("./work-shape.ts", import.meta.url), "utf8");
+  const body = shape.slice(shape.indexOf("export function chapterStartIndex"));
+  assert.ok(body.indexOf("storyIntroductionStartIndex(work)") >= 0, "chapterStartIndex honours the exception");
+  assert.ok(
+    body.indexOf("storyIntroductionStartIndex(work)") < body.indexOf("const skip ="),
+    "the exception runs before the Introduction skip",
+  );
 });
 
 test("The Time Machine opens on Chapter I · Introduction, the dinner that begins the novel", () => {
