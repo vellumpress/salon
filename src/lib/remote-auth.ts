@@ -91,6 +91,11 @@ export function authFailureMessage(status: "invalid" | "exists" | "session") {
   return "Could not claim the @name.";
 }
 
+/** Hosted mail is backed up. The phone account is already open. */
+export function hostedMailLimited(message: string) {
+  return /catching its breath|rate limit|too many emails|too many requests/i.test(message);
+}
+
 /**
  * The phone password already matched. A hosted "no such login" is not a
  * second failure: the remote user may never have been created (the confirm
@@ -100,7 +105,10 @@ export function authFailureMessage(status: "invalid" | "exists" | "session") {
 export function noticeAfterLocalSignIn(remote: HostedConnect, handle: string): string {
   if (remote.status === "confirm_email") return confirmEmailMessage(handle);
   if (remote.status === "handle_taken") return remote.message;
-  if (remote.status === "error" && remote.message !== PASSWORD_MISMATCH_MESSAGE) return remote.message;
+  if (remote.status === "error" && remote.message !== PASSWORD_MISMATCH_MESSAGE) {
+    if (hostedMailLimited(remote.message)) return "";
+    return remote.message;
+  }
   return "";
 }
 

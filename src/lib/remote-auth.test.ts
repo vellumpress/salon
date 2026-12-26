@@ -15,6 +15,7 @@ import {
   signInCodeError,
   MAIL_RATE_MESSAGE,
   mapAuthError,
+  hostedMailLimited,
   noticeAfterLocalSignIn,
   PASSWORD_MISMATCH_MESSAGE,
   recoveryLinkKind,
@@ -77,8 +78,19 @@ test("a phone password that matches is not blocked by a missing hosted login", (
       },
       "mina",
     ),
-    "The confirmation email is catching its breath. You can keep reading on this phone and sign in again shortly.",
+    "",
   );
+  assert.equal(hostedMailLimited("The confirmation email is catching its breath."), true);
+  assert.equal(hostedMailLimited("Could not reach tbr."), false);
+});
+
+test("a local create is not blocked by a hosted mail rate limit", () => {
+  const session = readFileSync(new URL("./use-reader-session.ts", import.meta.url), "utf8");
+  const createAt = session.indexOf("const createAccount = useCallback");
+  const signInAt = session.indexOf("const signIn = useCallback");
+  const createBlock = session.slice(createAt, signInAt);
+  assert.match(createBlock, /noticeAfterLocalSignIn\(remote, hostedHandle\)/);
+  assert.doesNotMatch(createBlock, /notice: remote\.status === "error" \? remote\.message/);
 });
 
 test("a wrong password is not told that the email already exists", () => {
