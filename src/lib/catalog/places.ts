@@ -468,6 +468,7 @@ const WORK_PLACE: Record<string, WorkPlace> = {
   // Mike hard rule: ≤1/3 America-set (exactly 3/14 US keepers).
   "miss-brill-adapted": { label: "Menton / French Riviera", region: "fr" },
   "prefer-not": { label: "New York", region: "us" },
+  "bartleby-the-scrivener": { label: "Wall Street", region: "us" },
   "late-season": { label: "Yalta / Moscow", region: "ru" },
   "between-the-drop-and-the-water": {
     label: "Hudson River, New York",

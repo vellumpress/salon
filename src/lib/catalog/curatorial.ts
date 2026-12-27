@@ -1329,6 +1329,8 @@ export const NEXT_FEATURED_TRACK_IDS = [
   "the-bremen-town-musicians",
   // Mira Thu 5 Nov 2026 AM DUN-COW — The Dun Cow (Afanas'ev, tr. Leonard A. Magnus, Russian Folk-Tales, 1915) follows The Bremen Town-Musicians at the end of Next, Next carefully (heads-up on the card: the cow slain, the woman shot; off NEXT_CAREFULLY_IDS, short-story pattern). Never Featured; off every Ritual lane (never Unwind or Before sleep).
   "the-dun-cow",
+  // Mira Sun 27 Dec 2026 BARTLEBY — Bartleby, the Scrivener (Herman Melville, The Piazza Tales, Dix & Edwards, New York, 1856) follows The Dun Cow at the end of Next. Never Featured.
+  "bartleby-the-scrivener",
 ] as const;
 
 /**
