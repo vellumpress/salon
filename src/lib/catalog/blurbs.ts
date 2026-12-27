@@ -523,6 +523,8 @@ const BLURBS: Record<string, string> = {
     "A donkey whose strength was going runs away and sets out on the road to Bremen to be town-musician, and on the way he finds a hound lying on the road, a cat with a face like three rainy days, and a cock crowing with all his might.",
   "the-dun-cow":
     "A heads-up before you start: the heroine's dear dun cow is slain on a witch's order, and the story ends with a woman shot. The stepmother could not abide Márya Tsarévna, and sent the girl with a dun cow on to the heath, and gave her a dry crust as her only food.",
+  "bartleby-the-scrivener":
+    "The nature of my avocations, for the last thirty years, has brought me into more than ordinary contact with what would seem an interesting and somewhat singular set of men, of whom, as yet, nothing, that I know of, has ever been written—I mean, the law-copyists, or scriveners.",
   "bambi":
     "A fawn born in a hidden forest glade grows up among the deer: his mother shows him the paths and the meadow, the old stag watches from the shadows, and season by season Bambi learns to live alone and alert in the woods.",
   "the-four-seasons":
