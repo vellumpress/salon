@@ -5065,6 +5065,48 @@ html[data-palette="v1"] {
 .tbr-index-on { fill: currentColor; stroke: currentColor; stroke-width: 1; }
 
 .board > .tbr-nav { grid-column: 1 / -1; }
+/* Short boards that carry the tab bar fill the viewport. The paper fill
+   takes the leftover, so the bar stays on the bottom edge and the page
+   color reaches the glass. Home already locks to the viewport. */
+.tbr-board-fill { display: none; }
+.board:has(> .tbr-nav):not(.board-doors),
+.board.board-adapted:has(> .tbr-nav),
+.board.board-rituals:has(> .tbr-nav),
+.board.board-curated:has(> .tbr-nav) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: var(--vvh, 100dvh);
+  height: auto;
+  max-height: none;
+  align-content: stretch;
+  padding-bottom: 0;
+}
+.board:has(> .tbr-nav):not(.board-doors) > .tbr-board-fill {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  background: #ffffff;
+}
+.board:has(> .tbr-nav):not(.board-doors) > .tbr-nav {
+  width: 100%;
+  margin-top: 0;
+}
+.board:has(> .tbr-nav) > .curated-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: inherit;
+  width: 100%;
+  min-width: 0;
+  align-content: start;
+  background: inherit;
+}
+@media (min-width: 768px) {
+  .board:has(> .tbr-nav) > .curated-mosaic {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
 .tbr-nav {
   display: flex;
   justify-content: space-between;
