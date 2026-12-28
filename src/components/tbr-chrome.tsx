@@ -189,55 +189,60 @@ export function TbrNav({
   onTab?: (id: "home" | "circle" | "you") => void;
 }) {
   return (
-    <nav className="tbr-nav" aria-label="Sections">
-      {NAV.map((item) => {
-        const on = item.id === current;
-        const className = on ? "tbr-nav-item is-on" : "tbr-nav-item";
-        const body = (
-          <>
-            <span className="tbr-nav-row">
-              <TbrIcon name={item.icon} />
-              <span>
-                {item.n} {item.label}
+    <>
+      {/* Board pages shrink to their content. This paper fill grows on a
+          short board so the tab bar still sits on the viewport edge. */}
+      <div className="tbr-board-fill" aria-hidden="true" />
+      <nav className="tbr-nav" aria-label="Sections">
+        {NAV.map((item) => {
+          const on = item.id === current;
+          const className = on ? "tbr-nav-item is-on" : "tbr-nav-item";
+          const body = (
+            <>
+              <span className="tbr-nav-row">
+                <TbrIcon name={item.icon} />
+                <span>
+                  {item.n} {item.label}
+                </span>
               </span>
-            </span>
-          </>
-        );
-        if (item.id === "read" && read) {
+            </>
+          );
+          if (item.id === "read" && read) {
+            return (
+              <Link
+                key={item.id}
+                to="/read/$workId"
+                params={{ workId: read.id }}
+                search={{ at: read.at }}
+                className={className}
+                aria-current={on ? "page" : undefined}
+              >
+                {body}
+              </Link>
+            );
+          }
+          const foldTab = item.id === "home" || item.id === "circle" || item.id === "you" ? item.id : null;
           return (
             <Link
               key={item.id}
-              to="/read/$workId"
-              params={{ workId: read.id }}
-              search={{ at: read.at }}
+              to={item.to}
               className={className}
               aria-current={on ? "page" : undefined}
+              onClick={
+                onTab && foldTab
+                  ? (event) => {
+                      event.preventDefault();
+                      onTab(foldTab);
+                    }
+                  : undefined
+              }
             >
               {body}
             </Link>
           );
-        }
-        const foldTab = item.id === "home" || item.id === "circle" || item.id === "you" ? item.id : null;
-        return (
-          <Link
-            key={item.id}
-            to={item.to}
-            className={className}
-            aria-current={on ? "page" : undefined}
-            onClick={
-              onTab && foldTab
-                ? (event) => {
-                    event.preventDefault();
-                    onTab(foldTab);
-                  }
-                : undefined
-            }
-          >
-            {body}
-          </Link>
-        );
-      })}
-    </nav>
+        })}
+      </nav>
+    </>
   );
 }
 
