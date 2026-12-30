@@ -346,6 +346,9 @@ export function TbrReader({
   editionRef.current = work;
   const growIdleRef = useRef(0);
   const scrollDirectionRef = useRef<"forward" | "back">("forward");
+  // Wheel and drag can ask for the next lines when the column is already
+  // at the bottom. That attempt does not move scrollTop, so no scroll event fires.
+  const paintBrowseEdgeRef = useRef<((direction: "forward" | "back") => void) | null>(null);
   const lastScrollTopRef = useRef(0);
   const still = bar.still;
   const navReveal = bar.navReveal;
@@ -1702,6 +1705,29 @@ export function TbrReader({
       scrollAnchorRef.current = null;
     }
     paintSnapRef.current = { from: browseRange.from, to: browseRange.to, height: flow.scrollHeight, index };
+    // Painting can finish with the column still pinned to the last drawn line.
+    // If more of the book remains, draw the next gulp now. A later wheel at
+    // that edge cannot move the column, so it would never ask.
+    if (moveByRef.current !== "scroll") return;
+    if (browseRange.to >= editionRef.current.breaths.length) return;
+    const room = flow.scrollHeight - flow.scrollTop - flow.clientHeight;
+    const grew = !prev || flow.scrollHeight > prev.height + 1;
+    if (room > 1 || !grew) return;
+    const nextRange = extendBrowseRange(
+      browseRange,
+      editionRef.current.breaths.length,
+      {
+        scrollTop: flow.scrollTop,
+        scrollHeight: flow.scrollHeight,
+        clientHeight: flow.clientHeight,
+        lead: Math.max(flow.clientHeight * 2, 900),
+      },
+      SCROLL_GULP,
+      "forward",
+    );
+    if (nextRange === browseRange) return;
+    browseRangeRef.current = nextRange;
+    setBrowseRange(nextRange);
   }, [browsing, browseRange, index]);
 
   useLayoutEffect(() => {
@@ -2050,6 +2076,45 @@ export function TbrReader({
     place(true);
     const flow = flowRef.current;
     let placeTimer = 0;
+    const extendPaintedEdge = (direction: "forward" | "back") => {
+      const column = flowRef.current;
+      if (!live || !column || moveByRef.current !== "scroll") return;
+      scrollDirectionRef.current = direction;
+      if (!browsingRef.current) {
+        const edition = editionRef.current;
+        const stored = useTbr.getState().progress[work.id]?.breathIndex ?? 0;
+        const range = browseWindow(
+          Number.isFinite(stored) ? stored : 0,
+          edition.breaths.length,
+          LOOKBACK,
+          AHEAD,
+        );
+        browseRangeRef.current = range;
+        noteRangeShift(column);
+        setBrowseRange(range);
+        browsingRef.current = true;
+        setBrowsing(true);
+      }
+      const current = browseRangeRef.current;
+      if (!current) return;
+      const nextRange = extendBrowseRange(
+        current,
+        editionRef.current.breaths.length,
+        {
+          scrollTop: column.scrollTop,
+          scrollHeight: column.scrollHeight,
+          clientHeight: column.clientHeight,
+          lead: Math.max(column.clientHeight * 2, 900),
+        },
+        SCROLL_GULP,
+        direction,
+      );
+      if (nextRange === current) return;
+      if (nextRange.from !== current.from) noteRangeShift(column);
+      browseRangeRef.current = nextRange;
+      setBrowseRange(nextRange);
+    };
+    paintBrowseEdgeRef.current = extendPaintedEdge;
     const onScroll = () => {
       if (!live || !flow) return;
       if (moveByRef.current === "tap") {
@@ -2311,10 +2376,18 @@ export function TbrReader({
         return;
       }
       userScrolledRef.current = true;
+      const topBefore = flow.scrollTop;
       flow.scrollTop += event.deltaY;
       if (event.deltaY <= -120) noteMark("reveal");
       else noteMark("scroll");
       event.preventDefault();
+      // At the painted bottom the wheel cannot change scrollTop, so the
+      // scroll listener never runs. The forward attempt still has to grow
+      // the window, or the next lines never appear.
+      if (event.deltaY > 0 && flow.scrollTop <= topBefore + 1) {
+        const room = flow.scrollHeight - flow.scrollTop - flow.clientHeight;
+        if (room <= 1) paintBrowseEdgeRef.current?.("forward");
+      }
     };
     turnHostRef.current?.addEventListener("wheel", onWheel, { passive: false });
     const ro = new ResizeObserver(() => {
@@ -2355,6 +2428,7 @@ export function TbrReader({
       window.removeEventListener("resize", onResize);
       flow?.removeEventListener("scroll", onScroll, { capture: true });
       turnHostRef.current?.removeEventListener("wheel", onWheel);
+      if (paintBrowseEdgeRef.current === extendPaintedEdge) paintBrowseEdgeRef.current = null;
       window.clearTimeout(placeTimer);
       if (growIdleRef.current) {
         if (typeof cancelIdleCallback === "function") cancelIdleCallback(growIdleRef.current);
@@ -3021,8 +3095,15 @@ export function TbrReader({
     // The finger owns the column now. A layout pass must not snap it back
     // under the sentence and turn the coast into a tap.
     userScrolledRef.current = true;
+    const topBefore = flow.scrollTop;
     flow.scrollTop = start.scrollTop - (e.clientY - start.y);
     noteScrollMotion(flow.scrollTop);
+    // Finger moving up asks to read forward. At the painted bottom that
+    // request does not change scrollTop, so grow the window here.
+    if (e.clientY < prevY && flow.scrollTop <= topBefore + 1) {
+      const room = flow.scrollHeight - flow.scrollTop - flow.clientHeight;
+      if (room <= 1) paintBrowseEdgeRef.current?.("forward");
+    }
     if (e.cancelable) e.preventDefault();
   }
 
