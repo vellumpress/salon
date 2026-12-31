@@ -1805,8 +1805,15 @@ export function TbrReader({
         blurSigRef.current = "";
       }
       const root = blurRootRef.current;
-      const sig = source.innerHTML;
       let clone = root.querySelector<HTMLElement>(".center-track");
+      // The clip stays hidden: upcoming lines fade by mask, and a visible
+      // blur doubled the letters. Rebuilding that filtered copy on every
+      // scroll hitch the frame, worst on a play where the column is long.
+      const clipHidden = getComputedStyle(host).visibility === "hidden" || getComputedStyle(host).opacity === "0";
+      if (clone && clipHidden && (host.dataset.mirrorFilter ?? "").includes("blur")) {
+        return clone;
+      }
+      const sig = source.innerHTML;
       if (!clone || blurSigRef.current !== sig) {
         const next = source.cloneNode(true) as HTMLElement;
         next.classList.add("focus-blur-track");

@@ -521,9 +521,11 @@ export function resolveDisplayBlocks(
     kind,
   );
   cache.set(key, blocks);
-  // A fling paints more than a screen of breaths. Dropping the early ones
-  // makes the next sentence measure them again, and the line shifts.
-  if (cache.size > 480) {
+  // A scroll keeps every line it has painted. Plays and verse put hundreds
+  // of short breaths on the page, past the old 480 cap, and dropping one
+  // still on screen measures it again and hitches the next frame.
+  // The longest book is under 18,000 breaths.
+  if (cache.size > 20_000) {
     const oldest = cache.keys().next().value;
     if (oldest !== undefined) cache.delete(oldest);
   }
