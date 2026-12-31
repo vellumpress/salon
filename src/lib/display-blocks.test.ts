@@ -7,8 +7,10 @@ import {
   packDisplayBlocks,
   phoneBlockLimit,
   phoneLineMeasure,
+  resolveDisplayBlocks,
   unmeasuredBlocks,
   VIEWPORT_BLOCK_FRACTION,
+  type DisplayMetrics,
 } from "./display-blocks.ts";
 import { interiorQuoteBreaks, legacyInteriorQuoteBreaks, quoteIntervals, sentenceSpans, splitSentences } from "./sentences.ts";
 
@@ -581,6 +583,27 @@ test("phone-height repros keep quotes, verse, and speakers whole", () => {
     }
     assert.equal(recoverSpeech(blocks, speaker), text);
   }
+});
+
+test("a long play keeps the first painted breath measured", () => {
+  const metrics: DisplayMetrics = {
+    width: 320,
+    viewport: 844,
+    limit: 281,
+    fontFamily: "serif",
+    fontSize: "16px",
+    fontWeight: "400",
+    fontStyle: "normal",
+    lineHeight: "24px",
+    letterSpacing: "normal",
+    faceReady: false,
+  };
+  const first = resolveDisplayBlocks("Speaker: first line of the play.", metrics, "speech");
+  for (let i = 0; i < 600; i += 1) {
+    resolveDisplayBlocks(`Speaker: line ${i} of a long act.`, metrics, "speech");
+  }
+  const again = resolveDisplayBlocks("Speaker: first line of the play.", metrics, "speech");
+  assert.equal(again, first);
 });
 
 test("a straight quotation that fits stays whole when the sentence around it does not", () => {
