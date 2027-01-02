@@ -2714,6 +2714,20 @@ html.together-compose .upcoming-slot {
   gap: 0.65rem;
 }
 
+/* The spotlight drops the block gap on a passage. The scroll column has to
+   keep that gap, or the first scroll opens space between the same lines. */
+.column-breath.is-passage {
+  gap: 0;
+}
+
+/* Grouped breaths sit in one spotlight passage with no gap between them.
+   The scroll column paints each breath on its own, so cancel the slot gap
+   between two passage breaths or the first scroll opens that space. */
+.lookback-slot > .column-breath.is-passage + .column-breath.is-passage,
+.upcoming-slot > .column-breath.is-passage + .column-breath.is-passage {
+  margin-top: calc(-1 * var(--stack-gap, 0.65rem));
+}
+
 .chapter-signpost {
   display: flex;
   flex-direction: column;

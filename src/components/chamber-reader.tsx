@@ -201,14 +201,20 @@ const ColumnBreath = memo(function ColumnBreath({
   sentence,
   blocks,
   color,
+  passage,
 }: {
   sentence: number;
   blocks: readonly { text: string; sentences: number }[];
   /** Set only when this sentence is marked, so an unmarked sentence can skip the paint. */
   color?: "yellow" | "green" | "blue" | "red";
+  /** Same gap as the spotlight passage: short windows sit without the block gap. */
+  passage?: boolean;
 }) {
   return (
-    <div className="column-breath" data-sentence={sentence >= 0 ? sentence : undefined}>
+    <div
+      className={passage ? "column-breath is-passage" : "column-breath"}
+      data-sentence={sentence >= 0 ? sentence : undefined}
+    >
       {blocks.map((block, bi) => (
         <p key={bi} className="look-line text-ink" data-block-sentences={block.sentences}>
           {color ? (
@@ -507,6 +513,8 @@ export function TbrReader({
   /** Sentence a tap landed on. A store flicker must not drop it. */
   const sentenceOwned = useRef<{ index: number; cursor: number; window: number } | null>(null);
   const groupCache = useRef(new Map<string, SpotlightGroup[]>());
+  /** Breaths the spotlight has already painted as a passage, so the scroll column keeps that gap. */
+  const passageBreaths = useRef(new Set<number>());
   const sceneCache = useRef(new Map<string, { index: number; text: string }[]>());
   const groupCacheKey = useRef("");
   const groupsAtRef = useRef<GroupsAt>(() => []);
@@ -2485,6 +2493,13 @@ export function TbrReader({
   const shownPlace = passingLabel ?? headerPlace;
   const groupStart = group?.index ?? index;
   const groupEnd = group?.endIndex ?? index;
+  // Remember the passage while it is the spotlight. The first scroll swaps
+  // that breath into the column, and the column has to keep the same gap.
+  if (groupEnd > groupStart || lift.lead || lift.lines) {
+    for (let breathIndex = groupStart; breathIndex <= groupEnd; breathIndex += 1) {
+      passageBreaths.current.add(breathIndex);
+    }
+  }
   const shownLookback = lookback.filter((item) => {
     const at = breathAt.get(item) ?? -1;
     return at >= 0 && at < groupStart;
@@ -2519,6 +2534,7 @@ export function TbrReader({
           sentence={sentence}
           blocks={display.blocksFor(item.text)}
           color={readerNotes.colorAt(sentence)}
+          passage={sentence >= 0 && passageBreaths.current.has(sentence)}
         />,
       );
     }
