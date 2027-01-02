@@ -225,7 +225,7 @@ export function useReaderSession() {
         handle: hostedHandle,
         name: local.session.name,
         confirmEmail: remote.status === "confirm_email",
-        notice: remote.status === "error" ? remote.message : "",
+        notice: noticeAfterLocalSignIn(remote, hostedHandle),
       };
     },
     [commit, extras, setHandle, storeHandle],
