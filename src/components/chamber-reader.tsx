@@ -513,7 +513,8 @@ export function TbrReader({
   /** Sentence a tap landed on. A store flicker must not drop it. */
   const sentenceOwned = useRef<{ index: number; cursor: number; window: number } | null>(null);
   const groupCache = useRef(new Map<string, SpotlightGroup[]>());
-  const passageCache = useRef(new Map<string, boolean>());
+  /** Passage spacing frozen the first time a breath is painted in the column. */
+  const frozenPassage = useRef(new Map<number, boolean>());
   const sceneCache = useRef(new Map<string, { index: number; text: string }[]>());
   const groupCacheKey = useRef("");
   const groupsAtRef = useRef<GroupsAt>(() => []);
@@ -918,7 +919,7 @@ export function TbrReader({
   if (groupCacheKey.current !== metricsCacheKey) {
     groupCacheKey.current = metricsCacheKey;
     groupCache.current.clear();
-    passageCache.current.clear();
+    frozenPassage.current.clear();
     sceneCache.current.clear();
   }
   function sceneBreaths(sceneId: string) {
@@ -969,55 +970,6 @@ export function TbrReader({
     return groups;
   }
   groupsAtRef.current = groupsAt;
-  /** True when this breath's opening spotlight is a passage, so the column keeps that gap. */
-  function breathIsPassage(breathIndex: number): boolean {
-    const item = work.breaths[breathIndex];
-    if (!item || !display.faceReady) return false;
-    const cacheKey = `${metricsCacheKey}|${breathIndex}`;
-    const cached = passageCache.current.get(cacheKey);
-    if (cached != null) return cached;
-    const groups = groupsAt(breathIndex, { cursor: 0, window: 0, edge: "around", after: 1 });
-    if (!groups.length) return false;
-    const group = groups[locateSpotlight(groups, breathIndex, 0, 0)];
-    if (!group) return false;
-    let passage = group.endIndex > group.index;
-    if (!passage) {
-      const metricsNow = columnMetricsNow(breathLineRef.current, display.metrics);
-      let shownRows = 2;
-      if (metricsNow) {
-        shownRows = 0;
-        for (const part of group.parts) {
-          const text = work.breaths[part.index]?.text ?? "";
-          shownRows += paintFocusRows(text, part.start, part.end, metricsNow, displayKind);
-        }
-      }
-      const sceneRows = sceneBreaths(item.sceneId);
-      const firstBreath = sceneRows[0];
-      const openingPart = group.parts[0];
-      const opening = Boolean(
-        firstBreath &&
-          openingPart &&
-          openingPart.index === firstBreath.index &&
-          openingPart.start === 0 &&
-          group.window === 0,
-      );
-      let windowBody = group.sample ?? "";
-      if (group.parts.length === 1 && openingPart) {
-        const text = work.breaths[openingPart.index]?.text ?? "";
-        windowBody = text.slice(openingPart.start, openingPart.end);
-      }
-      const lifted = liftShortWindow({
-        rows: shownRows,
-        title: sceneOf(work, item.sceneId)?.title ?? "",
-        body: windowBody,
-        opening,
-        titleRows: (title) => (metricsNow ? paintFocusRows(title, 0, title.length, metricsNow, displayKind) : 1),
-      });
-      passage = Boolean(lifted.lead || lifted.lines);
-    }
-    passageCache.current.set(cacheKey, passage);
-    return passage;
-  }
   const plane: Fill = planeOf(breath?.sceneId ?? work.id);
   const intro = showPreface ? readerIntro(work) : "";
   const palimpsest = progress?.keywords[breath?.sceneId ?? ""] ?? "";
@@ -2542,6 +2494,14 @@ export function TbrReader({
   const shownPlace = passingLabel ?? headerPlace;
   const groupStart = group?.index ?? index;
   const groupEnd = group?.endIndex ?? index;
+  const passageNow = groupEnd > groupStart || Boolean(lift.lead || lift.lines);
+  function breathIsPassage(breathIndex: number): boolean {
+    const frozen = frozenPassage.current.get(breathIndex);
+    if (frozen != null) return frozen;
+    const passage = passageNow && breathIndex >= groupStart && breathIndex <= groupEnd;
+    frozenPassage.current.set(breathIndex, passage);
+    return passage;
+  }
   const shownLookback = lookback.filter((item) => {
     const at = breathAt.get(item) ?? -1;
     return at >= 0 && at < groupStart;
