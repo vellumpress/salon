@@ -201,14 +201,20 @@ const ColumnBreath = memo(function ColumnBreath({
   sentence,
   blocks,
   color,
+  passage,
 }: {
   sentence: number;
   blocks: readonly { text: string; sentences: number }[];
   /** Set only when this sentence is marked, so an unmarked sentence can skip the paint. */
   color?: "yellow" | "green" | "blue" | "red";
+  /** Same gap as the spotlight passage: short windows sit without the block gap. */
+  passage?: boolean;
 }) {
   return (
-    <div className="column-breath" data-sentence={sentence >= 0 ? sentence : undefined}>
+    <div
+      className={passage ? "column-breath is-passage" : "column-breath"}
+      data-sentence={sentence >= 0 ? sentence : undefined}
+    >
       {blocks.map((block, bi) => (
         <p key={bi} className="look-line text-ink" data-block-sentences={block.sentences}>
           {color ? (
@@ -507,6 +513,8 @@ export function TbrReader({
   /** Sentence a tap landed on. A store flicker must not drop it. */
   const sentenceOwned = useRef<{ index: number; cursor: number; window: number } | null>(null);
   const groupCache = useRef(new Map<string, SpotlightGroup[]>());
+  /** Passage spacing frozen the first time a breath is painted in the column. */
+  const frozenPassage = useRef(new Map<number, boolean>());
   const sceneCache = useRef(new Map<string, { index: number; text: string }[]>());
   const groupCacheKey = useRef("");
   const groupsAtRef = useRef<GroupsAt>(() => []);
@@ -911,6 +919,7 @@ export function TbrReader({
   if (groupCacheKey.current !== metricsCacheKey) {
     groupCacheKey.current = metricsCacheKey;
     groupCache.current.clear();
+    frozenPassage.current.clear();
     sceneCache.current.clear();
   }
   function sceneBreaths(sceneId: string) {
@@ -2485,6 +2494,14 @@ export function TbrReader({
   const shownPlace = passingLabel ?? headerPlace;
   const groupStart = group?.index ?? index;
   const groupEnd = group?.endIndex ?? index;
+  const passageNow = groupEnd > groupStart || Boolean(lift.lead || lift.lines);
+  function breathIsPassage(breathIndex: number): boolean {
+    const frozen = frozenPassage.current.get(breathIndex);
+    if (frozen != null) return frozen;
+    const passage = passageNow && breathIndex >= groupStart && breathIndex <= groupEnd;
+    frozenPassage.current.set(breathIndex, passage);
+    return passage;
+  }
   const shownLookback = lookback.filter((item) => {
     const at = breathAt.get(item) ?? -1;
     return at >= 0 && at < groupStart;
@@ -2519,6 +2536,7 @@ export function TbrReader({
           sentence={sentence}
           blocks={display.blocksFor(item.text)}
           color={readerNotes.colorAt(sentence)}
+          passage={sentence >= 0 && breathIsPassage(sentence)}
         />,
       );
     }

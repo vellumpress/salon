@@ -339,6 +339,82 @@ test(
 );
 
 test(
+  "the first scroll keeps a passage on the same lines",
+  { timeout: 120_000 },
+  async (t) => {
+    await ensureReaderServer();
+    async function check(engine: "chromium" | "webkit") {
+      const browser = await launch(engine);
+      try {
+        const context = await browser.newContext({
+          viewport: { width: 390, height: 844 },
+          hasTouch: true,
+          isMobile: true,
+          deviceScaleFactor: PHONE.deviceScaleFactor,
+          userAgent: PHONE.userAgent,
+        });
+        const page = await context.newPage();
+        await page.addInitScript(() => {
+          localStorage.clear();
+          localStorage.setItem("salon-move-by", "scroll");
+        });
+        await page.goto(`${ORIGIN}/salon/read/moby-dick`, { waitUntil: "domcontentloaded" });
+        await page.locator(".veil, .breath-now").first().waitFor({ timeout: 30_000 });
+        const sit = page.getByRole("button", { name: /^Sit$/ }).first();
+        if (await sit.isVisible().catch(() => false)) await sit.click();
+        await page.locator(".breath-now").waitFor({ timeout: 30_000 });
+        await page.waitForFunction(() => document.querySelector(".reader-frame")?.getAttribute("data-face-ready") === "yes");
+        const before = await page.evaluate(() => {
+          const node = document.querySelector("[data-sentence='0']");
+          const blocks = [...(node?.querySelectorAll(".breath-block, .look-line") ?? [])].map((block) => {
+            const rect = block.getBoundingClientRect();
+            return { top: rect.top, height: rect.height, text: (block.textContent || "").slice(0, 40) };
+          });
+          return { height: node?.getBoundingClientRect().height ?? 0, blocks };
+        });
+        assert.ok(before.blocks.length >= 2, `${engine} opening passage was not split into blocks`);
+        await page.locator("[data-reader-text]").evaluate((host) => {
+          host.dispatchEvent(new WheelEvent("wheel", { deltaY: 1, bubbles: true, cancelable: true }));
+        });
+        await page.waitForTimeout(280);
+        const after = await page.evaluate(() => {
+          const node = document.querySelector("[data-sentence='0']");
+          const blocks = [...(node?.querySelectorAll(".breath-block, .look-line") ?? [])].map((block) => {
+            const rect = block.getBoundingClientRect();
+            return { top: rect.top, height: rect.height, text: (block.textContent || "").slice(0, 40) };
+          });
+          return {
+            height: node?.getBoundingClientRect().height ?? 0,
+            gap: node ? getComputedStyle(node).gap : "",
+            blocks,
+          };
+        });
+        assert.equal(after.blocks.length, before.blocks.length, `${engine} rebuilt the opening blocks`);
+        assert.ok(Math.abs(after.height - before.height) <= 1, `${engine} opening passage grew from ${before.height} to ${after.height}`);
+        for (let i = 0; i < before.blocks.length; i += 1) {
+          const was = before.blocks[i]!;
+          const now = after.blocks[i]!;
+          assert.equal(now.text, was.text, `${engine} rewrote block ${i}`);
+          assert.ok(Math.abs(now.height - was.height) <= 1, `${engine} block ${i} changed height`);
+          // A 1px wheel may move the line by about a pixel. The gap must not open.
+          assert.ok(Math.abs(now.top - was.top) <= 2, `${engine} block ${i} shifted from ${was.top} to ${now.top}`);
+        }
+        await context.close();
+      } finally {
+        await browser.close();
+      }
+    }
+    await check("chromium");
+    if (!(await webkitInstalled())) {
+      if (webKitRequired()) throw new Error("WebKit is not installed; REQUIRE_WEBKIT=1");
+      skipWithoutWebKit(t);
+      return;
+    }
+    await check("webkit");
+  },
+);
+
+test(
   "a fling does not remount the text",
   { timeout: 180_000 },
   async (t) => {
